@@ -191,3 +191,223 @@
 		}
 	}
 }
+
+// Archive toolbar: "Show 9 12 18 24", mobile Filter toggle, sort select.
+.rb-products-grid__toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 52px;
+	box-sizing: border-box;
+	margin-bottom: 20px;
+	padding: 0 8px 0 20px;
+	background: var(--rb-pg-card-bg, #fff);
+	border: 1px solid var(--rb-pg-card-border, #d5e3c8);
+	border-radius: 26px;
+	font-size: 14px;
+}
+
+.rb-products-grid__perpage {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	color: var(--rb-pg-muted, #4f6152);
+
+	a {
+		display: flex;
+		align-items: center;
+		height: 28px;
+		padding: 0 4px;
+		border-radius: 14px;
+		color: inherit;
+		text-decoration: none;
+
+		&.is-current {
+			padding: 0 12px;
+			background: var(--rb-pg-button-bg, #6db82e);
+			color: var(--rb-pg-text, #0b2e17);
+			font-weight: 700;
+		}
+	}
+}
+
+.rb-products-grid__filter-toggle {
+	display: none;
+}
+
+.rb-products-grid__sort {
+	margin: 0;
+
+	select {
+		height: 38px;
+		box-sizing: border-box;
+		padding: 0 36px 0 16px;
+		border: 0;
+		border-radius: 19px;
+		background-color: var(--rb-pg-ground, #f4f8ee);
+		color: var(--rb-pg-text, #0b2e17);
+		font: inherit;
+		font-weight: 500;
+		cursor: pointer;
+	}
+}
+
+.rb-products-grid__pagination {
+	margin-top: 24px;
+
+	ul {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	a.page-numbers,
+	span.page-numbers {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		box-sizing: border-box;
+		border: 1px solid var(--rb-pg-card-border, #d5e3c8);
+		border-radius: 50%;
+		background: var(--rb-pg-card-bg, #fff);
+		color: var(--rb-pg-text, #0b2e17);
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+
+		&.current {
+			background: var(--rb-pg-text, #0b2e17);
+			border-color: var(--rb-pg-text, #0b2e17);
+			color: var(--rb-pg-button-bg, #6db82e);
+		}
+
+		&.dots {
+			border-color: transparent;
+			background: transparent;
+		}
+	}
+}
+
+// Compact list (sidebar "sale products").
+.rb-products-grid--compact {
+	.rb-products-grid__list {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.rb-products-grid__item--hide-t,
+	.rb-products-grid__item--hide-m {
+		display: flex;
+	}
+}
+
+.rb-product-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	color: var(--rb-pg-text, #0b2e17);
+	text-decoration: none;
+
+	&__media {
+		flex-shrink: 0;
+		width: 56px;
+		height: 56px;
+		overflow: hidden;
+		border-radius: 12px;
+		background: var(--rb-pg-media-bg, #e3f0d8);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+
+	&__title {
+		font-weight: 500;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+
+	&__price {
+		display: flex;
+		flex-direction: row-reverse;
+		justify-content: flex-end;
+		align-items: baseline;
+		gap: 6px;
+		color: var(--rb-pg-price, #0a6b2e);
+		font-size: 15px;
+		font-weight: 700;
+
+		del {
+			color: var(--rb-pg-muted, #4f6152);
+			font-size: 13px;
+			font-weight: 400;
+		}
+		.rb-product-card__price-now {
+			font: inherit;
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.rb-products-grid__toolbar {
+		min-height: 0;
+		padding: 0;
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+	}
+	.rb-products-grid__perpage {
+		display: none;
+	}
+	.rb-products-grid__filter-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex: 1;
+		height: 44px;
+		border: 0;
+		border-radius: 22px;
+		background: var(--rb-pg-text, #0b2e17);
+		color: #fff;
+		font: inherit;
+		font-size: 14px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.rb-products-grid__sort {
+		flex: 1;
+
+		select {
+			width: 100%;
+			height: 44px;
+			border: 1px solid var(--rb-pg-card-border, #d5e3c8);
+			border-radius: 22px;
+			background-color: var(--rb-pg-card-bg, #fff);
+		}
+	}
+}

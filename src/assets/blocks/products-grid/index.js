@@ -67,6 +67,23 @@ registerBlockType( metadata.name, {
 			<>
 				<InspectorControls>
 					<PanelBody title={ __( 'Products', 'rivoblocks' ) }>
+						<ToggleControl
+							label={ __( 'Use the archive query (shop, category, tag pages)', 'rivoblocks' ) }
+							help={ __( 'Shows the products of the current archive. The editor preview uses the settings below.', 'rivoblocks' ) }
+							checked={ attributes.inherit }
+							onChange={ set( 'inherit' ) }
+							__nextHasNoMarginBottom
+						/>
+						<SelectControl
+							label={ __( 'Style', 'rivoblocks' ) }
+							value={ attributes.variant }
+							options={ [
+								{ label: __( 'Cards', 'rivoblocks' ), value: 'card' },
+								{ label: __( 'Compact list (sidebars)', 'rivoblocks' ), value: 'compact' },
+							] }
+							onChange={ set( 'variant' ) }
+							__nextHasNoMarginBottom
+						/>
 						<SelectControl
 							label={ __( 'Collection', 'rivoblocks' ) }
 							value={ attributes.collection }
@@ -75,6 +92,7 @@ registerBlockType( metadata.name, {
 								{ label: __( 'Featured', 'rivoblocks' ), value: 'featured' },
 								{ label: __( 'On sale', 'rivoblocks' ), value: 'on_sale' },
 								{ label: __( 'Best selling', 'rivoblocks' ), value: 'best_selling' },
+								{ label: __( 'Related (single product)', 'rivoblocks' ), value: 'related' },
 							] }
 							onChange={ set( 'collection' ) }
 							__nextHasNoMarginBottom
@@ -185,6 +203,22 @@ registerBlockType( metadata.name, {
 							onChange={ set( 'hotTag' ) }
 							__nextHasNoMarginBottom
 						/>
+						{ attributes.inherit && (
+							<>
+								<ToggleControl
+									label={ __( 'Show toolbar (Show, Filter, Sort)', 'rivoblocks' ) }
+									checked={ attributes.showToolbar }
+									onChange={ set( 'showToolbar' ) }
+									__nextHasNoMarginBottom
+								/>
+								<ToggleControl
+									label={ __( 'Show pagination', 'rivoblocks' ) }
+									checked={ attributes.showPagination }
+									onChange={ set( 'showPagination' ) }
+									__nextHasNoMarginBottom
+								/>
+							</>
+						) }
 						<ToggleControl
 							label={ __( 'Show button', 'rivoblocks' ) }
 							checked={ attributes.showButton }
