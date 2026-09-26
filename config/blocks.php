@@ -9,5 +9,7 @@ return array(
 	'slugs' => array(
 		'navigation-menu',
 		'hero-slider',
+		'products-grid',
+		'category-tiles',
 	),
 );

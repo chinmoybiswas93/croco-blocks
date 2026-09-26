@@ -1,0 +1,193 @@
+.rb-products-grid {
+	box-sizing: border-box;
+	width: 100%;
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(var(--rb-pg-cols, 4), minmax(0, 1fr));
+		gap: var(--rb-pg-gap, 16px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		display: flex;
+		margin: 0;
+		min-width: 0;
+	}
+}
+
+.rb-product-card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px;
+	background: var(--rb-pg-card-bg, #fff);
+	border: 1px solid var(--rb-pg-card-border, #d5e3c8);
+	border-radius: 20px;
+	color: var(--rb-pg-text, #0b2e17);
+
+	&__media {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 264 / 216;
+		flex-shrink: 0;
+		overflow: hidden;
+		border-radius: 12px;
+		background: var(--rb-pg-media-bg, #e3f0d8);
+		color: var(--rb-pg-price, #0a6b2e);
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__placeholder {
+		opacity: 0.45;
+	}
+
+	&__badge {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		padding: 4px 10px;
+		border-radius: 12px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		line-height: 1.4;
+		background: #f2b01e;
+		color: #0b2e17;
+
+		&--hot {
+			background: #0b2e17;
+			color: #fff;
+		}
+	}
+
+	&__title {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		min-height: 2.7em;
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1.35;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	&__price {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0 8px;
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: 22px;
+		font-weight: 800;
+		line-height: 1.2;
+		color: var(--rb-pg-price, #0a6b2e);
+
+		del {
+			font-family: inherit;
+			font-size: 14px;
+			font-weight: 400;
+			color: var(--rb-pg-muted, #4f6152);
+			text-decoration: line-through;
+		}
+
+		.woocommerce-Price-amount {
+			font: inherit;
+			color: inherit;
+		}
+	}
+
+	&__button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: auto;
+		height: 44px;
+		box-sizing: border-box;
+		border: 1.5px solid transparent;
+		border-radius: 999px;
+		background: var(--rb-pg-button-bg, #6db82e);
+		color: var(--rb-pg-button-text, #0b2e17);
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+
+		&:hover {
+			filter: brightness(0.95);
+		}
+
+		&.loading {
+			opacity: 0.6;
+		}
+
+		&.added::after {
+			content: "✓";
+			margin-left: 6px;
+		}
+
+		&--outline {
+			background: transparent;
+			border-color: var(--rb-pg-text, #0b2e17);
+			color: var(--rb-pg-text, #0b2e17);
+		}
+	}
+
+	// WooCommerce injects a "View cart" link after adding; the mini-cart covers it.
+	.added_to_cart {
+		display: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.rb-products-grid__list {
+		grid-template-columns: repeat(var(--rb-pg-cols-t, 3), minmax(0, 1fr));
+	}
+	.rb-products-grid__item--hide-t {
+		display: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.rb-products-grid__list {
+		grid-template-columns: repeat(var(--rb-pg-cols-m, 2), minmax(0, 1fr));
+	}
+	.rb-products-grid__item--hide-t {
+		display: flex;
+	}
+	.rb-products-grid__item--hide-m {
+		display: none;
+	}
+
+	.rb-product-card {
+		gap: 10px;
+		padding: 10px;
+		border-radius: 16px;
+
+		&__title {
+			font-size: 13px;
+		}
+		&__price {
+			font-size: 17px;
+		}
+		&__button {
+			height: 40px;
+			font-size: 13px;
+		}
+	}
+}
