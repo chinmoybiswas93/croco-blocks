@@ -136,11 +136,6 @@
 			opacity: 0.6;
 		}
 
-		&.added::after {
-			content: "✓";
-			margin-left: 6px;
-		}
-
 		&--outline {
 			background: transparent;
 			border-color: var(--rb-pg-text, #0b2e17);
@@ -148,9 +143,25 @@
 		}
 	}
 
-	// WooCommerce injects a "View cart" link after adding; the mini-cart covers it.
-	.added_to_cart {
+	// After an ajax add, WooCommerce adds a "View cart" link after the button:
+	// show that link in the button's place instead of both.
+	&__button.added {
 		display: none;
+	}
+
+	.added_to_cart {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: auto;
+		height: 44px;
+		box-sizing: border-box;
+		border-radius: 999px;
+		background: var(--rb-pg-button-bg, #6db82e);
+		color: var(--rb-pg-button-text, #0b2e17);
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
 	}
 }
 
@@ -185,7 +196,8 @@
 		&__price {
 			font-size: 17px;
 		}
-		&__button {
+		&__button,
+		.added_to_cart {
 			height: 40px;
 			font-size: 13px;
 		}

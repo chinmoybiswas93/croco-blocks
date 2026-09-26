@@ -4,6 +4,7 @@ import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	RangeControl,
+	SelectControl,
 	ToggleControl,
 	FormTokenField,
 	TextControl,
@@ -39,6 +40,16 @@ registerBlockType( metadata.name, {
 			<>
 				<InspectorControls>
 					<PanelBody title={ __( 'Categories', 'rivoblocks' ) }>
+						<SelectControl
+							label={ __( 'Style', 'rivoblocks' ) }
+							value={ attributes.variant }
+							options={ [
+								{ label: __( 'Image tiles', 'rivoblocks' ), value: 'tiles' },
+								{ label: __( 'Plain list (sidebars)', 'rivoblocks' ), value: 'list' },
+							] }
+							onChange={ set( 'variant' ) }
+							__nextHasNoMarginBottom
+						/>
 						<FormTokenField
 							label={ __( 'Only these categories (empty = all top-level)', 'rivoblocks' ) }
 							value={ attributes.categories.map( ( s ) => bySlug.get( s ) || s ) }
@@ -49,6 +60,12 @@ registerBlockType( metadata.name, {
 								)
 							}
 							__experimentalExpandOnFocus
+							__nextHasNoMarginBottom
+						/>
+						<ToggleControl
+							label={ __( 'On category pages, list that category\'s sub-categories', 'rivoblocks' ) }
+							checked={ attributes.childrenOfCurrent }
+							onChange={ set( 'childrenOfCurrent' ) }
 							__nextHasNoMarginBottom
 						/>
 						<RangeControl

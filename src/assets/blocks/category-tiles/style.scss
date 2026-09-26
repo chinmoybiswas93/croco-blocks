@@ -114,3 +114,50 @@
 		}
 	}
 }
+
+// List variant (sidebar): plain 36px rows, current category tinted.
+.rb-category-tiles--list {
+	.rb-category-tiles__list {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.rb-category-tiles__tile {
+		flex-direction: row;
+		align-items: center;
+		min-height: 36px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		gap: 0;
+		transform: none;
+
+		&:hover {
+			background: var(--rb-ct-media-bg, #e3f0d8);
+			transform: none;
+		}
+	}
+
+	.rb-category-tiles__media {
+		display: none;
+	}
+
+	.rb-category-tiles__name {
+		display: block;
+		min-height: 0;
+		padding: 0;
+		font-size: 14px;
+		font-weight: 500;
+		text-align: left;
+		-webkit-line-clamp: 1;
+	}
+
+	.is-current .rb-category-tiles__tile {
+		background: var(--rb-ct-media-bg, #e3f0d8);
+
+		.rb-category-tiles__name {
+			font-weight: 700;
+		}
+	}
+}

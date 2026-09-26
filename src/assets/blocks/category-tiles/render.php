@@ -24,6 +24,7 @@ $all_label  = ! empty( $attributes['viewAllLabel'] ) ? $attributes['viewAllLabel
 $cols_d     = max( 1, min( 8, isset( $attributes['columnsDesktop'] ) ? (int) $attributes['columnsDesktop'] : 6 ) );
 $cols_t     = max( 1, min( 8, isset( $attributes['columnsTablet'] ) ? (int) $attributes['columnsTablet'] : 4 ) );
 $cols_m     = max( 1, min( 4, isset( $attributes['columnsMobile'] ) ? (int) $attributes['columnsMobile'] : 3 ) );
+$variant    = ( isset( $attributes['variant'] ) && 'list' === $attributes['variant'] ) ? 'list' : 'tiles';
 $gap        = max( 0, min( 48, isset( $attributes['gap'] ) ? (int) $attributes['gap'] : 12 ) );
 
 $slugs = ( isset( $attributes['categories'] ) && is_array( $attributes['categories'] ) )
@@ -45,6 +46,26 @@ if ( $slugs ) {
 }
 if ( $count > 0 ) {
 	$term_args['number'] = $count;
+}
+
+// On a category archive, optionally list that category's sub-categories instead.
+if ( ! empty( $attributes['childrenOfCurrent'] ) && is_tax( 'product_cat' ) ) {
+	$children = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => false,
+			'parent'     => get_queried_object_id(),
+			'orderby'    => 'name',
+		)
+	);
+	if ( ! is_wp_error( $children ) && $children ) {
+		$term_args = array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => false,
+			'parent'     => get_queried_object_id(),
+			'orderby'    => 'name',
+		);
+	}
 }
 
 $terms = get_terms( $term_args );
@@ -72,7 +93,7 @@ $style = sprintf(
 
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class' => 'rb-category-tiles',
+		'class' => 'rb-category-tiles rb-category-tiles--' . $variant,
 		'style' => $style,
 	)
 );
@@ -83,12 +104,13 @@ $wrapper_attributes = get_block_wrapper_attributes(
 		foreach ( $terms as $term ) :
 			$thumb_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 			$link     = get_term_link( $term );
+			$is_current = is_tax( 'product_cat', $term->term_id ) || ( is_tax( 'product_cat' ) && term_is_ancestor_of( $term->term_id, get_queried_object_id(), 'product_cat' ) );
 			if ( is_wp_error( $link ) ) {
 				continue;
 			}
 			?>
-			<li class="rb-category-tiles__item">
-				<a class="rb-category-tiles__tile" href="<?php echo esc_url( $link ); ?>">
+			<li class="rb-category-tiles__item<?php echo $is_current ? ' is-current' : ''; ?>">
+				<a class="rb-category-tiles__tile" href="<?php echo esc_url( $link ); ?>"<?php echo $is_current ? ' aria-current="page"' : ''; ?>>
 					<span class="rb-category-tiles__media">
 						<?php
 						if ( $thumb_id ) {
@@ -102,7 +124,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 				</a>
 			</li>
 		<?php endforeach; ?>
-		<?php if ( $show_all && $all_url ) : ?>
+		<?php if ( $show_all && $all_url && 'tiles' === $variant ) : ?>
 			<li class="rb-category-tiles__item">
 				<a class="rb-category-tiles__tile rb-category-tiles__tile--all" href="<?php echo esc_url( $all_url ); ?>">
 					<span class="rb-category-tiles__media">

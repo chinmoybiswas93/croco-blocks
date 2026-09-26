@@ -118,7 +118,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 				'price-desc' => __( 'Sort by price: high to low', 'woocommerce' ),
 			)
 		);
-		$orderby_now = isset( $_GET['orderby'] ) ? wc_clean( wp_unslash( $_GET['orderby'] ) ) : ( $wp_query->get( 'orderby' ) ? 'menu_order' : 'menu_order' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$orderby_now = isset( $_GET['orderby'] ) ? wc_clean( wp_unslash( $_GET['orderby'] ) ) : get_option( 'woocommerce_default_catalog_orderby', 'menu_order' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! isset( $orderby_opts[ $orderby_now ] ) ) {
 			$orderby_now = 'menu_order';
 		}
