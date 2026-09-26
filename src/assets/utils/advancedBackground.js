@@ -5,7 +5,7 @@
  * @return {Object<string, string>} Style object fragment for useBlockProps.
  */
 export function getAdvancedBackgroundStyle( attributes ) {
-	const raw = attributes?.cbAdvancedBackgroundColor;
+	const raw = attributes?.rbAdvancedBackgroundColor;
 	if ( raw === undefined || raw === null ) {
 		return {};
 	}

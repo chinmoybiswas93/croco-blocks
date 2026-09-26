@@ -1,7 +1,7 @@
 @use '../../scss/shared/responsive-spacing-frontend' as *;
 @use '../../scss/shared/responsive-border-frontend' as *;
 
-.cb-hero-slider-editor {
+.rb-hero-slider-editor {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -71,12 +71,12 @@
 	}
 }
 
-.cb-hero-slider-control-group-label {
+.rb-hero-slider-control-group-label {
 	margin-bottom: 0.25rem;
 	font-weight: 500;
 }
 
-.cb-hero-slider-control-group {
+.rb-hero-slider-control-group {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
@@ -92,74 +92,74 @@
 }
 
 /* Keep hero content visible in the editor; animations run on front end only. */
-.editor-styles-wrapper .cb-hero-slider__content {
+.editor-styles-wrapper .rb-hero-slider__content {
 	opacity: 1;
 	transform: none;
 }
 
 /*
- * Editor block root (croco-blocks-ssr-editor-root): map Advanced tab CSS variables to
+ * Editor block root (rivoblocks-ssr-editor-root): map Advanced tab CSS variables to
  * longhands on the same element that receives inline styles. Must run whether SSR output
  * is present or not; :has() gating left the root without border-radius longhands while
  * background-color still applied (square fill vs rounded border in the canvas).
  * Not shipped in style-index.css on the public frontend.
  */
-.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-	@include croco-blocks-spacing-longhands-mobile;
-	@include croco-blocks-alignfull-margins-mobile;
+.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+	@include rivoblocks-spacing-longhands-mobile;
+	@include rivoblocks-alignfull-margins-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-		@include croco-blocks-spacing-longhands-tablet;
-		@include croco-blocks-alignfull-margins-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+		@include rivoblocks-spacing-longhands-tablet;
+		@include rivoblocks-alignfull-margins-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-		@include croco-blocks-spacing-longhands-desktop;
-		@include croco-blocks-alignfull-margins-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+		@include rivoblocks-spacing-longhands-desktop;
+		@include rivoblocks-alignfull-margins-desktop;
 	}
 }
 
-.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-	@include croco-blocks-border-widths-mobile;
-	@include croco-blocks-border-base-styles;
-	@include croco-blocks-border-radius-mobile;
+.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+	@include rivoblocks-border-widths-mobile;
+	@include rivoblocks-border-base-styles;
+	@include rivoblocks-border-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-		@include croco-blocks-border-widths-tablet;
-		@include croco-blocks-border-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+		@include rivoblocks-border-widths-tablet;
+		@include rivoblocks-border-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root {
-		@include croco-blocks-border-widths-desktop;
-		@include croco-blocks-border-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root {
+		@include rivoblocks-border-widths-desktop;
+		@include rivoblocks-border-radius-desktop;
 	}
 }
 
-.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root:hover {
-	@include croco-blocks-border-hover-widths-mobile;
-	@include croco-blocks-border-hover-base-styles;
-	@include croco-blocks-border-hover-radius-mobile;
+.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root:hover {
+	@include rivoblocks-border-hover-widths-mobile;
+	@include rivoblocks-border-hover-base-styles;
+	@include rivoblocks-border-hover-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root:hover {
-		@include croco-blocks-border-hover-widths-tablet;
-		@include croco-blocks-border-hover-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root:hover {
+		@include rivoblocks-border-hover-widths-tablet;
+		@include rivoblocks-border-hover-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider.croco-blocks-ssr-editor-root:hover {
-		@include croco-blocks-border-hover-widths-desktop;
-		@include croco-blocks-border-hover-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider.rivoblocks-ssr-editor-root:hover {
+		@include rivoblocks-border-hover-widths-desktop;
+		@include rivoblocks-border-hover-radius-desktop;
 	}
 }
 

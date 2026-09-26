@@ -10,7 +10,7 @@ const TABS = [
 		title: (
 			<>
 				<Icon icon={ cog } />
-				<span>{ __( 'General', 'croco-blocks' ) }</span>
+				<span>{ __( 'General', 'rivoblocks' ) }</span>
 			</>
 		),
 	},
@@ -19,7 +19,7 @@ const TABS = [
 		title: (
 			<>
 				<Icon icon={ brush } />
-				<span>{ __( 'Style', 'croco-blocks' ) }</span>
+				<span>{ __( 'Style', 'rivoblocks' ) }</span>
 			</>
 		),
 	},
@@ -28,7 +28,7 @@ const TABS = [
 		title: (
 			<>
 				<Icon icon={ settings } />
-				<span>{ __( 'Advanced', 'croco-blocks' ) }</span>
+				<span>{ __( 'Advanced', 'rivoblocks' ) }</span>
 			</>
 		),
 	},
@@ -43,13 +43,13 @@ export const InspectorTabs = ( {
 	return (
 		<InspectorControls>
 			<TabPanel
-				className="croco-blocks-inspector-tabs"
+				className="rivoblocks-inspector-tabs"
 				activeClass="is-active"
 				initialTabName="settings"
 				tabs={ TABS }
 			>
 				{ ( tab ) => (
-					<div className="croco-blocks-inspector-tabs__content">
+					<div className="rivoblocks-inspector-tabs__content">
 						{ tab.name === 'settings' && settings }
 						{ tab.name === 'styles' && styles }
 						{ tab.name === 'advanced' && (

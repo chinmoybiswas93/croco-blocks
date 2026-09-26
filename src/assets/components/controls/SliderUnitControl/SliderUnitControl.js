@@ -218,30 +218,30 @@ export function SliderUnitControl( {
 	};
 
 	return (
-		<div className="cb-slider-unit-control">
+		<div className="rb-slider-unit-control">
 			{ label && (
-				<div className="cb-slider-unit-control__label">{ label }</div>
+				<div className="rb-slider-unit-control__label">{ label }</div>
 			) }
-			<div className="cb-slider-unit-control__row">
+			<div className="rb-slider-unit-control__row">
 				<input
-					className="cb-slider-unit-control__range"
+					className="rb-slider-unit-control__range"
 					type="range"
 					min={ min }
 					max={ max }
 					step={ step }
 					value={ sliderDisplayed }
 					style={ {
-						'--cb-slider-range-progress': `${ rangeProgressPercent }%`,
+						'--rb-slider-range-progress': `${ rangeProgressPercent }%`,
 					} }
 					onChange={ ( e ) =>
 						setValueFromRange( parseFloat( e.target.value ) )
 					}
-					aria-label={ label || __( 'Adjust value', 'croco-blocks' ) }
+					aria-label={ label || __( 'Adjust value', 'rivoblocks' ) }
 				/>
-				<div className="cb-slider-unit-control__input-wrap">
+				<div className="rb-slider-unit-control__input-wrap">
 					<input
 						id={ inputId }
-						className="cb-slider-unit-control__native-number"
+						className="rb-slider-unit-control__native-number"
 						type="text"
 						inputMode="decimal"
 						autoComplete="off"
@@ -249,8 +249,8 @@ export function SliderUnitControl( {
 						placeholder={ numberPlaceholder }
 						aria-label={
 							label
-								? `${ label } (${ __( 'value', 'croco-blocks' ) })`
-								: __( 'Value', 'croco-blocks' )
+								? `${ label } (${ __( 'value', 'rivoblocks' ) })`
+								: __( 'Value', 'rivoblocks' )
 						}
 						onFocus={ () => {
 							setNumberFocused( true );
@@ -307,10 +307,10 @@ export function SliderUnitControl( {
 						onKeyDown={ handleNumberKeyDown }
 					/>
 					<select
-						className="cb-slider-unit-control__unit-select"
+						className="rb-slider-unit-control__unit-select"
 						value={ safeUnit }
 						onChange={ handleUnitChange }
-						aria-label={ __( 'Unit', 'croco-blocks' ) }
+						aria-label={ __( 'Unit', 'rivoblocks' ) }
 					>
 						{ units.map( ( opt, i ) => (
 							<option
@@ -324,7 +324,7 @@ export function SliderUnitControl( {
 				</div>
 			</div>
 			{ help && (
-				<p className="cb-slider-unit-control__help">{ help }</p>
+				<p className="rb-slider-unit-control__help">{ help }</p>
 			) }
 		</div>
 	);

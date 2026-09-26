@@ -1,33 +1,40 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody } from '@wordpress/components';
+import { useSetting } from '@wordpress/block-editor';
 import { ResponsiveSpacingControl } from '../../controls/ResponsiveSpacingControl/ResponsiveSpacingControl';
 import { ColorOpacityControl } from '../../controls/ColorOpacityControl/ColorOpacityControl';
 import { BorderControls } from '../../controls/BorderControls/BorderControls';
 
 export const AdvancedControls = ( { attributes, setAttributes } ) => {
+	// Theme.json's registered spacing scale (e.g. RivoFrame's 10–80 steps) —
+	// offered as one-shot preset starting values, see ResponsiveSpacingControl.
+	const spacingSizes = useSetting( 'spacing.spacingSizes' );
+
 	return (
-		<div className="croco-blocks-advanced-controls">
-			<div className="croco-blocks-advanced-controls__spacing">
-				<div className="croco-blocks-advanced-controls__section">
+		<div className="rivoblocks-advanced-controls">
+			<div className="rivoblocks-advanced-controls__spacing">
+				<div className="rivoblocks-advanced-controls__section">
 					<ResponsiveSpacingControl
-						label={ __( 'Padding', 'croco-blocks' ) }
+						label={ __( 'Padding', 'rivoblocks' ) }
 						mode="padding"
 						attributes={ attributes }
 						setAttributes={ setAttributes }
+						spacingSizes={ spacingSizes }
 					/>
 				</div>
-				<div className="croco-blocks-advanced-controls__section">
+				<div className="rivoblocks-advanced-controls__section">
 					<ResponsiveSpacingControl
-						label={ __( 'Margin', 'croco-blocks' ) }
+						label={ __( 'Margin', 'rivoblocks' ) }
 						mode="margin"
 						attributes={ attributes }
 						setAttributes={ setAttributes }
+						spacingSizes={ spacingSizes }
 					/>
 				</div>
 			</div>
 			<PanelBody
-				className="croco-blocks-advanced-controls__border-panel"
-				title={ __( 'Border', 'croco-blocks' ) }
+				className="rivoblocks-advanced-controls__border-panel"
+				title={ __( 'Border', 'rivoblocks' ) }
 				initialOpen={ false }
 			>
 				<BorderControls
@@ -37,22 +44,22 @@ export const AdvancedControls = ( { attributes, setAttributes } ) => {
 				/>
 			</PanelBody>
 			<PanelBody
-				className="croco-blocks-advanced-controls__background-panel"
-				title={ __( 'Background', 'croco-blocks' ) }
+				className="rivoblocks-advanced-controls__background-panel"
+				title={ __( 'Background', 'rivoblocks' ) }
 				initialOpen={ false }
 			>
-				<p className="components-base-control__help croco-blocks-advanced-controls__bg-help">
+				<p className="components-base-control__help rivoblocks-advanced-controls__bg-help">
 					{ __(
 						'Applies to the block wrapper. Leave empty for no background.',
-						'croco-blocks'
+						'rivoblocks'
 					) }
 				</p>
 				<ColorOpacityControl
-					label={ __( 'Background color', 'croco-blocks' ) }
-					color={ attributes.cbAdvancedBackgroundColor || '' }
+					label={ __( 'Background color', 'rivoblocks' ) }
+					color={ attributes.rbAdvancedBackgroundColor || '' }
 					onChange={ ( value ) =>
 						setAttributes( {
-							cbAdvancedBackgroundColor: value || '',
+							rbAdvancedBackgroundColor: value || '',
 						} )
 					}
 				/>

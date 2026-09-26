@@ -9,35 +9,51 @@
 
 const initCbNavigationToggle = () => {
 	const navs = document.querySelectorAll(
-		'nav.cb-navigation.cb-navigation--has-toggle'
+		'nav.rb-navigation.rb-navigation--has-toggle'
 	);
 
 	navs.forEach( ( nav ) => {
 		const toggleButton = nav.querySelector(
-			'.cb-navigation__toggle-button'
+			'.rb-navigation__toggle-button'
 		);
-		const offcanvas = nav.querySelector( '.cb-navigation__offcanvas' );
+		const offcanvas = nav.querySelector( '.rb-navigation__offcanvas' );
 
 		if ( ! toggleButton || ! offcanvas ) {
 			return;
 		}
 
 		const openNav = () => {
-			nav.classList.add( 'cb-navigation--is-open' );
+			nav.classList.add( 'rb-navigation--is-open' );
 			toggleButton.setAttribute( 'aria-expanded', 'true' );
 			offcanvas.setAttribute( 'aria-hidden', 'false' );
-			document.body.classList.add( 'cb-navigation-offcanvas-open' );
+			document.body.classList.add( 'rb-navigation-offcanvas-open' );
 		};
 
 		const closeNav = () => {
-			nav.classList.remove( 'cb-navigation--is-open' );
+			nav.classList.remove( 'rb-navigation--is-open' );
 			toggleButton.setAttribute( 'aria-expanded', 'false' );
 			offcanvas.setAttribute( 'aria-hidden', 'true' );
-			document.body.classList.remove( 'cb-navigation-offcanvas-open' );
+			document.body.classList.remove( 'rb-navigation-offcanvas-open' );
 		};
 
+		// Dedicated close button inside the panel, and a click on the backdrop.
+		const closeButton = offcanvas.querySelector(
+			'.rb-navigation__close-button'
+		);
+		if ( closeButton ) {
+			closeButton.addEventListener( 'click', () => {
+				closeNav();
+				toggleButton.focus();
+			} );
+		}
+		offcanvas.addEventListener( 'click', ( event ) => {
+			if ( event.target === offcanvas ) {
+				closeNav();
+			}
+		} );
+
 		toggleButton.addEventListener( 'click', () => {
-			if ( nav.classList.contains( 'cb-navigation--is-open' ) ) {
+			if ( nav.classList.contains( 'rb-navigation--is-open' ) ) {
 				closeNav();
 			} else {
 				openNav();
@@ -46,7 +62,7 @@ const initCbNavigationToggle = () => {
 
 		document.addEventListener( 'keydown', ( event ) => {
 			if ( event.key === 'Escape' ) {
-				if ( nav.classList.contains( 'cb-navigation--is-open' ) ) {
+				if ( nav.classList.contains( 'rb-navigation--is-open' ) ) {
 					closeNav();
 				}
 			}
@@ -54,7 +70,7 @@ const initCbNavigationToggle = () => {
 
 		// Accordion behavior for submenus inside the off-canvas menu.
 		const offcanvasMenu = offcanvas.querySelector(
-			'.cb-navigation__list--offcanvas'
+			'.rb-navigation__list--offcanvas'
 		);
 
 		if ( offcanvasMenu ) {

@@ -11,7 +11,11 @@ import {
 } from '../../utils/spacingKeys';
 import { getCoreStyleInlineFromAttributes } from '../../utils/blockStyleInline';
 import { getAdvancedBackgroundStyle } from '../../utils/advancedBackground';
-import { useBlockEditContext, useBlockProps } from '@wordpress/block-editor';
+import {
+	useBlockEditContext,
+	useBlockProps,
+	useSetting,
+} from '@wordpress/block-editor';
 import {
 	PanelBody,
 	SelectControl,
@@ -26,13 +30,13 @@ import { AlignmentControl } from '../../components/controls/AlignmentControl/Ali
 import { ColorOpacityControl } from '../../components/controls/ColorOpacityControl/ColorOpacityControl';
 import { ResponsiveUnitControl } from '../../components/controls/ResponsiveUnitControl/ResponsiveUnitControl';
 import { SliderUnitControl } from '../../components/controls/SliderUnitControl/SliderUnitControl';
-import { useCrocoInstanceKey } from '../../hooks/useCrocoInstanceKey';
-import { useCrocoInstanceStylesheet } from '../../hooks/useCrocoInstanceStylesheet';
-import { buildCrocoInstanceCssText } from '../../utils/crocoInstanceCssText';
+import { useRivoInstanceKey } from '../../hooks/useRivoInstanceKey';
+import { useRivoInstanceStylesheet } from '../../hooks/useRivoInstanceStylesheet';
+import { buildRivoInstanceCssText } from '../../utils/rivoInstanceCssText';
 import {
 	getInstanceWrapperClassString,
 	shouldUseExternalInstanceCss,
-} from '../../utils/crocoInstanceCssSelectors';
+} from '../../utils/rivoInstanceCssSelectors';
 import './style.scss';
 import './editor.scss';
 
@@ -121,19 +125,23 @@ registerBlockType( metadata.name, {
 			dropdownIndicatorSize,
 		} = attributes;
 
-		useCrocoInstanceKey(
+		useRivoInstanceKey(
 			attributes,
 			setAttributes,
 			clientId,
 			metadata.name
 		);
 
+		// Theme.json's registered font-size scale — offered as a one-shot
+		// preset starting value on the menu item font-size control.
+		const fontSizePresets = useSetting( 'typography.fontSizes' );
+
 		const instanceCssText = useMemo(
-			() => buildCrocoInstanceCssText( metadata.name, attributes ),
+			() => buildRivoInstanceCssText( metadata.name, attributes ),
 			[ attributes ]
 		);
 
-		const instanceStyleRef = useCrocoInstanceStylesheet(
+		const instanceStyleRef = useRivoInstanceStylesheet(
 			metadata.name,
 			attributes,
 			instanceCssText
@@ -144,7 +152,7 @@ registerBlockType( metadata.name, {
 		const blockProps = useBlockProps( {
 			ref: instanceStyleRef,
 			className: [
-				'croco-blocks-ssr-editor-root',
+				'rivoblocks-ssr-editor-root',
 				getInstanceWrapperClassString( metadata.name, attributes ),
 			]
 				.filter( Boolean )
@@ -170,7 +178,7 @@ registerBlockType( metadata.name, {
 		const isLoading = menus === null;
 
 		const menuOptions = [
-			{ label: __( '— Select a Menu —', 'croco-blocks' ), value: 0 },
+			{ label: __( '— Select a Menu —', 'rivoblocks' ), value: 0 },
 		];
 
 		const toValueString = ( value ) =>
@@ -301,14 +309,14 @@ registerBlockType( metadata.name, {
 		const settingsContent = (
 			<>
 				<PanelBody
-					title={ __( 'Menu Settings', 'croco-blocks' ) }
+					title={ __( 'Menu Settings', 'rivoblocks' ) }
 					initialOpen={ true }
 				>
 					{ isLoading ? (
 						<Spinner />
 					) : (
 						<SelectControl
-							label={ __( 'Select Menu', 'croco-blocks' ) }
+							label={ __( 'Select Menu', 'rivoblocks' ) }
 							value={ menuId }
 							options={ menuOptions }
 							onChange={ ( value ) =>
@@ -319,15 +327,15 @@ registerBlockType( metadata.name, {
 						/>
 					) }
 					<RadioControl
-						label={ __( 'Orientation', 'croco-blocks' ) }
+						label={ __( 'Orientation', 'rivoblocks' ) }
 						selected={ orientation }
 						options={ [
 							{
-								label: __( 'Horizontal', 'croco-blocks' ),
+								label: __( 'Horizontal', 'rivoblocks' ),
 								value: 'horizontal',
 							},
 							{
-								label: __( 'Vertical', 'croco-blocks' ),
+								label: __( 'Vertical', 'rivoblocks' ),
 								value: 'vertical',
 							},
 						] }
@@ -337,13 +345,13 @@ registerBlockType( metadata.name, {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Toggle Menu Settings', 'croco-blocks' ) }
+					title={ __( 'Toggle Menu Settings', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<ToggleControl
 						label={ __(
 							'Enable toggle / off-canvas menu',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						checked={ !! enableToggle }
 						onChange={ ( value ) =>
@@ -351,7 +359,7 @@ registerBlockType( metadata.name, {
 						}
 						help={ __(
 							'Below the chosen breakpoint, show a hamburger button and off-canvas menu instead of the horizontal navigation.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 					/>
 					{ enableToggle && (
@@ -359,21 +367,21 @@ registerBlockType( metadata.name, {
 							<SelectControl
 								label={ __(
 									'Toggle from breakpoint',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								value={ toggleBreakpoint || 'mobile' }
 								options={ [
 									{
 										label: __(
 											'Tablet and below',
-											'croco-blocks'
+											'rivoblocks'
 										),
 										value: 'tablet',
 									},
 									{
 										label: __(
 											'Mobile only',
-											'croco-blocks'
+											'rivoblocks'
 										),
 										value: 'mobile',
 									},
@@ -385,13 +393,13 @@ registerBlockType( metadata.name, {
 								}
 								help={ __(
 									'Choose the viewport width from which the hamburger / off-canvas menu is used.',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 							/>
 							<ColorOpacityControl
 								label={ __(
 									'Toggle icon color',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								color={ toggleIconColor }
 								onChange={ ( value ) =>
@@ -403,7 +411,7 @@ registerBlockType( metadata.name, {
 							<SliderUnitControl
 								label={ __(
 									'Toggle icon size',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								value={ parsePxSliderInt(
 									toggleIconSize,
@@ -416,7 +424,7 @@ registerBlockType( metadata.name, {
 								step={ 1 }
 								help={ __(
 									'Controls the width of the hamburger bars.',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								onChange={ ( { value } ) =>
 									setAttributes( {
@@ -427,7 +435,7 @@ registerBlockType( metadata.name, {
 							<SliderUnitControl
 								label={ __(
 									'Toggle button padding',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								value={ parsePxSliderInt(
 									toggleIconPadding,
@@ -440,7 +448,7 @@ registerBlockType( metadata.name, {
 								step={ 1 }
 								help={ __(
 									'Inner padding around the icon inside the button.',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								onChange={ ( { value } ) =>
 									setAttributes( {
@@ -457,14 +465,14 @@ registerBlockType( metadata.name, {
 		const stylesContent = (
 			<>
 				<PanelBody
-					title={ __( 'Menu text', 'croco-blocks' ) }
+					title={ __( 'Menu text', 'rivoblocks' ) }
 					initialOpen={ true }
 				>
 					<p className="components-base-control__label">
-						{ __( 'Colors', 'croco-blocks' ) }
+						{ __( 'Colors', 'rivoblocks' ) }
 					</p>
 					<ColorOpacityControl
-						label={ __( 'Top-level text', 'croco-blocks' ) }
+						label={ __( 'Top-level text', 'rivoblocks' ) }
 						color={ menuItemTextColor || '' }
 						onChange={ ( value ) =>
 							setAttributes( { menuItemTextColor: value || '' } )
@@ -476,11 +484,11 @@ registerBlockType( metadata.name, {
 							} )
 						}
 					/>
-					<p className="components-base-control__label cb-navigation-inspector__section-heading">
-						{ __( 'Typography', 'croco-blocks' ) }
+					<p className="components-base-control__label rb-navigation-inspector__section-heading">
+						{ __( 'Typography', 'rivoblocks' ) }
 					</p>
 					<ResponsiveUnitControl
-						label={ __( 'Font size', 'croco-blocks' ) }
+						label={ __( 'Font size', 'rivoblocks' ) }
 						values={ menuItemFontValues }
 						unit={ menuItemFontSizeUnit || 'px' }
 						units={ [
@@ -489,6 +497,7 @@ registerBlockType( metadata.name, {
 							{ value: 'em', label: 'em' },
 							{ value: '%', label: '%' },
 						] }
+						presets={ fontSizePresets }
 						min={ 8 }
 						max={ 96 }
 						step={ 1 }
@@ -521,13 +530,13 @@ registerBlockType( metadata.name, {
 						} }
 					/>
 					<SelectControl
-						label={ __( 'Font weight', 'croco-blocks' ) }
+						label={ __( 'Font weight', 'rivoblocks' ) }
 						value={ menuItemFontWeight || '' }
 						options={ [
 							{
 								label: __(
 									'Default (inherit)',
-									'croco-blocks'
+									'rivoblocks'
 								),
 								value: '',
 							},
@@ -542,7 +551,7 @@ registerBlockType( metadata.name, {
 						__nextHasNoMarginBottom
 					/>
 					<SliderUnitControl
-						label={ __( 'Line height', 'croco-blocks' ) }
+						label={ __( 'Line height', 'rivoblocks' ) }
 						value={
 							menuItemLineHeightSetResolved
 								? menuItemLineHeight
@@ -681,11 +690,11 @@ registerBlockType( metadata.name, {
 						} }
 						help={ __(
 							'Px sets a fixed line height. Em and rem are relative to font size. Leave empty for the default (normal). Use 0 for zero line height.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 					/>
 					<SliderUnitControl
-						label={ __( 'Letter spacing', 'croco-blocks' ) }
+						label={ __( 'Letter spacing', 'rivoblocks' ) }
 						value={
 							menuItemLetterSpacingSetResolved
 								? menuItemLetterSpacingValue
@@ -764,18 +773,18 @@ registerBlockType( metadata.name, {
 						} }
 						help={ __(
 							'Leave empty for the default (normal). Use 0 for no extra spacing. Legacy letter-spacing text is used if present.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Spacing', 'croco-blocks' ) }
+					title={ __( 'Spacing', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<SliderUnitControl
 						label={ __(
 							'Space between items',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxSliderInt( itemSpacing, 20 ) }
 						unit="px"
@@ -792,11 +801,11 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Menu item padding (horizontal)',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						help={ __(
 							'Padding for top-level menu links in horizontal layout.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxSliderInt( menuItemPadding, 0 ) }
 						unit="px"
@@ -813,11 +822,11 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Menu item padding (vertical)',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						help={ __(
 							'Padding for top-level menu links (top & bottom).',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxSliderInt(
 							menuItemPaddingVertical,
@@ -836,13 +845,13 @@ registerBlockType( metadata.name, {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Alignment', 'croco-blocks' ) }
+					title={ __( 'Alignment', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<ResponsiveAlignmentControl
 						label={ __(
 							'Horizontal alignment',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ {
 							desktop: alignmentDesktop || 'left',
@@ -859,16 +868,16 @@ registerBlockType( metadata.name, {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Dropdown Settings', 'croco-blocks' ) }
+					title={ __( 'Dropdown Settings', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<p className="components-base-control__label">
-						{ __( 'Colors', 'croco-blocks' ) }
+						{ __( 'Colors', 'rivoblocks' ) }
 					</p>
 					<ColorOpacityControl
 						label={ __(
 							'Dropdown text color',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						color={ submenuTextColor }
 						onChange={ ( value ) =>
@@ -884,7 +893,7 @@ registerBlockType( metadata.name, {
 					<ColorOpacityControl
 						label={ __(
 							'Dropdown hover background',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						color={ submenuHoverBackgroundColor }
 						onChange={ ( value ) =>
@@ -894,13 +903,13 @@ registerBlockType( metadata.name, {
 						}
 					/>
 
-					<p className="components-base-control__label cb-navigation-inspector__section-heading">
-						{ __( 'Layout', 'croco-blocks' ) }
+					<p className="components-base-control__label rb-navigation-inspector__section-heading">
+						{ __( 'Layout', 'rivoblocks' ) }
 					</p>
 					<SliderUnitControl
 						label={ __(
 							'Dropdown top spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxSliderInt( submenuOffsetTop, 0 ) }
 						unit="px"
@@ -917,11 +926,11 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Dropdown item padding',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						help={ __(
 							'Applies uniform vertical & horizontal padding.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxSliderInt(
 							submenuItemPadding,
@@ -940,7 +949,7 @@ registerBlockType( metadata.name, {
 					/>
 
 					<AlignmentControl
-						label={ __( 'Dropdown alignment', 'croco-blocks' ) }
+						label={ __( 'Dropdown alignment', 'rivoblocks' ) }
 						value={ submenuAlignment || 'center' }
 						onChange={ ( value ) =>
 							setAttributes( { submenuAlignment: value } )
@@ -948,20 +957,20 @@ registerBlockType( metadata.name, {
 					/>
 
 					<AlignmentControl
-						label={ __( 'Dropdown text alignment', 'croco-blocks' ) }
+						label={ __( 'Dropdown text alignment', 'rivoblocks' ) }
 						value={ submenuTextAlignment || 'left' }
 						onChange={ ( value ) =>
 							setAttributes( { submenuTextAlignment: value } )
 						}
 					/>
 
-					<p className="components-base-control__label cb-navigation-inspector__section-heading">
-						{ __( 'Indicator', 'croco-blocks' ) }
+					<p className="components-base-control__label rb-navigation-inspector__section-heading">
+						{ __( 'Indicator', 'rivoblocks' ) }
 					</p>
 					<ToggleControl
 						label={ __(
 							'Show dropdown arrow for items with submenus',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						checked={ !! showDropdownIndicator }
 						onChange={ ( value ) =>
@@ -975,7 +984,7 @@ registerBlockType( metadata.name, {
 							<SliderUnitControl
 								label={ __(
 									'Spacing between label and arrow',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								value={ parsePxIntForRange(
 									dropdownIndicatorGap,
@@ -995,7 +1004,7 @@ registerBlockType( metadata.name, {
 							<SliderUnitControl
 								label={ __(
 									'Arrow icon size',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 								value={ parsePxIntForRange(
 									dropdownIndicatorSize,
@@ -1018,18 +1027,18 @@ registerBlockType( metadata.name, {
 				<PanelBody
 					title={ __(
 						'Off Canvas Body Customization',
-						'croco-blocks'
+						'rivoblocks'
 					) }
 					initialOpen={ false }
 				>
 					<p className="components-base-control__label">
-						{ __( 'Colors', 'croco-blocks' ) }
+						{ __( 'Colors', 'rivoblocks' ) }
 					</p>
-					<div className="cb-navigation-inspector-color-group">
+					<div className="rb-navigation-inspector-color-group">
 						<ColorOpacityControl
 							label={ __(
 								'Off-canvas panel background',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ offcanvasBackgroundColor }
 							onChange={ ( value ) =>
@@ -1041,7 +1050,7 @@ registerBlockType( metadata.name, {
 						<ColorOpacityControl
 							label={ __(
 								'Mobile menu text',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ mobileMenuTextColor }
 							onChange={ ( value ) =>
@@ -1059,7 +1068,7 @@ registerBlockType( metadata.name, {
 						<ColorOpacityControl
 							label={ __(
 								'Mobile submenu text',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ mobileSubmenuTextColor }
 							onChange={ ( value ) =>
@@ -1075,13 +1084,13 @@ registerBlockType( metadata.name, {
 							}
 						/>
 					</div>
-					<p className="components-base-control__label cb-navigation-inspector__section-heading">
-						{ __( 'Spacing', 'croco-blocks' ) }
+					<p className="components-base-control__label rb-navigation-inspector__section-heading">
+						{ __( 'Spacing', 'rivoblocks' ) }
 					</p>
 					<SliderUnitControl
 						label={ __(
 							'Menu item horizontal spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxIntForRange(
 							offcanvasMenuItemPaddingHorizontal,
@@ -1101,7 +1110,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Menu item vertical spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ parsePxIntForRange(
 							offcanvasMenuItemPaddingVertical,
@@ -1134,10 +1143,10 @@ registerBlockType( metadata.name, {
 				{ ! menuId ? (
 					<Placeholder
 						icon="menu"
-						label={ __( 'CB Navigation', 'croco-blocks' ) }
+						label={ __( 'Rivo Navigation', 'rivoblocks' ) }
 						instructions={ __(
 							'Select a menu from the block settings to display navigation links.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 					>
 						{ isLoading ? (
@@ -1158,6 +1167,9 @@ registerBlockType( metadata.name, {
 					<ServerSideRender
 						block={ metadata.name }
 						attributes={ attributes }
+						// POST: with ~90 attributes (and slide text) the GET
+						// query string exceeds the server URL limit (HTTP 414).
+						httpMethod="POST"
 					/>
 				) }
 			</div>

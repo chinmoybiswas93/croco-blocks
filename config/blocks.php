@@ -2,7 +2,7 @@
 /**
  * Registered block slugs (build/blocks/{slug}/).
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
 return array(

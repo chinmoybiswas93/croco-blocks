@@ -6,64 +6,64 @@
 @use '../../scss/shared/responsive-spacing-frontend' as *;
 @use '../../scss/shared/responsive-border-frontend' as *;
 
-.block-editor-page .wp-block-croco-blocks-navigation-menu,
-.edit-site-block-editor .wp-block-croco-blocks-navigation-menu {
+.block-editor-page .wp-block-rivoblocks-navigation-menu,
+.edit-site-block-editor .wp-block-rivoblocks-navigation-menu {
 	.components-placeholder {
 		min-height: 80px;
 	}
 
 	/* ServerSideRender wraps output in an extra div — make it transparent to layout. */
-	> .wp-block-croco-blocks-navigation-menu__server-side-render,
+	> .wp-block-rivoblocks-navigation-menu__server-side-render,
 	> div:not(.components-placeholder) {
 		display: contents;
 	}
 
 	/* Mirror the front-end layout so the editor preview matches. */
-	nav.cb-navigation .cb-navigation__list {
+	nav.rb-navigation .rb-navigation__list {
 		display: flex;
 		align-items: center;
 		justify-content: var(
-			--cb-navigation-justify-desktop,
+			--rb-navigation-justify-desktop,
 			flex-start
 		);
-		gap: var(--cb-navigation-gap, 20px);
+		gap: var(--rb-navigation-gap, 20px);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	nav.cb-navigation.cb-navigation--vertical .cb-navigation__list {
+	nav.rb-navigation.rb-navigation--vertical .rb-navigation__list {
 		flex-direction: column;
 		align-items: var(
-			--cb-navigation-justify-desktop,
+			--rb-navigation-justify-desktop,
 			flex-start
 		);
 	}
 
 	/* Hide off-canvas overlay in the editor; show only desktop preview. */
-	nav.cb-navigation .cb-navigation__offcanvas {
+	nav.rb-navigation .rb-navigation__offcanvas {
 		display: none;
 	}
 
 	/*
 	 * Off Canvas → Colors: match core block Color panel (grouped rows, one border).
 	 */
-	.cb-navigation-inspector-color-group {
+	.rb-navigation-inspector-color-group {
 		margin-top: 8px;
 		border: 1px solid #ddd;
 		border-radius: 2px;
 		background: #fff;
 		overflow: hidden;
 
-		.cb-color-opacity-control {
+		.rb-color-opacity-control {
 			margin: 0;
 		}
 
-		.cb-color-opacity-control + .cb-color-opacity-control {
+		.rb-color-opacity-control + .rb-color-opacity-control {
 			border-top: 1px solid #ddd;
 		}
 
-		.cb-color-opacity-control__swatch-row {
+		.rb-color-opacity-control__swatch-row {
 			width: 100%;
 			min-height: 40px;
 			padding: 10px 12px;
@@ -86,14 +86,14 @@
 			}
 		}
 
-		.cb-color-opacity-control__label {
+		.rb-color-opacity-control__label {
 			font-size: 13px;
 			font-weight: 400;
 			color: #1e1e1e;
 		}
 	}
 
-	.cb-navigation-inspector__section-heading {
+	.rb-navigation-inspector__section-heading {
 		margin-top: 1rem;
 	}
 }
@@ -104,61 +104,61 @@
  * while background-color still applied (corner bleed in the canvas).
  * Not shipped in style-index.css on the public frontend.
  */
-.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-	@include croco-blocks-spacing-longhands-mobile;
-	@include croco-blocks-alignfull-margins-mobile;
+.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+	@include rivoblocks-spacing-longhands-mobile;
+	@include rivoblocks-alignfull-margins-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-		@include croco-blocks-spacing-longhands-tablet;
-		@include croco-blocks-alignfull-margins-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+		@include rivoblocks-spacing-longhands-tablet;
+		@include rivoblocks-alignfull-margins-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-		@include croco-blocks-spacing-longhands-desktop;
-		@include croco-blocks-alignfull-margins-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+		@include rivoblocks-spacing-longhands-desktop;
+		@include rivoblocks-alignfull-margins-desktop;
 	}
 }
 
-.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-	@include croco-blocks-border-widths-mobile;
-	@include croco-blocks-border-base-styles;
-	@include croco-blocks-border-radius-mobile;
+.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+	@include rivoblocks-border-widths-mobile;
+	@include rivoblocks-border-base-styles;
+	@include rivoblocks-border-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-		@include croco-blocks-border-widths-tablet;
-		@include croco-blocks-border-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+		@include rivoblocks-border-widths-tablet;
+		@include rivoblocks-border-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root {
-		@include croco-blocks-border-widths-desktop;
-		@include croco-blocks-border-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
+		@include rivoblocks-border-widths-desktop;
+		@include rivoblocks-border-radius-desktop;
 	}
 }
 
-.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root:hover {
-	@include croco-blocks-border-hover-widths-mobile;
-	@include croco-blocks-border-hover-base-styles;
-	@include croco-blocks-border-hover-radius-mobile;
+.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
+	@include rivoblocks-border-hover-widths-mobile;
+	@include rivoblocks-border-hover-base-styles;
+	@include rivoblocks-border-hover-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root:hover {
-		@include croco-blocks-border-hover-widths-tablet;
-		@include croco-blocks-border-hover-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
+		@include rivoblocks-border-hover-widths-tablet;
+		@include rivoblocks-border-hover-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu.croco-blocks-ssr-editor-root:hover {
-		@include croco-blocks-border-hover-widths-desktop;
-		@include croco-blocks-border-hover-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
+		@include rivoblocks-border-hover-widths-desktop;
+		@include rivoblocks-border-hover-radius-desktop;
 	}
 }

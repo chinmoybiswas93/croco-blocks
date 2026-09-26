@@ -1,13 +1,13 @@
 @use '../../../scss/shared/unit-select-shared' as *;
 
-.cb-slider-unit-control {
+.rb-slider-unit-control {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	margin-bottom: 12px;
 }
 
-.cb-slider-unit-control__label {
+.rb-slider-unit-control__label {
 	font-size: 11px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -15,7 +15,7 @@
 }
 
 /* Range 60% : number + unit 40% (ratio 3:2) */
-.cb-slider-unit-control__row {
+.rb-slider-unit-control__row {
 	display: grid;
 	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 	gap: 8px;
@@ -23,7 +23,7 @@
 }
 
 /* Solid track, no UA border/outline on the range bar */
-.cb-slider-unit-control__range {
+.rb-slider-unit-control__range {
 	width: 100%;
 	min-width: 0;
 	max-height: 34px;
@@ -43,12 +43,12 @@
 		height: 4px;
 		border: 0;
 		border-radius: 2px;
-		/* Selected segment (left of thumb) — progress set inline via --cb-slider-range-progress */
+		/* Selected segment (left of thumb) — progress set inline via --rb-slider-range-progress */
 		background: linear-gradient(
 			to right,
 			#007cba 0,
-			#007cba var(--cb-slider-range-progress, 0%),
-			#dcdcde var(--cb-slider-range-progress, 0%),
+			#007cba var(--rb-slider-range-progress, 0%),
+			#dcdcde var(--rb-slider-range-progress, 0%),
 			#dcdcde 100%
 		);
 		box-shadow: none;
@@ -93,7 +93,7 @@
 	}
 }
 
-.cb-slider-unit-control__input-wrap {
+.rb-slider-unit-control__input-wrap {
 	display: flex;
 	align-items: stretch;
 	min-width: 0;
@@ -113,7 +113,7 @@
 }
 
 /* Flat field inside outer border — reset UA + editor sidebar input styles */
-.cb-slider-unit-control__input-wrap input.cb-slider-unit-control__native-number {
+.rb-slider-unit-control__input-wrap input.rb-slider-unit-control__native-number {
 	flex: 1 1 auto;
 	min-width: 0;
 	width: 0;
@@ -160,11 +160,11 @@
 	}
 }
 
-.cb-slider-unit-control__input-wrap select.cb-slider-unit-control__unit-select {
-	@include croco-blocks-unit-select;
+.rb-slider-unit-control__input-wrap select.rb-slider-unit-control__unit-select {
+	@include rivoblocks-unit-select;
 }
 
-.cb-slider-unit-control__help {
+.rb-slider-unit-control__help {
 	margin: 0;
 	font-size: 12px;
 	color: #757575;

@@ -12,17 +12,17 @@ import {
 const DEFAULT_OPTIONS = [
 	{
 		value: 'left',
-		label: __( 'Left', 'croco-blocks' ),
+		label: __( 'Left', 'rivoblocks' ),
 		icon: alignLeft,
 	},
 	{
 		value: 'center',
-		label: __( 'Center', 'croco-blocks' ),
+		label: __( 'Center', 'rivoblocks' ),
 		icon: alignCenter,
 	},
 	{
 		value: 'right',
-		label: __( 'Right', 'croco-blocks' ),
+		label: __( 'Right', 'rivoblocks' ),
 		icon: alignRight,
 	},
 ];

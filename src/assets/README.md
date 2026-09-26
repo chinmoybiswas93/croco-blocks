@@ -1,4 +1,4 @@
-# Croco Blocks — front-end source (`src/assets/`)
+# Rivo Blocks — front-end source (`src/assets/`)
 
 Everything consumed by **webpack** (`npm run build`) lives here. `package.json` sets `WP_SOURCE_PATH=src/assets` so `@wordpress/scripts` discovers `**/block.json` under this tree and outputs to `build/`.
 

@@ -2,26 +2,26 @@
 /**
  * Block registration, shared attributes, and front-end style enqueue.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\Controllers;
+namespace RivoBlocks\Controllers;
 
-use CrocoBlocks\Core\Plugin;
-use CrocoBlocks\BlockSupport\AdvancedSpacingAttributes;
-use CrocoBlocks\BlockSupport\InstanceCss;
+use RivoBlocks\Core\Plugin;
+use RivoBlocks\BlockSupport\AdvancedSpacingAttributes;
+use RivoBlocks\BlockSupport\InstanceCss;
 
 class BlockController {
 
 	/**
-	 * Merge shared Advanced-tab spacing attributes into every croco-blocks block.
+	 * Merge shared Advanced-tab spacing attributes into every rivoblocks block.
 	 *
 	 * @param array  $args Block type settings.
-	 * @param string $name Block name (e.g. croco-blocks/navigation-menu).
+	 * @param string $name Block name (e.g. rivoblocks/navigation-menu).
 	 * @return array
 	 */
 	public static function merge_advanced_spacing_attributes( $args, $name ) {
-		if ( ! is_string( $name ) || strpos( $name, 'croco-blocks/' ) !== 0 ) {
+		if ( ! is_string( $name ) || strpos( $name, 'rivoblocks/' ) !== 0 ) {
 			return $args;
 		}
 
@@ -43,7 +43,7 @@ class BlockController {
 		$active = Plugin::get_active_blocks();
 
 		foreach ( $active as $slug ) {
-			$block_dir = CROCO_BLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug;
+			$block_dir = RIVOBLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug;
 
 			if ( file_exists( $block_dir . '/block.json' ) ) {
 				register_block_type( $block_dir );
@@ -57,7 +57,7 @@ class BlockController {
 			$missing = array();
 
 			foreach ( $all as $slug ) {
-				if ( ! file_exists( CROCO_BLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug . '/block.json' ) ) {
+				if ( ! file_exists( RIVOBLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug . '/block.json' ) ) {
 					$missing[] = $slug;
 				}
 			}
@@ -70,7 +70,7 @@ class BlockController {
 						echo esc_html(
 							sprintf(
 								/* translators: 1: npm command, 2: block names */
-								__( 'Croco Blocks: run %1$s in the plugin folder so blocks load (%2$s).', 'croco-blocks' ),
+								__( 'Rivo Blocks: run %1$s in the plugin folder so blocks load (%2$s).', 'rivoblocks' ),
 								'npm run build',
 								implode( ', ', $missing )
 							)
@@ -95,11 +95,11 @@ class BlockController {
 		}
 
 		$name = isset( $parsed_block['blockName'] ) ? $parsed_block['blockName'] : '';
-		if ( ! is_string( $name ) || strpos( $name, 'croco-blocks/' ) !== 0 ) {
+		if ( ! is_string( $name ) || strpos( $name, 'rivoblocks/' ) !== 0 ) {
 			return $block_content;
 		}
 
-		$slug       = substr( $name, strlen( 'croco-blocks/' ) );
+		$slug       = substr( $name, strlen( 'rivoblocks/' ) );
 		$block_type = \WP_Block_Type_Registry::get_instance()->get_registered( $name );
 
 		if ( $block_type && ! empty( $block_type->style_handles ) ) {
@@ -109,20 +109,20 @@ class BlockController {
 			return $block_content;
 		}
 
-		$path = CROCO_BLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug . '/style-index.css';
-		$url  = CROCO_BLOCKS_PLUGIN_URL . 'build/blocks/' . $slug . '/style-index.css';
+		$path = RIVOBLOCKS_PLUGIN_DIR . 'build/blocks/' . $slug . '/style-index.css';
+		$url  = RIVOBLOCKS_PLUGIN_URL . 'build/blocks/' . $slug . '/style-index.css';
 
 		if ( ! file_exists( $path ) ) {
 			return $block_content;
 		}
 
-		$handle = 'croco-blocks-' . $slug . '-style-fallback';
+		$handle = 'rivoblocks-' . $slug . '-style-fallback';
 		if ( ! wp_style_is( $handle, 'registered' ) ) {
 			wp_register_style(
 				$handle,
 				$url,
 				array(),
-				CROCO_BLOCKS_VERSION
+				RIVOBLOCKS_VERSION
 			);
 		}
 		wp_enqueue_style( $handle );

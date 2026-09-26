@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from '@wordpress/element';
 import {
-	getCrocoInstanceCssSelector,
+	getRivoInstanceCssSelector,
 	shouldUseExternalInstanceCss,
 	sanitizeCbInstanceKey,
-} from '../utils/crocoInstanceCssSelectors';
+} from '../utils/rivoInstanceCssSelectors';
 
 /**
  * Injects a style rule into the block document (iframe) head; cleans up on change/unmount.
@@ -13,7 +13,7 @@ import {
  * @param {string} cssText   Declaration string (no outer braces).
  * @return {Object} Ref to pass to useBlockProps.
  */
-export function useCrocoInstanceStylesheet( blockName, attributes, cssText ) {
+export function useRivoInstanceStylesheet( blockName, attributes, cssText ) {
 	const ref = useRef( null );
 
 	useLayoutEffect( () => {
@@ -26,13 +26,13 @@ export function useCrocoInstanceStylesheet( blockName, attributes, cssText ) {
 		const anchor = attributes?.anchor
 			? String( attributes.anchor ).trim()
 			: '';
-		const key = sanitizeCbInstanceKey( attributes?.cbInstanceKey );
+		const key = sanitizeCbInstanceKey( attributes?.rbInstanceKey );
 		const unique =
 			key ||
 			( anchor ? anchor.replace( /[^a-zA-Z0-9_-]/g, '' ) : '' ) ||
 			'legacy';
 		const styleId =
-			'croco-cb-inst-' +
+			'rivo-rb-inst-' +
 			blockName.replace( /\//g, '-' ) +
 			'-' +
 			unique;
@@ -40,14 +40,14 @@ export function useCrocoInstanceStylesheet( blockName, attributes, cssText ) {
 		const enabled =
 			shouldUseExternalInstanceCss( attributes ) &&
 			cssText &&
-			getCrocoInstanceCssSelector( blockName, attributes );
+			getRivoInstanceCssSelector( blockName, attributes );
 
 		if ( ! enabled ) {
 			doc.getElementById( styleId )?.remove();
 			return undefined;
 		}
 
-		const selector = getCrocoInstanceCssSelector( blockName, attributes );
+		const selector = getRivoInstanceCssSelector( blockName, attributes );
 		const full = `${ selector }{${ cssText }}`;
 
 		let node = doc.getElementById( styleId );

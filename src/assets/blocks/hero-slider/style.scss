@@ -1,7 +1,7 @@
 @use '../../scss/shared/responsive-spacing-frontend' as *;
 @use '../../scss/shared/responsive-border-frontend' as *;
 
-.cb-hero-slider {
+.rb-hero-slider {
 	position: relative;
 	overflow: hidden;
 	color: inherit;
@@ -23,8 +23,8 @@
 		transition: transform 0.9s ease, opacity 0.9s ease;
 		background-repeat: no-repeat;
 		background-size: cover;
-		background-position: var(--cb-hero-slide-focal, 50% 50%);
-		background-image: var(--cb-hero-slide-bg, none);
+		background-position: var(--rb-hero-slide-focal, 50% 50%);
+		background-image: var(--rb-hero-slide-bg, none);
 	}
 
 	&__slide--is-active {
@@ -50,21 +50,21 @@
 		inset: 0;
 		z-index: 0;
 		background: var(
-			--cb-hero-slider-overlay-gradient,
-			var(--cb-hero-slider-overlay-color, transparent)
+			--rb-hero-slider-overlay-gradient,
+			var(--rb-hero-slider-overlay-color, transparent)
 		);
-		opacity: var(--cb-hero-slider-overlay-opacity, 0.5);
+		opacity: var(--rb-hero-slider-overlay-opacity, 0.5);
 	}
 
 	&__content {
-		max-width: var(--cb-hero-slider-content-max-width, 960px);
+		max-width: var(--rb-hero-slider-content-max-width, 960px);
 		margin-inline: auto;
 		padding: 3rem 1.5rem;
 		padding-top: var(
-			--cb-hero-slider-content-padding-top-desktop,
+			--rb-hero-slider-content-padding-top-desktop,
 			3rem
 		);
-		text-align: var(--cb-hero-slider-text-align, left);
+		text-align: var(--rb-hero-slider-text-align, left);
 		position: relative;
 		z-index: 1;
 		opacity: 0;
@@ -80,16 +80,16 @@
 	&__heading {
 		margin: 0 0
 			var(
-				--cb-hero-slider-heading-margin-bottom,
+				--rb-hero-slider-heading-margin-bottom,
 				1rem
 			);
-		color: var(--cb-hero-slider-heading-color, inherit);
+		color: var(--rb-hero-slider-heading-color, inherit);
 		font-size: var(
-			--cb-hero-slider-heading-font-size,
+			--rb-hero-slider-heading-font-size,
 			inherit
 		);
 		line-height: var(
-			--cb-hero-slider-heading-line-height,
+			--rb-hero-slider-heading-line-height,
 			normal
 		);
 	}
@@ -97,51 +97,51 @@
 	&__text {
 		margin: 0 0
 			var(
-				--cb-hero-slider-text-margin-bottom,
+				--rb-hero-slider-text-margin-bottom,
 				1.5rem
 			);
-		color: var(--cb-hero-slider-text-color, inherit);
+		color: var(--rb-hero-slider-text-color, inherit);
 		font-size: var(
-			--cb-hero-slider-text-font-size,
+			--rb-hero-slider-text-font-size,
 			inherit
 		);
-		line-height: var(--cb-hero-slider-text-line-height, normal);
+		line-height: var(--rb-hero-slider-text-line-height, normal);
 	}
 
 	&__actions {
 		display: flex;
 		gap: 1rem;
 		justify-content: var(
-			--cb-hero-slider-button-justify,
+			--rb-hero-slider-button-justify,
 			flex-start
 		);
 	}
 
 	&__button {
 		text-decoration: none;
-		background: var(--cb-hero-slider-button-bg) !important;
-		color: var(--cb-hero-slider-button-color) !important;
+		background: var(--rb-hero-slider-button-bg) !important;
+		color: var(--rb-hero-slider-button-color) !important;
 		padding-block: var(
-			--cb-hero-slider-button-padding-y
+			--rb-hero-slider-button-padding-y
 		) !important;
 		padding-inline: var(
-			--cb-hero-slider-button-padding-x
+			--rb-hero-slider-button-padding-x
 		) !important;
 		border-radius: var(
-			--cb-hero-slider-button-radius
+			--rb-hero-slider-button-radius
 		) !important;
 		border-style: solid !important;
 		border-width: var(
-			--cb-hero-slider-button-border-size
+			--rb-hero-slider-button-border-size
 		) !important;
 		border-color: var(
-			--cb-hero-slider-button-border-color,
+			--rb-hero-slider-button-border-color,
 			transparent
 		) !important;
 		margin-top: var(
-			--cb-hero-slider-button-margin-top
+			--rb-hero-slider-button-margin-top
 		) !important;
-		font-size: var(--cb-hero-slider-button-font-size, inherit) !important;
+		font-size: var(--rb-hero-slider-button-font-size, inherit) !important;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -150,23 +150,23 @@
 	&__button:hover,
 	&__button:focus-visible {
 		background: var(
-			--cb-hero-slider-button-bg-hover,
-			var(--cb-hero-slider-button-bg)
+			--rb-hero-slider-button-bg-hover,
+			var(--rb-hero-slider-button-bg)
 		) !important;
 		color: var(
-			--cb-hero-slider-button-color-hover,
-			var(--cb-hero-slider-button-color)
+			--rb-hero-slider-button-color-hover,
+			var(--rb-hero-slider-button-color)
 		) !important;
 	}
 
 	&__button--outline {
 		background: transparent !important;
 		color: var(
-			--cb-hero-slider-button-color,
+			--rb-hero-slider-button-color,
 			currentColor
 		) !important;
 		border-color: var(
-			--cb-hero-slider-button-border-color,
+			--rb-hero-slider-button-border-color,
 			currentColor
 		) !important;
 	}
@@ -179,11 +179,11 @@
 	&__button-icon {
 		display: inline-block;
 		width: var(
-			--cb-hero-slider-button-icon-size-desktop,
+			--rb-hero-slider-button-icon-size-desktop,
 			1em
 		);
 		height: var(
-			--cb-hero-slider-button-icon-size-desktop,
+			--rb-hero-slider-button-icon-size-desktop,
 			1em
 		);
 		object-fit: contain;
@@ -248,39 +248,39 @@
 	/* Height handling */
 	&--height-vh,
 	&--height-fixed {
-		.cb-hero-slider__track,
-		.cb-hero-slider__slide {
-			min-height: var(--cb-hero-slider-height-desktop, 80vh);
+		.rb-hero-slider__track,
+		.rb-hero-slider__slide {
+			min-height: var(--rb-hero-slider-height-desktop, 80vh);
 		}
 
 		@media (max-width: 1024px) {
-			.cb-hero-slider__track,
-			.cb-hero-slider__slide {
-				min-height: var(--cb-hero-slider-height-tablet, 60vh);
+			.rb-hero-slider__track,
+			.rb-hero-slider__slide {
+				min-height: var(--rb-hero-slider-height-tablet, 60vh);
 			}
 
-			.cb-hero-slider__content {
+			.rb-hero-slider__content {
 				padding-top: var(
-					--cb-hero-slider-content-padding-top-tablet,
+					--rb-hero-slider-content-padding-top-tablet,
 					var(
-						--cb-hero-slider-content-padding-top-desktop,
+						--rb-hero-slider-content-padding-top-desktop,
 						3rem
 					)
 				);
 			}
 
-			.cb-hero-slider__button-icon {
+			.rb-hero-slider__button-icon {
 				width: var(
-					--cb-hero-slider-button-icon-size-tablet,
+					--rb-hero-slider-button-icon-size-tablet,
 					var(
-						--cb-hero-slider-button-icon-size-desktop,
+						--rb-hero-slider-button-icon-size-desktop,
 						1em
 					)
 				);
 				height: var(
-					--cb-hero-slider-button-icon-size-tablet,
+					--rb-hero-slider-button-icon-size-tablet,
 					var(
-						--cb-hero-slider-button-icon-size-desktop,
+						--rb-hero-slider-button-icon-size-desktop,
 						1em
 					)
 				);
@@ -288,41 +288,41 @@
 		}
 
 		@media (max-width: 768px) {
-			.cb-hero-slider__track,
-			.cb-hero-slider__slide {
-				min-height: var(--cb-hero-slider-height-mobile, 60vh);
+			.rb-hero-slider__track,
+			.rb-hero-slider__slide {
+				min-height: var(--rb-hero-slider-height-mobile, 60vh);
 			}
 
-			.cb-hero-slider__content {
+			.rb-hero-slider__content {
 				padding-top: var(
-					--cb-hero-slider-content-padding-top-mobile,
+					--rb-hero-slider-content-padding-top-mobile,
 					var(
-						--cb-hero-slider-content-padding-top-tablet,
+						--rb-hero-slider-content-padding-top-tablet,
 						var(
-							--cb-hero-slider-content-padding-top-desktop,
+							--rb-hero-slider-content-padding-top-desktop,
 							3rem
 						)
 					)
 				);
 			}
 
-			.cb-hero-slider__button-icon {
+			.rb-hero-slider__button-icon {
 				width: var(
-					--cb-hero-slider-button-icon-size-mobile,
+					--rb-hero-slider-button-icon-size-mobile,
 					var(
-						--cb-hero-slider-button-icon-size-tablet,
+						--rb-hero-slider-button-icon-size-tablet,
 						var(
-							--cb-hero-slider-button-icon-size-desktop,
+							--rb-hero-slider-button-icon-size-desktop,
 							1em
 						)
 					)
 				);
 				height: var(
-					--cb-hero-slider-button-icon-size-mobile,
+					--rb-hero-slider-button-icon-size-mobile,
 					var(
-						--cb-hero-slider-button-icon-size-tablet,
+						--rb-hero-slider-button-icon-size-tablet,
 						var(
-							--cb-hero-slider-button-icon-size-desktop,
+							--rb-hero-slider-button-icon-size-desktop,
 							1em
 						)
 					)
@@ -332,91 +332,91 @@
 	}
 
 	&--height-auto {
-		.cb-hero-slider__track,
-		.cb-hero-slider__slide {
+		.rb-hero-slider__track,
+		.rb-hero-slider__slide {
 			min-height: auto;
 		}
 	}
 }
 
 @media (max-width: 1024px) {
-	.cb-hero-slider__heading {
+	.rb-hero-slider__heading {
 		margin-bottom: var(
-			--cb-hero-slider-heading-margin-bottom-tablet,
+			--rb-hero-slider-heading-margin-bottom-tablet,
 			var(
-				--cb-hero-slider-heading-margin-bottom-desktop,
-				var(--cb-hero-slider-heading-margin-bottom, 1rem)
+				--rb-hero-slider-heading-margin-bottom-desktop,
+				var(--rb-hero-slider-heading-margin-bottom, 1rem)
 			)
 		);
 		font-size: var(
-			--cb-hero-slider-heading-font-size-tablet,
+			--rb-hero-slider-heading-font-size-tablet,
 			var(
-				--cb-hero-slider-heading-font-size-desktop,
-				var(--cb-hero-slider-heading-font-size, inherit)
+				--rb-hero-slider-heading-font-size-desktop,
+				var(--rb-hero-slider-heading-font-size, inherit)
 			)
 		);
 	}
 
-	.cb-hero-slider__text {
+	.rb-hero-slider__text {
 		margin-bottom: var(
-			--cb-hero-slider-text-margin-bottom-tablet,
+			--rb-hero-slider-text-margin-bottom-tablet,
 			var(
-				--cb-hero-slider-text-margin-bottom-desktop,
-				var(--cb-hero-slider-text-margin-bottom, 1.5rem)
+				--rb-hero-slider-text-margin-bottom-desktop,
+				var(--rb-hero-slider-text-margin-bottom, 1.5rem)
 			)
 		);
 		font-size: var(
-			--cb-hero-slider-text-font-size-tablet,
+			--rb-hero-slider-text-font-size-tablet,
 			var(
-				--cb-hero-slider-text-font-size-desktop,
-				var(--cb-hero-slider-text-font-size, inherit)
+				--rb-hero-slider-text-font-size-desktop,
+				var(--rb-hero-slider-text-font-size, inherit)
 			)
 		);
 	}
 }
 
 @media (max-width: 768px) {
-	.cb-hero-slider__heading {
+	.rb-hero-slider__heading {
 		margin-bottom: var(
-			--cb-hero-slider-heading-margin-bottom-mobile,
+			--rb-hero-slider-heading-margin-bottom-mobile,
 			var(
-				--cb-hero-slider-heading-margin-bottom-tablet,
+				--rb-hero-slider-heading-margin-bottom-tablet,
 				var(
-					--cb-hero-slider-heading-margin-bottom-desktop,
-					var(--cb-hero-slider-heading-margin-bottom, 1rem)
+					--rb-hero-slider-heading-margin-bottom-desktop,
+					var(--rb-hero-slider-heading-margin-bottom, 1rem)
 				)
 			)
 		);
 		font-size: var(
-			--cb-hero-slider-heading-font-size-mobile,
+			--rb-hero-slider-heading-font-size-mobile,
 			var(
-				--cb-hero-slider-heading-font-size-tablet,
+				--rb-hero-slider-heading-font-size-tablet,
 				var(
-					--cb-hero-slider-heading-font-size-desktop,
-					var(--cb-hero-slider-heading-font-size, inherit)
+					--rb-hero-slider-heading-font-size-desktop,
+					var(--rb-hero-slider-heading-font-size, inherit)
 				)
 			)
 		);
 	}
 
-	.cb-hero-slider__text {
+	.rb-hero-slider__text {
 		margin-bottom: var(
-			--cb-hero-slider-text-margin-bottom-mobile,
+			--rb-hero-slider-text-margin-bottom-mobile,
 			var(
-				--cb-hero-slider-text-margin-bottom-tablet,
+				--rb-hero-slider-text-margin-bottom-tablet,
 				var(
-					--cb-hero-slider-text-margin-bottom-desktop,
-					var(--cb-hero-slider-text-margin-bottom, 1.5rem)
+					--rb-hero-slider-text-margin-bottom-desktop,
+					var(--rb-hero-slider-text-margin-bottom, 1.5rem)
 				)
 			)
 		);
 		font-size: var(
-			--cb-hero-slider-text-font-size-mobile,
+			--rb-hero-slider-text-font-size-mobile,
 			var(
-				--cb-hero-slider-text-font-size-tablet,
+				--rb-hero-slider-text-font-size-tablet,
 				var(
-					--cb-hero-slider-text-font-size-desktop,
-					var(--cb-hero-slider-text-font-size, inherit)
+					--rb-hero-slider-text-font-size-desktop,
+					var(--rb-hero-slider-text-font-size, inherit)
 				)
 			)
 		);
@@ -424,76 +424,76 @@
 }
 
 // Front end + SSR preview: one root with spacing. Editor wraps SSR in an extra
-// div.croco-blocks-ssr-editor-root — exclude it so padding/margin are not doubled.
-.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-	@include croco-blocks-spacing-longhands-mobile;
-	@include croco-blocks-alignfull-margins-mobile;
+// div.rivoblocks-ssr-editor-root — exclude it so padding/margin are not doubled.
+.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+	@include rivoblocks-spacing-longhands-mobile;
+	@include rivoblocks-alignfull-margins-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-spacing-longhands-tablet;
-		@include croco-blocks-alignfull-margins-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-spacing-longhands-tablet;
+		@include rivoblocks-alignfull-margins-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-spacing-longhands-desktop;
-		@include croco-blocks-alignfull-margins-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-spacing-longhands-desktop;
+		@include rivoblocks-alignfull-margins-desktop;
 	}
 }
 
-.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-	@include croco-blocks-border-widths-mobile;
-	@include croco-blocks-border-base-styles;
-	@include croco-blocks-border-radius-mobile;
+.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+	@include rivoblocks-border-widths-mobile;
+	@include rivoblocks-border-base-styles;
+	@include rivoblocks-border-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-border-widths-tablet;
-		@include croco-blocks-border-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-border-widths-tablet;
+		@include rivoblocks-border-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-border-widths-desktop;
-		@include croco-blocks-border-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-border-widths-desktop;
+		@include rivoblocks-border-radius-desktop;
 	}
 }
 
-.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
-	@include croco-blocks-border-hover-widths-mobile;
-	@include croco-blocks-border-hover-base-styles;
-	@include croco-blocks-border-hover-radius-mobile;
+.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
+	@include rivoblocks-border-hover-widths-mobile;
+	@include rivoblocks-border-hover-base-styles;
+	@include rivoblocks-border-hover-radius-mobile;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
-		@include croco-blocks-border-hover-widths-tablet;
-		@include croco-blocks-border-hover-radius-tablet;
+@media (min-width: $rb-spacing-bp-tablet) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
+		@include rivoblocks-border-hover-widths-tablet;
+		@include rivoblocks-border-hover-radius-tablet;
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
-		@include croco-blocks-border-hover-widths-desktop;
-		@include croco-blocks-border-hover-radius-desktop;
+@media (min-width: $rb-spacing-bp-desktop) {
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
+		@include rivoblocks-border-hover-widths-desktop;
+		@include rivoblocks-border-hover-radius-desktop;
 	}
 }
 
 /*
  * Editor canvas only: outer useBlockProps + editor.scss apply Advanced spacing/border on
- * .croco-blocks-ssr-editor-root. SSR inner get_block_wrapper_attributes() repeats
- * wp-block-croco-blocks-hero-slider, so rules above would duplicate — extra padding and
+ * .rivoblocks-ssr-editor-root. SSR inner get_block_wrapper_attributes() repeats
+ * wp-block-rivoblocks-hero-slider, so rules above would duplicate — extra padding and
  * borders vs front end. Strip Advanced longhands from the inner node.
  */
-.croco-blocks-ssr-editor-root
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root),
-.croco-blocks-ssr-editor-root
-	.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
+.rivoblocks-ssr-editor-root
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root),
+.rivoblocks-ssr-editor-root
+	.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
 	margin: 0;
 	padding: 0;
 	border-style: none;
@@ -501,11 +501,11 @@
 	border-radius: 0;
 }
 
-@media (min-width: $cb-spacing-bp-tablet) {
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root),
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
+@media (min-width: $rb-spacing-bp-tablet) {
+	.rivoblocks-ssr-editor-root
+		.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root),
+	.rivoblocks-ssr-editor-root
+		.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
 		margin: 0;
 		padding: 0;
 		border-style: none;
@@ -514,15 +514,333 @@
 	}
 }
 
-@media (min-width: $cb-spacing-bp-desktop) {
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root),
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-hero-slider:not(.croco-blocks-ssr-editor-root):hover {
+@media (min-width: $rb-spacing-bp-desktop) {
+	.rivoblocks-ssr-editor-root
+		.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root),
+	.rivoblocks-ssr-editor-root
+		.wp-block-rivoblocks-hero-slider:not(.rivoblocks-ssr-editor-root):hover {
 		margin: 0;
 		padding: 0;
 		border-style: none;
 		border-width: 0;
 		border-radius: 0;
+	}
+}
+
+/* Doubled class so the radius wins over the shared Advanced-tab border rules. */
+.rb-hero-slider.rb-hero-slider--split.wp-block-rivoblocks-hero-slider {
+	border-radius: var(--rb-hero-slider-container-radius, 0);
+}
+
+/* ==========================================================================
+   Split layout: copy panel beside an image, controls bottom-left.
+   Colours and sizes come from custom properties (set inline from block
+   attributes); the defaults below only apply when an attribute is unset.
+   ========================================================================== */
+
+.rb-hero-slider--split {
+	--rb-split-accent: var(--rb-hero-slider-accent, #6db82e);
+	--rb-split-pad-x: 56px;
+	--rb-split-pad-top: 52px;
+	--rb-split-controls-bottom: 40px;
+
+	/* Defaults for the primary button so its !important rules resolve. */
+	--rb-hero-slider-button-bg: var(--rb-split-accent);
+	--rb-hero-slider-button-color: #0b2e17;
+	--rb-hero-slider-button-padding-y: 15px;
+	--rb-hero-slider-button-padding-x: 28px;
+	--rb-hero-slider-button-radius: 999px;
+	--rb-hero-slider-button-border-size: 0px;
+
+	background: var(--rb-hero-slider-container-bg, #0b2e17);
+	color: #fff;
+
+	.rb-hero-slider__slide {
+		display: block;
+		background: none;
+	}
+
+	.rb-hero-slider__split {
+		display: grid;
+		grid-template-columns:
+			minmax(0, 1fr)
+			min(var(--rb-hero-slider-media-width, 560px), 46%);
+		height: 100%;
+		min-height: inherit;
+	}
+
+	.rb-hero-slider__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 22px;
+		box-sizing: border-box;
+		padding: var(--rb-split-pad-top) 40px 110px var(--rb-split-pad-x);
+		opacity: 0;
+		transform: translateY(16px);
+		transition: opacity 0.6s ease, transform 0.6s ease;
+	}
+
+	.rb-hero-slider__slide--is-active .rb-hero-slider__copy {
+		opacity: 1;
+		transform: none;
+	}
+
+	.rb-hero-slider__eyebrow {
+		padding: 6px 14px;
+		border: 1px solid
+			color-mix(in srgb, var(--rb-split-accent) 45%, transparent);
+		border-radius: 999px;
+		color: var(--rb-split-accent);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.rb-hero-slider__heading {
+		margin: 0;
+		color: var(--rb-hero-slider-heading-color, #fff);
+		font-size: var(--rb-hero-slider-heading-font-size, 52px);
+		font-weight: 800;
+		line-height: var(--rb-hero-slider-heading-line-height, 1.05);
+		letter-spacing: -0.02em;
+	}
+
+	.rb-hero-slider__heading-accent {
+		color: var(--rb-split-accent);
+	}
+
+	.rb-hero-slider__text {
+		max-width: 430px;
+		margin: 0;
+		color: var(--rb-hero-slider-text-color, rgba(255, 255, 255, 0.78));
+		font-size: var(--rb-hero-slider-text-font-size, 18px);
+		line-height: var(--rb-hero-slider-text-line-height, 1.55);
+	}
+
+	.rb-hero-slider__text p {
+		margin: 0;
+	}
+
+	.rb-hero-slider__actions {
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.rb-hero-slider__button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 52px;
+		box-sizing: border-box;
+		font-size: 16px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.rb-hero-slider__button-secondary {
+		display: inline-flex;
+		align-items: center;
+		min-height: 52px;
+		box-sizing: border-box;
+		padding: 0 28px;
+		border: 1.5px solid rgba(255, 255, 255, 0.35);
+		border-radius: 999px;
+		color: inherit;
+		font-size: 16px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: border-color 0.2s ease, background 0.2s ease;
+	}
+
+	.rb-hero-slider__button-secondary:hover,
+	.rb-hero-slider__button-secondary:focus-visible {
+		border-color: var(--rb-split-accent);
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	/* Media panel. */
+	.rb-hero-slider__media {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 20px 20px 20px 0;
+		overflow: hidden;
+		border-radius: max(
+			calc(var(--rb-hero-slider-container-radius, 0px) - 8px),
+			0px
+		);
+		background: var(--rb-hero-slider-media-bg, #e3f0d8);
+		color: #0a6b2e;
+	}
+
+	.rb-hero-slider__media-img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.rb-hero-slider__media-placeholder {
+		opacity: 0.5;
+	}
+
+	.rb-hero-slider__chip {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		padding: 6px 12px;
+		border-radius: 12px;
+		background: var(--rb-hero-slider-chip-bg, #f2b01e);
+		color: var(--rb-hero-slider-chip-color, #0b2e17);
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	/* Controls: arrows, dots and counter share one row under the copy. */
+	.rb-hero-slider__controls {
+		position: absolute;
+		left: var(--rb-split-pad-x);
+		right: calc(
+			min(var(--rb-hero-slider-media-width, 560px), 46%) + 40px
+		);
+		bottom: var(--rb-split-controls-bottom);
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.rb-hero-slider__arrow {
+		position: static;
+		transform: none;
+		width: 44px;
+		height: 44px;
+		flex: 0 0 44px;
+		border: 1.5px solid rgba(255, 255, 255, 0.35);
+		background: transparent;
+		color: #fff;
+		font-size: 18px;
+		line-height: 1;
+	}
+
+	.rb-hero-slider__arrow--next {
+		border-color: transparent;
+		background: var(--rb-split-accent);
+		color: #0b2e17;
+	}
+
+	.rb-hero-slider__arrow:hover,
+	.rb-hero-slider__arrow:focus-visible {
+		background: rgba(255, 255, 255, 0.14);
+	}
+
+	.rb-hero-slider__arrow--next:hover,
+	.rb-hero-slider__arrow--next:focus-visible {
+		background: color-mix(in srgb, var(--rb-split-accent) 80%, #fff);
+	}
+
+	.rb-hero-slider__dots {
+		position: static;
+		transform: none;
+		margin-left: 8px;
+		gap: 8px;
+	}
+
+	.rb-hero-slider__dot {
+		width: 12px;
+		height: 12px;
+		padding: 0;
+		background: color-mix(in srgb, var(--rb-split-accent) 30%, #0b2e17);
+		transition: width 0.25s ease, background 0.25s ease;
+	}
+
+	.rb-hero-slider__dot--is-active {
+		width: 32px;
+		background: var(--rb-split-accent);
+		transform: none;
+	}
+
+	.rb-hero-slider__counter {
+		margin-left: auto;
+		color: rgba(255, 255, 255, 0.6);
+		font-size: 14px;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (max-width: 1024px) {
+		--rb-split-pad-x: 40px;
+
+		.rb-hero-slider__heading {
+			font-size: var(--rb-hero-slider-heading-font-size-tablet, 42px);
+		}
+	}
+
+	@media (max-width: 768px) {
+		--rb-split-pad-x: 20px;
+		--rb-split-pad-top: 14px;
+		--rb-split-controls-bottom: 20px;
+
+		.rb-hero-slider__split {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: 128px minmax(0, 1fr);
+		}
+
+		.rb-hero-slider__media {
+			order: -1;
+			margin: 14px 14px 0;
+		}
+
+		.rb-hero-slider__copy {
+			gap: 14px;
+			padding: var(--rb-split-pad-top) var(--rb-split-pad-x) 76px;
+		}
+
+		.rb-hero-slider__copy > * {
+			flex-shrink: 0;
+		}
+
+		.rb-hero-slider__eyebrow,
+		.rb-hero-slider__button-secondary,
+		.rb-hero-slider__counter {
+			display: none;
+		}
+
+		.rb-hero-slider__heading {
+			font-size: var(--rb-hero-slider-heading-font-size-mobile, 30px);
+			line-height: 1.08;
+		}
+
+		.rb-hero-slider__text {
+			max-height: 44px;
+			overflow: hidden;
+			font-size: var(--rb-hero-slider-text-font-size-mobile, 14px);
+		}
+
+		.rb-hero-slider__actions,
+		.rb-hero-slider__button {
+			width: 100%;
+			justify-content: center;
+		}
+
+		.rb-hero-slider__controls {
+			left: var(--rb-split-pad-x);
+			right: var(--rb-split-pad-x);
+			justify-content: space-between;
+		}
+
+		.rb-hero-slider__dots {
+			margin-left: 0;
+			flex: 1 1 auto;
+			justify-content: center;
+		}
+
+		.rb-hero-slider__arrow--next {
+			order: 3;
+		}
 	}
 }

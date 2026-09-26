@@ -8,6 +8,7 @@ import './editor.scss';
 import {
 	useBlockEditContext,
 	useBlockProps,
+	useSetting,
 	MediaPlaceholder,
 	MediaUpload,
 	MediaUploadCheck,
@@ -30,13 +31,13 @@ import {
 } from '../../utils/spacingKeys';
 import { getCoreStyleInlineFromAttributes } from '../../utils/blockStyleInline';
 import { getAdvancedBackgroundStyle } from '../../utils/advancedBackground';
-import { useCrocoInstanceKey } from '../../hooks/useCrocoInstanceKey';
-import { useCrocoInstanceStylesheet } from '../../hooks/useCrocoInstanceStylesheet';
-import { buildCrocoInstanceCssText } from '../../utils/crocoInstanceCssText';
+import { useRivoInstanceKey } from '../../hooks/useRivoInstanceKey';
+import { useRivoInstanceStylesheet } from '../../hooks/useRivoInstanceStylesheet';
+import { buildRivoInstanceCssText } from '../../utils/rivoInstanceCssText';
 import {
 	getInstanceWrapperClassString,
 	shouldUseExternalInstanceCss,
-} from '../../utils/crocoInstanceCssSelectors';
+} from '../../utils/rivoInstanceCssSelectors';
 
 const DEFAULT_SLIDE = {
 	id: null,
@@ -49,6 +50,13 @@ const DEFAULT_SLIDE = {
 	buttonLabel: '',
 	buttonUrl: '',
 	buttonNewTab: false,
+	// Split layout only.
+	eyebrow: '',
+	headingAccent: '',
+	chip: '',
+	secondaryLabel: '',
+	secondaryUrl: '',
+	secondaryNewTab: false,
 };
 
 const SLIDER_PX_UNITS = [ { value: 'px', label: 'px' } ];
@@ -131,21 +139,33 @@ registerBlockType( metadata.name, {
 			buttonIconSizeTablet,
 			buttonIconSizeMobile,
 			buttonStyle,
+			layout,
+			showCounter,
+			containerBgColor,
+			containerRadius,
+			accentColor,
+			mediaBgColor,
+			splitMediaWidth,
 		} = attributes;
+		const isSplit = layout === 'split';
 
-		useCrocoInstanceKey(
+		useRivoInstanceKey(
 			attributes,
 			setAttributes,
 			clientId,
 			metadata.name
 		);
 
+		// Theme.json's registered font-size scale — offered as one-shot
+		// preset starting values on the Title/Text font size controls.
+		const fontSizePresets = useSetting( 'typography.fontSizes' );
+
 		const instanceCssText = useMemo(
-			() => buildCrocoInstanceCssText( metadata.name, attributes ),
+			() => buildRivoInstanceCssText( metadata.name, attributes ),
 			[ attributes ]
 		);
 
-		const instanceStyleRef = useCrocoInstanceStylesheet(
+		const instanceStyleRef = useRivoInstanceStylesheet(
 			metadata.name,
 			attributes,
 			instanceCssText
@@ -156,7 +176,7 @@ registerBlockType( metadata.name, {
 		const blockProps = useBlockProps( {
 			ref: instanceStyleRef,
 			className: [
-				'croco-blocks-ssr-editor-root',
+				'rivoblocks-ssr-editor-root',
 				getInstanceWrapperClassString( metadata.name, attributes ),
 			]
 				.filter( Boolean )
@@ -334,25 +354,57 @@ registerBlockType( metadata.name, {
 		const settingsContent = (
 			<>
 				<PanelBody
-					title={ __( 'Slider Settings', 'croco-blocks' ) }
+					title={ __( 'Slider Settings', 'rivoblocks' ) }
 					initialOpen={ true }
 				>
+					<SelectControl
+						label={ __( 'Layout', 'rivoblocks' ) }
+						value={ layout || 'overlay' }
+						options={ [
+							{
+								label: __(
+									'Overlay (image behind text)',
+									'rivoblocks'
+								),
+								value: 'overlay',
+							},
+							{
+								label: __(
+									'Split (text beside image)',
+									'rivoblocks'
+								),
+								value: 'split',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { layout: value } )
+						}
+					/>
+					{ isSplit && (
+						<ToggleControl
+							label={ __( 'Show slide counter', 'rivoblocks' ) }
+							checked={ !! showCounter }
+							onChange={ ( value ) =>
+								setAttributes( { showCounter: value } )
+							}
+						/>
+					) }
 					<ToggleControl
-						label={ __( 'Show arrows', 'croco-blocks' ) }
+						label={ __( 'Show arrows', 'rivoblocks' ) }
 						checked={ showArrows }
 						onChange={ ( value ) =>
 							setAttributes( { showArrows: value } )
 						}
 					/>
 					<ToggleControl
-						label={ __( 'Show dots', 'croco-blocks' ) }
+						label={ __( 'Show dots', 'rivoblocks' ) }
 						checked={ showDots }
 						onChange={ ( value ) =>
 							setAttributes( { showDots: value } )
 						}
 					/>
 					<ToggleControl
-						label={ __( 'Autoplay', 'croco-blocks' ) }
+						label={ __( 'Autoplay', 'rivoblocks' ) }
 						checked={ autoplay }
 						onChange={ ( value ) =>
 							setAttributes( { autoplay: value } )
@@ -362,7 +414,7 @@ registerBlockType( metadata.name, {
 						<SliderUnitControl
 							label={ __(
 								'Autoplay speed',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							value={ ( () => {
 								const n =
@@ -386,14 +438,14 @@ registerBlockType( metadata.name, {
 						/>
 					) }
 					<ToggleControl
-						label={ __( 'Loop slides', 'croco-blocks' ) }
+						label={ __( 'Loop slides', 'rivoblocks' ) }
 						checked={ loop }
 						onChange={ ( value ) =>
 							setAttributes( { loop: value } )
 						}
 					/>
 					<ToggleControl
-						label={ __( 'Pause on hover', 'croco-blocks' ) }
+						label={ __( 'Pause on hover', 'rivoblocks' ) }
 						checked={ pauseOnHover }
 						onChange={ ( value ) =>
 							setAttributes( { pauseOnHover: value } )
@@ -401,31 +453,31 @@ registerBlockType( metadata.name, {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Height & Layout', 'croco-blocks' ) }
+					title={ __( 'Height & Layout', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Height mode', 'croco-blocks' ) }
+						label={ __( 'Height mode', 'rivoblocks' ) }
 						value={ heightMode }
 						options={ [
 							{
 								label: __(
 									'Auto (content-based)',
-									'croco-blocks'
+									'rivoblocks'
 								),
 								value: 'auto',
 							},
 							{
 								label: __(
 									'Viewport height (vh)',
-									'croco-blocks'
+									'rivoblocks'
 								),
 								value: 'vh',
 							},
 							{
 								label: __(
 									'Fixed pixels',
-									'croco-blocks'
+									'rivoblocks'
 								),
 								value: 'fixed',
 							},
@@ -438,7 +490,7 @@ registerBlockType( metadata.name, {
 						<ResponsiveUnitControl
 							label={ __(
 								'Heights by breakpoint',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							values={ heightValues }
 							unit={ heightUnit }
@@ -467,30 +519,30 @@ registerBlockType( metadata.name, {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Slides', 'croco-blocks' ) }
+					title={ __( 'Slides', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<Button variant="primary" onClick={ addSlide }>
-						{ __( 'Add slide', 'croco-blocks' ) }
+						{ __( 'Add slide', 'rivoblocks' ) }
 					</Button>
 
 					{ ! hasSlides && (
-						<p className="cb-hero-slider-editor__help">
+						<p className="rb-hero-slider-editor__help">
 							{ __(
 								'Add one or more slides. Each slide can have its own background image, heading, text, and a single call-to-action button.',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 						</p>
 					) }
 
 					{ slides.map( ( slide, index ) => (
 						<div
-							className="cb-hero-slider-editor__slide"
+							className="rb-hero-slider-editor__slide"
 							key={ slide.id || index }
 						>
-							<div className="cb-hero-slider-editor__slide-header">
+							<div className="rb-hero-slider-editor__slide-header">
 								<h4>
-									{ __( 'Slide', 'croco-blocks' ) }{ ' ' }
+									{ __( 'Slide', 'rivoblocks' ) }{ ' ' }
 									{ index + 1 }
 								</h4>
 								<Button
@@ -498,16 +550,18 @@ registerBlockType( metadata.name, {
 									isDestructive
 									onClick={ () => removeSlide( index ) }
 								>
-									{ __( 'Remove', 'croco-blocks' ) }
+									{ __( 'Remove', 'rivoblocks' ) }
 								</Button>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
-									{ __(
-										'Background image',
-										'croco-blocks'
-									) }
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ isSplit
+										? __( 'Slide image', 'rivoblocks' )
+										: __(
+												'Background image',
+												'rivoblocks'
+										  ) }
 								</label>
 								<MediaPlaceholder
 									onSelect={ ( media ) =>
@@ -524,12 +578,12 @@ registerBlockType( metadata.name, {
 									labels={ {
 										title: __(
 											'Background image',
-											'croco-blocks'
+											'rivoblocks'
 										),
 									} }
 									mediaPreview={
 										slide.imageUrl ? (
-											<div className="cb-hero-slider-editor__image-preview">
+											<div className="rb-hero-slider-editor__image-preview">
 												<img
 													src={ slide.imageUrl }
 													alt={
@@ -542,11 +596,11 @@ registerBlockType( metadata.name, {
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
 									{ __(
 										'Image focal point',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								</label>
 								<FocalPointPicker
@@ -563,9 +617,89 @@ registerBlockType( metadata.name, {
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
-									{ __( 'Heading', 'croco-blocks' ) }
+							{ isSplit && (
+								<>
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Eyebrow tag', 'rivoblocks' ) }
+								</label>
+								<input
+									type="text"
+									value={ slide.eyebrow || '' }
+									onChange={ ( event ) =>
+										updateSlide( index, {
+											eyebrow: event.target.value,
+										} )
+									}
+									placeholder="SEEDS · TOOLS"
+								/>
+							</div>
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Second heading line (accent colour)', 'rivoblocks' ) }
+								</label>
+								<input
+									type="text"
+									value={ slide.headingAccent || '' }
+									onChange={ ( event ) =>
+										updateSlide( index, {
+											headingAccent: event.target.value,
+										} )
+									}
+									placeholder="Quality harvest."
+								/>
+							</div>
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Image chip (e.g. price)', 'rivoblocks' ) }
+								</label>
+								<input
+									type="text"
+									value={ slide.chip || '' }
+									onChange={ ( event ) =>
+										updateSlide( index, {
+											chip: event.target.value,
+										} )
+									}
+									placeholder="From 120৳"
+								/>
+							</div>
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Secondary button label', 'rivoblocks' ) }
+								</label>
+								<input
+									type="text"
+									value={ slide.secondaryLabel || '' }
+									onChange={ ( event ) =>
+										updateSlide( index, {
+											secondaryLabel: event.target.value,
+										} )
+									}
+									placeholder="Sales network"
+								/>
+							</div>
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Secondary button URL', 'rivoblocks' ) }
+								</label>
+								<input
+									type="url"
+									value={ slide.secondaryUrl || '' }
+									onChange={ ( event ) =>
+										updateSlide( index, {
+											secondaryUrl: event.target.value,
+										} )
+									}
+									placeholder="https://"
+								/>
+							</div>
+								</>
+							) }
+
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Heading', 'rivoblocks' ) }
 								</label>
 								<input
 									type="text"
@@ -577,14 +711,14 @@ registerBlockType( metadata.name, {
 									}
 									placeholder={ __(
 										'Add heading…',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
-									{ __( 'Text', 'croco-blocks' ) }
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
+									{ __( 'Text', 'rivoblocks' ) }
 								</label>
 								<input
 									type="text"
@@ -596,16 +730,16 @@ registerBlockType( metadata.name, {
 									}
 									placeholder={ __(
 										'Add description…',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
 									{ __(
 										'Button label',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								</label>
 								<input
@@ -619,16 +753,16 @@ registerBlockType( metadata.name, {
 									}
 									placeholder={ __(
 										'Learn more',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
-								<label className="cb-hero-slider-editor__label">
+							<div className="rb-hero-slider-editor__field-group">
+								<label className="rb-hero-slider-editor__label">
 									{ __(
 										'Button URL',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								</label>
 								<input
@@ -644,11 +778,11 @@ registerBlockType( metadata.name, {
 								/>
 							</div>
 
-							<div className="cb-hero-slider-editor__field-group">
+							<div className="rb-hero-slider-editor__field-group">
 								<ToggleControl
 									label={ __(
 										'Open button link in new tab',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 									checked={ slide.buttonNewTab || false }
 									onChange={ ( value ) =>
@@ -667,22 +801,22 @@ registerBlockType( metadata.name, {
 		const stylesContent = (
 			<>
 				<PanelBody
-					title={ __( 'Color', 'croco-blocks' ) }
+					title={ __( 'Color', 'rivoblocks' ) }
 					initialOpen={ true }
 				>
-					<div className="cb-hero-slider-control-group">
-						<div className="cb-hero-slider-control-group-label">
-							{ __( 'Text & heading', 'croco-blocks' ) }
+					<div className="rb-hero-slider-control-group">
+						<div className="rb-hero-slider-control-group-label">
+							{ __( 'Text & heading', 'rivoblocks' ) }
 						</div>
 						<ColorOpacityControl
-							label={ __( 'Text', 'croco-blocks' ) }
+							label={ __( 'Text', 'rivoblocks' ) }
 							color={ textColor }
 							onChange={ ( value ) =>
 								setAttributes( { textColor: value } )
 							}
 						/>
 						<ColorOpacityControl
-							label={ __( 'Heading', 'croco-blocks' ) }
+							label={ __( 'Heading', 'rivoblocks' ) }
 							color={ headingColor }
 							onChange={ ( value ) =>
 								setAttributes( { headingColor: value } )
@@ -690,12 +824,12 @@ registerBlockType( metadata.name, {
 						/>
 					</div>
 
-					<div className="cb-hero-slider-control-group">
-						<div className="cb-hero-slider-control-group-label">
-							{ __( 'Overlay', 'croco-blocks' ) }
+					<div className="rb-hero-slider-control-group">
+						<div className="rb-hero-slider-control-group-label">
+							{ __( 'Overlay', 'rivoblocks' ) }
 						</div>
 						<ColorOpacityControl
-							label={ __( 'Overlay', 'croco-blocks' ) }
+							label={ __( 'Overlay', 'rivoblocks' ) }
 							color={ overlayColor }
 							onChange={ ( value ) =>
 								setAttributes( { overlayColor: value } )
@@ -705,7 +839,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Content top spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ contentTopValues }
 						unit={ contentPaddingTopUnit || 'px' }
@@ -742,24 +876,81 @@ registerBlockType( metadata.name, {
 					/>
 				</PanelBody>
 
+				{ isSplit && (
+					<PanelBody
+						title={ __( 'Split layout', 'rivoblocks' ) }
+						initialOpen={ true }
+					>
+						<ColorOpacityControl
+							label={ __( 'Panel background', 'rivoblocks' ) }
+							color={ containerBgColor }
+							onChange={ ( value ) =>
+								setAttributes( { containerBgColor: value } )
+							}
+						/>
+						<ColorOpacityControl
+							label={ __( 'Accent (tag, highlight, buttons, dots)', 'rivoblocks' ) }
+							color={ accentColor }
+							onChange={ ( value ) =>
+								setAttributes( { accentColor: value } )
+							}
+						/>
+						<ColorOpacityControl
+							label={ __( 'Image area background', 'rivoblocks' ) }
+							color={ mediaBgColor }
+							onChange={ ( value ) =>
+								setAttributes( { mediaBgColor: value } )
+							}
+						/>
+						<SliderUnitControl
+							label={ __( 'Corner radius', 'rivoblocks' ) }
+							value={ Number.isFinite( containerRadius ) ? containerRadius : 0 }
+							unit="px"
+							units={ SLIDER_PX_UNITS }
+							min={ 0 }
+							max={ 64 }
+							step={ 2 }
+							onChange={ ( { value: v } ) =>
+								setAttributes( {
+									containerRadius: Number.isFinite( v ) ? v : 0,
+								} )
+							}
+						/>
+						<SliderUnitControl
+							label={ __( 'Image area width', 'rivoblocks' ) }
+							value={ Number.isFinite( splitMediaWidth ) ? splitMediaWidth : 560 }
+							unit="px"
+							units={ SLIDER_PX_UNITS }
+							min={ 280 }
+							max={ 800 }
+							step={ 10 }
+							onChange={ ( { value: v } ) =>
+								setAttributes( {
+									splitMediaWidth: Number.isFinite( v ) ? v : 560,
+								} )
+							}
+						/>
+					</PanelBody>
+				) }
+
 				<PanelBody
-					title={ __( 'Title & Text', 'croco-blocks' ) }
+					title={ __( 'Title & Text', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Alignment', 'croco-blocks' ) }
+						label={ __( 'Alignment', 'rivoblocks' ) }
 						value={ contentAlign }
 						options={ [
 							{
-								label: __( 'Left', 'croco-blocks' ),
+								label: __( 'Left', 'rivoblocks' ),
 								value: 'left',
 							},
 							{
-								label: __( 'Center', 'croco-blocks' ),
+								label: __( 'Center', 'rivoblocks' ),
 								value: 'center',
 							},
 							{
-								label: __( 'Right', 'croco-blocks' ),
+								label: __( 'Right', 'rivoblocks' ),
 								value: 'right',
 							},
 						] }
@@ -770,7 +961,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Title font size',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ headingFontValues }
 						unit={ headingFontSizeUnit || 'px' }
@@ -779,6 +970,7 @@ registerBlockType( metadata.name, {
 							{ value: 'rem', label: 'rem' },
 							{ value: 'em', label: 'em' },
 						] }
+						presets={ fontSizePresets }
 						onChange={ ( next ) =>
 							setAttributes( {
 								headingFontSizeDesktop:
@@ -813,7 +1005,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Title line height',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={
 							headingLineHeightSetResolved
@@ -967,7 +1159,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Title bottom spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ headingMarginValues }
 						unit={ headingMarginBottomUnit || 'px' }
@@ -1010,7 +1202,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Text font size',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ textFontValues }
 						unit={ textFontSizeUnit || 'px' }
@@ -1019,6 +1211,7 @@ registerBlockType( metadata.name, {
 							{ value: 'rem', label: 'rem' },
 							{ value: 'em', label: 'em' },
 						] }
+						presets={ fontSizePresets }
 						onChange={ ( next ) =>
 							setAttributes( {
 								textFontSizeDesktop:
@@ -1053,7 +1246,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Text line height',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={
 							textLineHeightSetResolved
@@ -1207,7 +1400,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Text bottom spacing',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ textMarginValues }
 						unit={ textMarginBottomUnit || 'px' }
@@ -1250,7 +1443,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Content max width',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ contentMaxWidth || 0 }
 						unit="px"
@@ -1267,23 +1460,23 @@ registerBlockType( metadata.name, {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Button', 'croco-blocks' ) }
+					title={ __( 'Button', 'rivoblocks' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Alignment', 'croco-blocks' ) }
+						label={ __( 'Alignment', 'rivoblocks' ) }
 						value={ buttonAlign || 'left' }
 						options={ [
 							{
-								label: __( 'Left', 'croco-blocks' ),
+								label: __( 'Left', 'rivoblocks' ),
 								value: 'left',
 							},
 							{
-								label: __( 'Center', 'croco-blocks' ),
+								label: __( 'Center', 'rivoblocks' ),
 								value: 'center',
 							},
 							{
-								label: __( 'Right', 'croco-blocks' ),
+								label: __( 'Right', 'rivoblocks' ),
 								value: 'right',
 							},
 						] }
@@ -1294,7 +1487,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Vertical padding',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonPaddingY || 0 }
 						unit="px"
@@ -1311,7 +1504,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Horizontal padding',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonPaddingX || 0 }
 						unit="px"
@@ -1328,7 +1521,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Top margin',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonMarginTop || 0 }
 						unit="px"
@@ -1345,7 +1538,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Border radius',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonBorderRadius || 0 }
 						unit="px"
@@ -1362,7 +1555,7 @@ registerBlockType( metadata.name, {
 					<SliderUnitControl
 						label={ __(
 							'Border width',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonBorderWidth || 0 }
 						unit="px"
@@ -1376,14 +1569,14 @@ registerBlockType( metadata.name, {
 							} )
 						}
 					/>
-					<div className="cb-hero-slider-editor__field-group">
-						<div className="cb-hero-slider-control-group-label">
-							{ __( 'Colors', 'croco-blocks' ) }
+					<div className="rb-hero-slider-editor__field-group">
+						<div className="rb-hero-slider-control-group-label">
+							{ __( 'Colors', 'rivoblocks' ) }
 						</div>
 						<ColorOpacityControl
 							label={ __(
 								'Background',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ buttonBgColor }
 							onChange={ ( value ) =>
@@ -1395,7 +1588,7 @@ registerBlockType( metadata.name, {
 						<ColorOpacityControl
 							label={ __(
 								'Background (hover)',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ buttonBgColorHover }
 							onChange={ ( value ) =>
@@ -1405,7 +1598,7 @@ registerBlockType( metadata.name, {
 							}
 						/>
 						<ColorOpacityControl
-							label={ __( 'Text', 'croco-blocks' ) }
+							label={ __( 'Text', 'rivoblocks' ) }
 							color={ buttonTextColor }
 							onChange={ ( value ) =>
 								setAttributes( {
@@ -1416,7 +1609,7 @@ registerBlockType( metadata.name, {
 						<ColorOpacityControl
 							label={ __(
 								'Text (hover)',
-								'croco-blocks'
+								'rivoblocks'
 							) }
 							color={ buttonTextColorHover }
 							onChange={ ( value ) =>
@@ -1426,7 +1619,7 @@ registerBlockType( metadata.name, {
 							}
 						/>
 						<ColorOpacityControl
-							label={ __( 'Border', 'croco-blocks' ) }
+							label={ __( 'Border', 'rivoblocks' ) }
 							color={ buttonBorderColor }
 							onChange={ ( value ) =>
 								setAttributes( {
@@ -1435,9 +1628,9 @@ registerBlockType( metadata.name, {
 							}
 						/>
 					</div>
-					<div className="cb-hero-slider-editor__field-group">
-						<label className="cb-hero-slider-editor__label">
-							{ __( 'Button icon', 'croco-blocks' ) }
+					<div className="rb-hero-slider-editor__field-group">
+						<label className="rb-hero-slider-editor__label">
+							{ __( 'Button icon', 'rivoblocks' ) }
 						</label>
 						<MediaUploadCheck>
 							<MediaUpload
@@ -1459,18 +1652,18 @@ registerBlockType( metadata.name, {
 										{ buttonIconUrl
 											? __(
 													'Change icon',
-													'croco-blocks'
+													'rivoblocks'
 												)
 											: __(
 													'Select icon',
-													'croco-blocks'
+													'rivoblocks'
 												) }
 									</Button>
 								) }
 							/>
 						</MediaUploadCheck>
 						{ buttonIconUrl && (
-							<div className="cb-hero-slider-editor__image-preview">
+							<div className="rb-hero-slider-editor__image-preview">
 								<img
 									src={ buttonIconUrl }
 									alt={ buttonIconAlt || '' }
@@ -1488,7 +1681,7 @@ registerBlockType( metadata.name, {
 								>
 									{ __(
 										'Remove icon',
-										'croco-blocks'
+										'rivoblocks'
 									) }
 								</Button>
 							</div>
@@ -1497,7 +1690,7 @@ registerBlockType( metadata.name, {
 					<ResponsiveUnitControl
 						label={ __(
 							'Icon size by breakpoint',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						values={ iconSizeValues }
 						unit="px"
@@ -1528,16 +1721,16 @@ registerBlockType( metadata.name, {
 					<SelectControl
 						label={ __(
 							'Button style',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						value={ buttonStyle || 'filled' }
 						options={ [
 							{
-								label: __( 'Filled', 'croco-blocks' ),
+								label: __( 'Filled', 'rivoblocks' ),
 								value: 'filled',
 							},
 							{
-								label: __( 'Outline', 'croco-blocks' ),
+								label: __( 'Outline', 'rivoblocks' ),
 								value: 'outline',
 							},
 						] }
@@ -1548,7 +1741,7 @@ registerBlockType( metadata.name, {
 					<ToggleControl
 						label={ __(
 							'Show button text',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 						checked={
 							typeof buttonShowText === 'boolean'
@@ -1576,14 +1769,17 @@ registerBlockType( metadata.name, {
 					<ServerSideRender
 						block={ metadata.name }
 						attributes={ attributes }
+						// POST: with ~90 attributes (and slide text) the GET
+						// query string exceeds the server URL limit (HTTP 414).
+						httpMethod="POST"
 					/>
 				) : (
 					<Placeholder
 						icon="images-alt2"
-						label={ __( 'CB Hero Slider', 'croco-blocks' ) }
+						label={ __( 'CB Hero Slider', 'rivoblocks' ) }
 						instructions={ __(
 							'Use the block settings sidebar to add slides and configure the hero slider.',
-							'croco-blocks'
+							'rivoblocks'
 						) }
 					/>
 				) }

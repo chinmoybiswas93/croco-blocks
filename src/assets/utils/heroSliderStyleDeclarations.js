@@ -4,7 +4,7 @@
  * @param {Object} attributes
  * @return {string}
  */
-import { buildAdvancedTabDeclarationsString } from './crocoInstanceCssAdvanced';
+import { buildAdvancedTabDeclarationsString } from './rivoInstanceCssAdvanced';
 
 /**
  * @param {number|string|undefined} val
@@ -182,212 +182,239 @@ export function buildHeroSliderStyleDeclarationsString( a ) {
 
 	const styleVars = [];
 
+	// Split layout: container, accent and media panel (mirrors the PHP builder).
+	const container_bg = a.containerBgColor ?? '';
+	const container_radius = a.containerRadius
+		? parseInt( String( a.containerRadius ), 10 )
+		: 0;
+	const accent_color = a.accentColor ?? '';
+	const media_bg = a.mediaBgColor ?? '';
+	const media_width = a.splitMediaWidth
+		? parseInt( String( a.splitMediaWidth ), 10 )
+		: 0;
+
+	if ( container_bg ) {
+		styleVars.push( `--rb-hero-slider-container-bg:${ String( container_bg ) }` );
+	}
+	if ( container_radius ) {
+		styleVars.push( `--rb-hero-slider-container-radius:${ container_radius }px` );
+	}
+	if ( accent_color ) {
+		styleVars.push( `--rb-hero-slider-accent:${ String( accent_color ) }` );
+	}
+	if ( media_bg ) {
+		styleVars.push( `--rb-hero-slider-media-bg:${ String( media_bg ) }` );
+	}
+	if ( media_width ) {
+		styleVars.push( `--rb-hero-slider-media-width:${ media_width }px` );
+	}
+
 	if ( height_mode !== 'auto' ) {
 		if ( height_desktop ) {
-			styleVars.push( `--cb-hero-slider-height-desktop:${ String( height_desktop ) }` );
+			styleVars.push( `--rb-hero-slider-height-desktop:${ String( height_desktop ) }` );
 		}
 		if ( height_tablet ) {
-			styleVars.push( `--cb-hero-slider-height-tablet:${ String( height_tablet ) }` );
+			styleVars.push( `--rb-hero-slider-height-tablet:${ String( height_tablet ) }` );
 		}
 		if ( height_mobile ) {
-			styleVars.push( `--cb-hero-slider-height-mobile:${ String( height_mobile ) }` );
+			styleVars.push( `--rb-hero-slider-height-mobile:${ String( height_mobile ) }` );
 		}
 	}
 
 	if ( overlay_gradient ) {
-		styleVars.push( `--cb-hero-slider-overlay-gradient:${ String( overlay_gradient ) }` );
+		styleVars.push( `--rb-hero-slider-overlay-gradient:${ String( overlay_gradient ) }` );
 	} else if ( overlay_color ) {
-		styleVars.push( `--cb-hero-slider-overlay-color:${ String( overlay_color ) }` );
+		styleVars.push( `--rb-hero-slider-overlay-color:${ String( overlay_color ) }` );
 	}
 
-	styleVars.push( '--cb-hero-slider-overlay-opacity:1' );
+	styleVars.push( '--rb-hero-slider-overlay-opacity:1' );
 
 	if ( content_align ) {
-		styleVars.push( `--cb-hero-slider-text-align:${ String( content_align ) }` );
+		styleVars.push( `--rb-hero-slider-text-align:${ String( content_align ) }` );
 	}
 
 	if ( heading_color ) {
-		styleVars.push( `--cb-hero-slider-heading-color:${ String( heading_color ) }` );
+		styleVars.push( `--rb-hero-slider-heading-color:${ String( heading_color ) }` );
 	}
 
 	if ( text_color ) {
-		styleVars.push( `--cb-hero-slider-text-color:${ String( text_color ) }` );
+		styleVars.push( `--rb-hero-slider-text-color:${ String( text_color ) }` );
 	}
 
 	if ( heading_font_size_desktop ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-font-size:${ heading_font_size_desktop }${ heading_font_size_unit }`
+			`--rb-hero-slider-heading-font-size:${ heading_font_size_desktop }${ heading_font_size_unit }`
 		);
 		styleVars.push(
-			`--cb-hero-slider-heading-font-size-desktop:${ heading_font_size_desktop }${ heading_font_size_unit }`
+			`--rb-hero-slider-heading-font-size-desktop:${ heading_font_size_desktop }${ heading_font_size_unit }`
 		);
 	} else if ( heading_font_size ) {
-		styleVars.push( `--cb-hero-slider-heading-font-size:${ heading_font_size }px` );
+		styleVars.push( `--rb-hero-slider-heading-font-size:${ heading_font_size }px` );
 	}
 
 	if ( heading_font_size_tablet ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-font-size-tablet:${ heading_font_size_tablet }${ heading_font_size_unit }`
+			`--rb-hero-slider-heading-font-size-tablet:${ heading_font_size_tablet }${ heading_font_size_unit }`
 		);
 	}
 
 	if ( heading_font_size_mobile ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-font-size-mobile:${ heading_font_size_mobile }${ heading_font_size_unit }`
+			`--rb-hero-slider-heading-font-size-mobile:${ heading_font_size_mobile }${ heading_font_size_unit }`
 		);
 	}
 
 	if ( text_font_size_desktop ) {
 		styleVars.push(
-			`--cb-hero-slider-text-font-size:${ text_font_size_desktop }${ text_font_size_unit }`
+			`--rb-hero-slider-text-font-size:${ text_font_size_desktop }${ text_font_size_unit }`
 		);
 		styleVars.push(
-			`--cb-hero-slider-text-font-size-desktop:${ text_font_size_desktop }${ text_font_size_unit }`
+			`--rb-hero-slider-text-font-size-desktop:${ text_font_size_desktop }${ text_font_size_unit }`
 		);
 	} else if ( text_font_size ) {
-		styleVars.push( `--cb-hero-slider-text-font-size:${ text_font_size }px` );
+		styleVars.push( `--rb-hero-slider-text-font-size:${ text_font_size }px` );
 	}
 
 	if ( text_font_size_tablet ) {
 		styleVars.push(
-			`--cb-hero-slider-text-font-size-tablet:${ text_font_size_tablet }${ text_font_size_unit }`
+			`--rb-hero-slider-text-font-size-tablet:${ text_font_size_tablet }${ text_font_size_unit }`
 		);
 	}
 
 	if ( text_font_size_mobile ) {
 		styleVars.push(
-			`--cb-hero-slider-text-font-size-mobile:${ text_font_size_mobile }${ text_font_size_unit }`
+			`--rb-hero-slider-text-font-size-mobile:${ text_font_size_mobile }${ text_font_size_unit }`
 		);
 	}
 
 	if ( heading_line_height_css ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-line-height:${ heading_line_height_css }`
+			`--rb-hero-slider-heading-line-height:${ heading_line_height_css }`
 		);
 	}
 
 	if ( text_line_height_css ) {
 		styleVars.push(
-			`--cb-hero-slider-text-line-height:${ text_line_height_css }`
+			`--rb-hero-slider-text-line-height:${ text_line_height_css }`
 		);
 	}
 
 	if ( heading_margin_bottom_desktop ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-margin-bottom:${ heading_margin_bottom_desktop }${ heading_margin_bottom_unit }`
+			`--rb-hero-slider-heading-margin-bottom:${ heading_margin_bottom_desktop }${ heading_margin_bottom_unit }`
 		);
 		styleVars.push(
-			`--cb-hero-slider-heading-margin-bottom-desktop:${ heading_margin_bottom_desktop }${ heading_margin_bottom_unit }`
+			`--rb-hero-slider-heading-margin-bottom-desktop:${ heading_margin_bottom_desktop }${ heading_margin_bottom_unit }`
 		);
 	} else if ( heading_margin_bottom ) {
-		styleVars.push( `--cb-hero-slider-heading-margin-bottom:${ heading_margin_bottom }px` );
+		styleVars.push( `--rb-hero-slider-heading-margin-bottom:${ heading_margin_bottom }px` );
 	}
 
 	if ( heading_margin_bottom_tablet ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-margin-bottom-tablet:${ heading_margin_bottom_tablet }${ heading_margin_bottom_unit }`
+			`--rb-hero-slider-heading-margin-bottom-tablet:${ heading_margin_bottom_tablet }${ heading_margin_bottom_unit }`
 		);
 	}
 
 	if ( heading_margin_bottom_mobile ) {
 		styleVars.push(
-			`--cb-hero-slider-heading-margin-bottom-mobile:${ heading_margin_bottom_mobile }${ heading_margin_bottom_unit }`
+			`--rb-hero-slider-heading-margin-bottom-mobile:${ heading_margin_bottom_mobile }${ heading_margin_bottom_unit }`
 		);
 	}
 
 	if ( text_margin_bottom_desktop ) {
 		styleVars.push(
-			`--cb-hero-slider-text-margin-bottom:${ text_margin_bottom_desktop }${ text_margin_bottom_unit }`
+			`--rb-hero-slider-text-margin-bottom:${ text_margin_bottom_desktop }${ text_margin_bottom_unit }`
 		);
 		styleVars.push(
-			`--cb-hero-slider-text-margin-bottom-desktop:${ text_margin_bottom_desktop }${ text_margin_bottom_unit }`
+			`--rb-hero-slider-text-margin-bottom-desktop:${ text_margin_bottom_desktop }${ text_margin_bottom_unit }`
 		);
 	} else if ( text_margin_bottom ) {
-		styleVars.push( `--cb-hero-slider-text-margin-bottom:${ text_margin_bottom }px` );
+		styleVars.push( `--rb-hero-slider-text-margin-bottom:${ text_margin_bottom }px` );
 	}
 
 	if ( text_margin_bottom_tablet ) {
 		styleVars.push(
-			`--cb-hero-slider-text-margin-bottom-tablet:${ text_margin_bottom_tablet }${ text_margin_bottom_unit }`
+			`--rb-hero-slider-text-margin-bottom-tablet:${ text_margin_bottom_tablet }${ text_margin_bottom_unit }`
 		);
 	}
 
 	if ( text_margin_bottom_mobile ) {
 		styleVars.push(
-			`--cb-hero-slider-text-margin-bottom-mobile:${ text_margin_bottom_mobile }${ text_margin_bottom_unit }`
+			`--rb-hero-slider-text-margin-bottom-mobile:${ text_margin_bottom_mobile }${ text_margin_bottom_unit }`
 		);
 	}
 
 	if ( content_max_width ) {
-		styleVars.push( `--cb-hero-slider-content-max-width:${ content_max_width }px` );
+		styleVars.push( `--rb-hero-slider-content-max-width:${ content_max_width }px` );
 	}
 
 	if ( content_padding_top_desktop ) {
 		styleVars.push(
-			`--cb-hero-slider-content-padding-top-desktop:${ content_padding_top_desktop }${ content_padding_top_unit }`
+			`--rb-hero-slider-content-padding-top-desktop:${ content_padding_top_desktop }${ content_padding_top_unit }`
 		);
 	}
 
 	if ( content_padding_top_tablet ) {
 		styleVars.push(
-			`--cb-hero-slider-content-padding-top-tablet:${ content_padding_top_tablet }${ content_padding_top_unit }`
+			`--rb-hero-slider-content-padding-top-tablet:${ content_padding_top_tablet }${ content_padding_top_unit }`
 		);
 	}
 
 	if ( content_padding_top_mobile ) {
 		styleVars.push(
-			`--cb-hero-slider-content-padding-top-mobile:${ content_padding_top_mobile }${ content_padding_top_unit }`
+			`--rb-hero-slider-content-padding-top-mobile:${ content_padding_top_mobile }${ content_padding_top_unit }`
 		);
 	}
 
 	if ( button_padding_y ) {
-		styleVars.push( `--cb-hero-slider-button-padding-y:${ button_padding_y }px` );
+		styleVars.push( `--rb-hero-slider-button-padding-y:${ button_padding_y }px` );
 	}
 
 	if ( button_padding_x ) {
-		styleVars.push( `--cb-hero-slider-button-padding-x:${ button_padding_x }px` );
+		styleVars.push( `--rb-hero-slider-button-padding-x:${ button_padding_x }px` );
 	}
 
 	if ( button_margin_top ) {
-		styleVars.push( `--cb-hero-slider-button-margin-top:${ button_margin_top }px` );
+		styleVars.push( `--rb-hero-slider-button-margin-top:${ button_margin_top }px` );
 	}
 
 	if ( button_border_radius !== null ) {
-		styleVars.push( `--cb-hero-slider-button-radius:${ button_border_radius }px` );
+		styleVars.push( `--rb-hero-slider-button-radius:${ button_border_radius }px` );
 	}
 
-	styleVars.push( `--cb-hero-slider-button-border-size:${ button_border_width }px` );
+	styleVars.push( `--rb-hero-slider-button-border-size:${ button_border_width }px` );
 
 	if ( button_bg_color ) {
-		styleVars.push( `--cb-hero-slider-button-bg:${ String( button_bg_color ) }` );
+		styleVars.push( `--rb-hero-slider-button-bg:${ String( button_bg_color ) }` );
 	}
 
 	if ( button_bg_color_hover ) {
-		styleVars.push( `--cb-hero-slider-button-bg-hover:${ String( button_bg_color_hover ) }` );
+		styleVars.push( `--rb-hero-slider-button-bg-hover:${ String( button_bg_color_hover ) }` );
 	}
 
 	if ( button_text_color ) {
-		styleVars.push( `--cb-hero-slider-button-color:${ String( button_text_color ) }` );
+		styleVars.push( `--rb-hero-slider-button-color:${ String( button_text_color ) }` );
 	}
 
 	if ( button_text_color_hover ) {
-		styleVars.push( `--cb-hero-slider-button-color-hover:${ String( button_text_color_hover ) }` );
+		styleVars.push( `--rb-hero-slider-button-color-hover:${ String( button_text_color_hover ) }` );
 	}
 
 	if ( button_border_color ) {
-		styleVars.push( `--cb-hero-slider-button-border-color:${ String( button_border_color ) }` );
+		styleVars.push( `--rb-hero-slider-button-border-color:${ String( button_border_color ) }` );
 	}
 
 	if ( button_icon_size_desktop ) {
-		styleVars.push( `--cb-hero-slider-button-icon-size-desktop:${ button_icon_size_desktop }px` );
+		styleVars.push( `--rb-hero-slider-button-icon-size-desktop:${ button_icon_size_desktop }px` );
 	}
 
 	if ( button_icon_size_tablet ) {
-		styleVars.push( `--cb-hero-slider-button-icon-size-tablet:${ button_icon_size_tablet }px` );
+		styleVars.push( `--rb-hero-slider-button-icon-size-tablet:${ button_icon_size_tablet }px` );
 	}
 
 	if ( button_icon_size_mobile ) {
-		styleVars.push( `--cb-hero-slider-button-icon-size-mobile:${ button_icon_size_mobile }px` );
+		styleVars.push( `--rb-hero-slider-button-icon-size-mobile:${ button_icon_size_mobile }px` );
 	}
 
 	if ( button_align ) {
@@ -397,7 +424,7 @@ export function buildHeroSliderStyleDeclarationsString( a ) {
 		} else if ( button_align === 'right' ) {
 			justify = 'flex-end';
 		}
-		styleVars.push( `--cb-hero-slider-button-justify:${ justify }` );
+		styleVars.push( `--rb-hero-slider-button-justify:${ justify }` );
 	}
 
 	let styleValue = styleVars.length ? styleVars.join( ';' ) : '';

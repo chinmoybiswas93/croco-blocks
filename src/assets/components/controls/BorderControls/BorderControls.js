@@ -9,15 +9,15 @@ const TAB_NORMAL = 'normal';
 const TAB_HOVER = 'hover';
 
 const BORDER_STYLE_OPTIONS = [
-	{ value: '', label: __( '— None —', 'croco-blocks' ) },
-	{ value: 'solid', label: __( 'Solid', 'croco-blocks' ) },
-	{ value: 'dashed', label: __( 'Dashed', 'croco-blocks' ) },
-	{ value: 'dotted', label: __( 'Dotted', 'croco-blocks' ) },
-	{ value: 'double', label: __( 'Double', 'croco-blocks' ) },
-	{ value: 'groove', label: __( 'Groove', 'croco-blocks' ) },
-	{ value: 'ridge', label: __( 'Ridge', 'croco-blocks' ) },
-	{ value: 'inset', label: __( 'Inset', 'croco-blocks' ) },
-	{ value: 'outset', label: __( 'Outset', 'croco-blocks' ) },
+	{ value: '', label: __( '— None —', 'rivoblocks' ) },
+	{ value: 'solid', label: __( 'Solid', 'rivoblocks' ) },
+	{ value: 'dashed', label: __( 'Dashed', 'rivoblocks' ) },
+	{ value: 'dotted', label: __( 'Dotted', 'rivoblocks' ) },
+	{ value: 'double', label: __( 'Double', 'rivoblocks' ) },
+	{ value: 'groove', label: __( 'Groove', 'rivoblocks' ) },
+	{ value: 'ridge', label: __( 'Ridge', 'rivoblocks' ) },
+	{ value: 'inset', label: __( 'Inset', 'rivoblocks' ) },
+	{ value: 'outset', label: __( 'Outset', 'rivoblocks' ) },
 ];
 
 /**
@@ -53,7 +53,7 @@ function borderStyleSelectValue( style ) {
 }
 
 /**
- * Responsive border (normal + hover) for the Advanced inspector tab. Reusable anywhere `attributes` / `setAttributes` match cbBorder* keys.
+ * Responsive border (normal + hover) for the Advanced inspector tab. Reusable anywhere `attributes` / `setAttributes` match rbBorder* keys.
  *
  * @param {Object} props
  * @param {Object} props.attributes
@@ -69,76 +69,76 @@ export const BorderControls = ( {
 		<div
 			className={
 				showSectionTitle
-					? 'croco-blocks-border-controls'
-					: 'croco-blocks-border-controls croco-blocks-border-controls--in-panel'
+					? 'rivoblocks-border-controls'
+					: 'rivoblocks-border-controls rivoblocks-border-controls--in-panel'
 			}
 		>
 			{ showSectionTitle && (
-				<span className="croco-blocks-advanced-controls__section-title">
-					{ __( 'Border', 'croco-blocks' ) }
+				<span className="rivoblocks-advanced-controls__section-title">
+					{ __( 'Border', 'rivoblocks' ) }
 				</span>
 			) }
 			<TabPanel
-				className="croco-blocks-border-controls__tabs"
+				className="rivoblocks-border-controls__tabs"
 				activeClass="is-active"
 				initialTabName={ TAB_NORMAL }
 				tabs={ [
 					{
 						name: TAB_NORMAL,
-						title: __( 'Normal', 'croco-blocks' ),
+						title: __( 'Normal', 'rivoblocks' ),
 					},
 					{
 						name: TAB_HOVER,
-						title: __( 'Hover', 'croco-blocks' ),
+						title: __( 'Hover', 'rivoblocks' ),
 					},
 				] }
 			>
 				{ ( tab ) =>
 					tab.name === TAB_NORMAL ? (
-						<div className="croco-blocks-border-controls__panel">
-							<div className="croco-blocks-border-controls__field">
+						<div className="rivoblocks-border-controls__panel">
+							<div className="rivoblocks-border-controls__field">
 								<SelectControl
-									label={ __( 'Border type', 'croco-blocks' ) }
+									label={ __( 'Border type', 'rivoblocks' ) }
 									value={ borderStyleSelectValue(
-										attributes.cbBorderStyle
+										attributes.rbBorderStyle
 									) }
 									options={ BORDER_STYLE_OPTIONS }
 									onChange={ ( value ) =>
 										setAttributes( {
-											cbBorderStyle: value || '',
+											rbBorderStyle: value || '',
 										} )
 									}
 									__nextHasNoMarginBottom
 								/>
 							</div>
 							{ borderStyleShowsDetails(
-								attributes.cbBorderStyle
+								attributes.rbBorderStyle
 							) && (
 								<>
-									<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+									<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 										<ResponsiveSpacingControl
 											label={ __(
 												'Border width',
-												'croco-blocks'
+												'rivoblocks'
 											) }
 											mode="border"
 											attributes={ attributes }
 											setAttributes={ setAttributes }
 										/>
 									</div>
-									<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+									<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 										<ColorOpacityControl
 											label={ __(
 												'Border color',
-												'croco-blocks'
+												'rivoblocks'
 											) }
 											color={
-												attributes.cbBorderColor ||
+												attributes.rbBorderColor ||
 												''
 											}
 											onChange={ ( value ) =>
 												setAttributes( {
-													cbBorderColor:
+													rbBorderColor:
 														value || '',
 												} )
 											}
@@ -146,7 +146,7 @@ export const BorderControls = ( {
 									</div>
 								</>
 							) }
-							<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+							<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 								<BorderRadiusControl
 									mode="borderRadius"
 									attributes={ attributes }
@@ -155,50 +155,50 @@ export const BorderControls = ( {
 							</div>
 						</div>
 					) : (
-						<div className="croco-blocks-border-controls__panel">
-							<div className="croco-blocks-border-controls__field">
+						<div className="rivoblocks-border-controls__panel">
+							<div className="rivoblocks-border-controls__field">
 								<SelectControl
-									label={ __( 'Border type', 'croco-blocks' ) }
+									label={ __( 'Border type', 'rivoblocks' ) }
 									value={ borderStyleSelectValue(
-										attributes.cbBorderHoverStyle
+										attributes.rbBorderHoverStyle
 									) }
 									options={ BORDER_STYLE_OPTIONS }
 									onChange={ ( value ) =>
 										setAttributes( {
-											cbBorderHoverStyle: value || '',
+											rbBorderHoverStyle: value || '',
 										} )
 									}
 									__nextHasNoMarginBottom
 								/>
 							</div>
 							{ borderStyleShowsDetails(
-								attributes.cbBorderHoverStyle
+								attributes.rbBorderHoverStyle
 							) && (
 								<>
-									<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+									<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 										<ResponsiveSpacingControl
 											label={ __(
 												'Border width',
-												'croco-blocks'
+												'rivoblocks'
 											) }
 											mode="borderHover"
 											attributes={ attributes }
 											setAttributes={ setAttributes }
 										/>
 									</div>
-									<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+									<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 										<ColorOpacityControl
 											label={ __(
 												'Border color',
-												'croco-blocks'
+												'rivoblocks'
 											) }
 											color={
-												attributes.cbBorderHoverColor ||
+												attributes.rbBorderHoverColor ||
 												''
 											}
 											onChange={ ( value ) =>
 												setAttributes( {
-													cbBorderHoverColor:
+													rbBorderHoverColor:
 														value || '',
 												} )
 											}
@@ -206,7 +206,7 @@ export const BorderControls = ( {
 									</div>
 								</>
 							) }
-							<div className="croco-blocks-advanced-controls__section croco-blocks-advanced-controls__section--nested">
+							<div className="rivoblocks-advanced-controls__section rivoblocks-advanced-controls__section--nested">
 								<BorderRadiusControl
 									mode="borderRadiusHover"
 									attributes={ attributes }

@@ -3,10 +3,10 @@
  * Instance-scoped CSS helpers (wrapper classes, legacy try_queue API).
  * Declarations are always applied inline on the block root — no &lt;style&gt; in content.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\BlockSupport;
+namespace RivoBlocks\BlockSupport;
 
 class InstanceCss {
 
@@ -19,7 +19,7 @@ class InstanceCss {
 	}
 
 	/**
-	 * Sanitize cbInstanceKey for class names and selectors.
+	 * Sanitize rbInstanceKey for class names and selectors.
 	 *
 	 * @param mixed $key Raw attribute.
 	 * @return string Safe token or empty.
@@ -37,7 +37,7 @@ class InstanceCss {
 
 	/**
 	 * @param string $block_name Block name.
-	 * @return string e.g. wp-block-croco-blocks-hero-slider
+	 * @return string e.g. wp-block-rivoblocks-hero-slider
 	 */
 	public static function block_name_to_wp_class( $block_name ) {
 		if ( ! is_string( $block_name ) || '' === $block_name ) {
@@ -67,7 +67,7 @@ class InstanceCss {
 	}
 
 	/**
-	 * Selector for instance CSS: prefer #anchor, else .wp-block-….cb-i-{key}.
+	 * Selector for instance CSS: prefer #anchor, else .wp-block-….rb-i-{key}.
 	 *
 	 * @param string $block_name Block name.
 	 * @param array  $attributes Block attributes.
@@ -84,7 +84,7 @@ class InstanceCss {
 			return $anchor_sel;
 		}
 		$key = self::sanitize_instance_key(
-			isset( $attributes['cbInstanceKey'] ) ? $attributes['cbInstanceKey'] : ''
+			isset( $attributes['rbInstanceKey'] ) ? $attributes['rbInstanceKey'] : ''
 		);
 		if ( '' === $key ) {
 			return '';
@@ -93,28 +93,28 @@ class InstanceCss {
 		if ( '' === $bc ) {
 			return '';
 		}
-		return '.' . $bc . '.cb-i-' . $key;
+		return '.' . $bc . '.rb-i-' . $key;
 	}
 
 	/**
-	 * Extra wrapper classes: cb-block, slug alias, cb-i-{key}.
+	 * Extra wrapper classes: rb-block, slug alias, rb-i-{key}.
 	 *
 	 * @param string $block_name Block name.
 	 * @param array  $attributes Attributes.
 	 * @return string Space-separated classes (leading space if non-empty).
 	 */
 	public static function wrapper_class_string( $block_name, $attributes ) {
-		$parts = array( 'cb-block' );
-		if ( 'croco-blocks/hero-slider' === $block_name ) {
-			$parts[] = 'cb-hero';
-		} elseif ( 'croco-blocks/navigation-menu' === $block_name ) {
-			$parts[] = 'cb-nav';
+		$parts = array( 'rb-block' );
+		if ( 'rivoblocks/hero-slider' === $block_name ) {
+			$parts[] = 'rb-hero';
+		} elseif ( 'rivoblocks/navigation-menu' === $block_name ) {
+			$parts[] = 'rb-nav';
 		}
 		$key = self::sanitize_instance_key(
-			isset( $attributes['cbInstanceKey'] ) ? $attributes['cbInstanceKey'] : ''
+			isset( $attributes['rbInstanceKey'] ) ? $attributes['rbInstanceKey'] : ''
 		);
 		if ( '' !== $key ) {
-			$parts[] = 'cb-i-' . $key;
+			$parts[] = 'rb-i-' . $key;
 		}
 		return implode( ' ', array_filter( $parts ) );
 	}

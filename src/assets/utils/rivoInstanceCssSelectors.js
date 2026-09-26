@@ -1,7 +1,7 @@
 /**
- * Mirrors CrocoBlocks\BlockSupport\InstanceCss (PHP) for editor instance CSS.
+ * Mirrors RivoBlocks\BlockSupport\InstanceCss (PHP) for editor instance CSS.
  *
- * @param {string|undefined|null} key cbInstanceKey
+ * @param {string|undefined|null} key rbInstanceKey
  * @return {string} Sanitized token or ''
  */
 export function sanitizeCbInstanceKey( key ) {
@@ -16,7 +16,7 @@ export function sanitizeCbInstanceKey( key ) {
 }
 
 /**
- * @param {string} blockName e.g. croco-blocks/hero-slider
+ * @param {string} blockName e.g. rivoblocks/hero-slider
  * @return {string} wp-block-… class
  */
 export function blockNameToWpClass( blockName ) {
@@ -49,12 +49,12 @@ export function anchorToIdSelector( anchor ) {
  * @param {Object} attributes
  * @return {string} Full CSS selector or ''
  */
-export function getCrocoInstanceCssSelector( blockName, attributes ) {
+export function getRivoInstanceCssSelector( blockName, attributes ) {
 	const idSel = anchorToIdSelector( attributes?.anchor );
 	if ( idSel !== '' ) {
 		return idSel;
 	}
-	const key = sanitizeCbInstanceKey( attributes?.cbInstanceKey );
+	const key = sanitizeCbInstanceKey( attributes?.rbInstanceKey );
 	if ( key === '' ) {
 		return '';
 	}
@@ -62,7 +62,7 @@ export function getCrocoInstanceCssSelector( blockName, attributes ) {
 	if ( bc === '' ) {
 		return '';
 	}
-	return '.' + bc + '.cb-i-' + key;
+	return '.' + bc + '.rb-i-' + key;
 }
 
 /**
@@ -82,15 +82,15 @@ export function shouldUseExternalInstanceCss( _attributes ) {
  * @return {string}
  */
 export function getInstanceWrapperClassString( blockName, attributes ) {
-	const parts = [ 'cb-block' ];
-	if ( blockName === 'croco-blocks/hero-slider' ) {
-		parts.push( 'cb-hero' );
-	} else if ( blockName === 'croco-blocks/navigation-menu' ) {
-		parts.push( 'cb-nav' );
+	const parts = [ 'rb-block' ];
+	if ( blockName === 'rivoblocks/hero-slider' ) {
+		parts.push( 'rb-hero' );
+	} else if ( blockName === 'rivoblocks/navigation-menu' ) {
+		parts.push( 'rb-nav' );
 	}
-	const k = sanitizeCbInstanceKey( attributes?.cbInstanceKey );
+	const k = sanitizeCbInstanceKey( attributes?.rbInstanceKey );
 	if ( k ) {
-		parts.push( 'cb-i-' + k );
+		parts.push( 'rb-i-' + k );
 	}
 	return parts.filter( Boolean ).join( ' ' );
 }

@@ -2,10 +2,10 @@
 /**
  * Responsive spacing / border CSS custom properties from block attributes.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\BlockSupport;
+namespace RivoBlocks\BlockSupport;
 
 class SpacingCss {
 
@@ -58,7 +58,7 @@ class SpacingCss {
 	}
 
 	/**
-	 * Build inline style fragment with --cb-padding-* and --cb-margin-* variables.
+	 * Build inline style fragment with --rb-padding-* and --rb-margin-* variables.
 	 *
 	 * @param array $attributes Block attributes.
 	 * @return string
@@ -69,13 +69,13 @@ class SpacingCss {
 		$modes = array(
 			'padding' => array(
 				'css'       => 'padding',
-				'attr'      => 'cbPadding',
-				'unit_attr' => 'cbPaddingUnit',
+				'attr'      => 'rbPadding',
+				'unit_attr' => 'rbPaddingUnit',
 			),
 			'margin'  => array(
 				'css'       => 'margin',
-				'attr'      => 'cbMargin',
-				'unit_attr' => 'cbMarginUnit',
+				'attr'      => 'rbMargin',
+				'unit_attr' => 'rbMarginUnit',
 			),
 		);
 
@@ -125,7 +125,7 @@ class SpacingCss {
 					$key = $attr_prefix . $side . $key_suffix;
 					/*
 					 * Margin: only emit sides the user set. Filling unset sides with 0 would set
-					 * --cb-margin-top etc. to 0px, so margin-block-start wins over parent layout
+					 * --rb-margin-top etc. to 0px, so margin-block-start wins over parent layout
 					 * block spacing (core uses > * + * { margin-block-start: gap } on flow layouts).
 					 * Padding still uses 0 for unset sides so “one side only” behaves as a box.
 					 */
@@ -133,7 +133,7 @@ class SpacingCss {
 						continue;
 					}
 					$side_lower = strtolower( $side );
-					$var_name   = '--cb-' . $css_name . '-' . $side_lower . $bp['css_suffix'];
+					$var_name   = '--rb-' . $css_name . '-' . $side_lower . $bp['css_suffix'];
 					$val        = self::attr_has_value( $attributes, $key )
 						? trim( (string) $attributes[ $key ] )
 						: $zero;
@@ -167,7 +167,7 @@ class SpacingCss {
 	}
 
 	/**
-	 * Build inline style fragment with --cb-border-* and --cb-border-hover-* variables.
+	 * Build inline style fragment with --rb-border-* and --rb-border-hover-* variables.
 	 *
 	 * @param array $attributes Block attributes.
 	 * @return string
@@ -196,11 +196,11 @@ class SpacingCss {
 
 		$width_groups = array(
 			array(
-				'attr_prefix' => 'cbBorder',
+				'attr_prefix' => 'rbBorder',
 				'css_prefix'  => 'border',
 			),
 			array(
-				'attr_prefix' => 'cbBorderHover',
+				'attr_prefix' => 'rbBorderHover',
 				'css_prefix'  => 'border-hover',
 			),
 		);
@@ -208,7 +208,7 @@ class SpacingCss {
 		foreach ( $width_groups as $wg ) {
 			$attr_prefix = $wg['attr_prefix'];
 			$css_prefix  = $wg['css_prefix'];
-			$unit_key    = 'cbBorder' === $attr_prefix ? 'cbBorderUnit' : 'cbBorderHoverUnit';
+			$unit_key    = 'rbBorder' === $attr_prefix ? 'rbBorderUnit' : 'rbBorderHoverUnit';
 			$unit        = isset( $attributes[ $unit_key ] ) ? $attributes[ $unit_key ] : 'px';
 			$zero        = self::zero_with_unit( is_string( $unit ) ? $unit : 'px' );
 
@@ -233,7 +233,7 @@ class SpacingCss {
 				foreach ( $sides as $side ) {
 					$key        = $attr_prefix . $side . $key_suffix;
 					$side_lower = strtolower( $side );
-					$var_name   = '--cb-' . $css_prefix . '-' . $side_lower . $bp['css_suffix'];
+					$var_name   = '--rb-' . $css_prefix . '-' . $side_lower . $bp['css_suffix'];
 					$val        = self::attr_has_value( $attributes, $key )
 						? trim( (string) $attributes[ $key ] )
 						: $zero;
@@ -245,14 +245,14 @@ class SpacingCss {
 
 		$radius_groups = array(
 			array(
-				'attr_prefix' => 'cbBorderRadius',
+				'attr_prefix' => 'rbBorderRadius',
 				'css_prefix'  => 'border-radius',
-				'unit_key'    => 'cbBorderRadiusUnit',
+				'unit_key'    => 'rbBorderRadiusUnit',
 			),
 			array(
-				'attr_prefix' => 'cbBorderRadiusHover',
+				'attr_prefix' => 'rbBorderRadiusHover',
 				'css_prefix'  => 'border-hover-radius',
-				'unit_key'    => 'cbBorderRadiusHoverUnit',
+				'unit_key'    => 'rbBorderRadiusHoverUnit',
 			),
 		);
 
@@ -284,7 +284,7 @@ class SpacingCss {
 				foreach ( $sides as $side ) {
 					$key        = $attr_prefix . $side . $key_suffix;
 					$side_lower = strtolower( $side );
-					$var_name   = '--cb-' . $css_prefix . '-' . $side_lower . $bp['css_suffix'];
+					$var_name   = '--rb-' . $css_prefix . '-' . $side_lower . $bp['css_suffix'];
 					$val        = self::attr_has_value( $attributes, $key )
 						? trim( (string) $attributes[ $key ] )
 						: $zero;
@@ -294,31 +294,31 @@ class SpacingCss {
 			}
 		}
 
-		if ( isset( $attributes['cbBorderStyle'] ) ) {
-			$st = self::sanitize_border_style( $attributes['cbBorderStyle'] );
+		if ( isset( $attributes['rbBorderStyle'] ) ) {
+			$st = self::sanitize_border_style( $attributes['rbBorderStyle'] );
 			if ( '' !== $st ) {
-				$parts[] = '--cb-border-style:' . esc_attr( $st );
+				$parts[] = '--rb-border-style:' . esc_attr( $st );
 			}
 		}
 
-		if ( isset( $attributes['cbBorderHoverStyle'] ) ) {
-			$st = self::sanitize_border_style( $attributes['cbBorderHoverStyle'] );
+		if ( isset( $attributes['rbBorderHoverStyle'] ) ) {
+			$st = self::sanitize_border_style( $attributes['rbBorderHoverStyle'] );
 			if ( '' !== $st ) {
-				$parts[] = '--cb-border-hover-style:' . esc_attr( $st );
+				$parts[] = '--rb-border-hover-style:' . esc_attr( $st );
 			}
 		}
 
-		if ( isset( $attributes['cbBorderColor'] ) ) {
-			$c = self::sanitize_background_color( $attributes['cbBorderColor'] );
+		if ( isset( $attributes['rbBorderColor'] ) ) {
+			$c = self::sanitize_background_color( $attributes['rbBorderColor'] );
 			if ( '' !== $c ) {
-				$parts[] = '--cb-border-color:' . esc_attr( $c );
+				$parts[] = '--rb-border-color:' . esc_attr( $c );
 			}
 		}
 
-		if ( isset( $attributes['cbBorderHoverColor'] ) ) {
-			$c = self::sanitize_background_color( $attributes['cbBorderHoverColor'] );
+		if ( isset( $attributes['rbBorderHoverColor'] ) ) {
+			$c = self::sanitize_background_color( $attributes['rbBorderHoverColor'] );
 			if ( '' !== $c ) {
-				$parts[] = '--cb-border-hover-color:' . esc_attr( $c );
+				$parts[] = '--rb-border-hover-color:' . esc_attr( $c );
 			}
 		}
 
@@ -341,24 +341,24 @@ class SpacingCss {
 		$has_hover_style  = false;
 
 		foreach ( $parts as $p ) {
-			if ( preg_match( '/^--cb-border-(?:top|right|bottom|left)(?:-tablet|-mobile)?:/', $p ) ) {
+			if ( preg_match( '/^--rb-border-(?:top|right|bottom|left)(?:-tablet|-mobile)?:/', $p ) ) {
 				$has_normal_width = true;
-			} elseif ( preg_match( '/^--cb-border-hover-(?:top|right|bottom|left)(?:-tablet|-mobile)?:/', $p ) ) {
+			} elseif ( preg_match( '/^--rb-border-hover-(?:top|right|bottom|left)(?:-tablet|-mobile)?:/', $p ) ) {
 				$has_hover_width = true;
 			}
-			if ( 0 === strpos( $p, '--cb-border-style:' ) ) {
+			if ( 0 === strpos( $p, '--rb-border-style:' ) ) {
 				$has_normal_style = true;
 			}
-			if ( 0 === strpos( $p, '--cb-border-hover-style:' ) ) {
+			if ( 0 === strpos( $p, '--rb-border-hover-style:' ) ) {
 				$has_hover_style = true;
 			}
 		}
 
 		if ( $has_normal_width && ! $has_normal_style ) {
-			$parts[] = '--cb-border-style:' . esc_attr( 'solid' );
+			$parts[] = '--rb-border-style:' . esc_attr( 'solid' );
 		}
 		if ( $has_hover_width && ! $has_hover_style ) {
-			$parts[] = '--cb-border-hover-style:' . esc_attr( 'solid' );
+			$parts[] = '--rb-border-hover-style:' . esc_attr( 'solid' );
 		}
 	}
 
@@ -398,10 +398,10 @@ class SpacingCss {
 	 * @return string Fragment for style="" or empty.
 	 */
 	public static function background_style_fragment( $attributes ) {
-		if ( ! is_array( $attributes ) || ! isset( $attributes['cbAdvancedBackgroundColor'] ) ) {
+		if ( ! is_array( $attributes ) || ! isset( $attributes['rbAdvancedBackgroundColor'] ) ) {
 			return '';
 		}
-		$safe = self::sanitize_background_color( $attributes['cbAdvancedBackgroundColor'] );
+		$safe = self::sanitize_background_color( $attributes['rbAdvancedBackgroundColor'] );
 		if ( '' === $safe ) {
 			return '';
 		}

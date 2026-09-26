@@ -2,10 +2,10 @@
 /**
  * Shared block.json attribute definitions for Advanced tab responsive spacing.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\BlockSupport;
+namespace RivoBlocks\BlockSupport;
 
 class AdvancedSpacingAttributes {
 
@@ -16,363 +16,363 @@ class AdvancedSpacingAttributes {
 	 */
 	public static function get_block_attributes() {
 		return array(
-			'cbPaddingTop'         => array(
+			'rbPaddingTop'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingRight'       => array(
+			'rbPaddingRight'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingBottom'      => array(
+			'rbPaddingBottom'      => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingLeft'        => array(
+			'rbPaddingLeft'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingTopTablet'   => array(
+			'rbPaddingTopTablet'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingTopMobile'  => array(
+			'rbPaddingTopMobile'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingRightTablet' => array(
+			'rbPaddingRightTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingRightMobile' => array(
+			'rbPaddingRightMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingBottomTablet' => array(
+			'rbPaddingBottomTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingBottomMobile' => array(
+			'rbPaddingBottomMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingLeftTablet'  => array(
+			'rbPaddingLeftTablet'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingLeftMobile'  => array(
+			'rbPaddingLeftMobile'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbPaddingUnit'        => array(
-				'type'    => 'string',
-				'default' => 'px',
-			),
-			'cbPaddingLinked'      => array(
-				'type'    => 'boolean',
-				'default' => false,
-			),
-			'cbMarginTop'          => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginRight'        => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginBottom'       => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginLeft'         => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginTopTablet'    => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginTopMobile'    => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginRightTablet'  => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginRightMobile'  => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginBottomTablet' => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginBottomMobile' => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginLeftTablet'   => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginLeftMobile'   => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbMarginUnit'         => array(
+			'rbPaddingUnit'        => array(
 				'type'    => 'string',
 				'default' => 'px',
 			),
-			'cbMarginLinked'       => array(
+			'rbPaddingLinked'      => array(
 				'type'    => 'boolean',
 				'default' => false,
 			),
-			'cbAdvancedBackgroundColor' => array(
+			'rbMarginTop'          => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderStyle'             => array(
+			'rbMarginRight'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderTop'               => array(
+			'rbMarginBottom'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRight'             => array(
+			'rbMarginLeft'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderBottom'            => array(
+			'rbMarginTopTablet'    => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderLeft'              => array(
+			'rbMarginTopMobile'    => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderTopTablet'         => array(
+			'rbMarginRightTablet'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderTopMobile'         => array(
+			'rbMarginRightMobile'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRightTablet'       => array(
+			'rbMarginBottomTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRightMobile'       => array(
+			'rbMarginBottomMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderBottomTablet'      => array(
+			'rbMarginLeftTablet'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderBottomMobile'      => array(
+			'rbMarginLeftMobile'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderLeftTablet'        => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbBorderLeftMobile'        => array(
-				'type'    => 'string',
-				'default' => '',
-			),
-			'cbBorderUnit'              => array(
+			'rbMarginUnit'         => array(
 				'type'    => 'string',
 				'default' => 'px',
 			),
-			'cbBorderLinked'            => array(
+			'rbMarginLinked'       => array(
 				'type'    => 'boolean',
 				'default' => false,
 			),
-			'cbBorderColor'             => array(
+			'rbAdvancedBackgroundColor' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverStyle'        => array(
+			'rbBorderStyle'             => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverTop'          => array(
+			'rbBorderTop'               => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverRight'        => array(
+			'rbBorderRight'             => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverBottom'       => array(
+			'rbBorderBottom'            => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverLeft'         => array(
+			'rbBorderLeft'              => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverTopTablet'    => array(
+			'rbBorderTopTablet'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverTopMobile'    => array(
+			'rbBorderTopMobile'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverRightTablet'  => array(
+			'rbBorderRightTablet'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverRightMobile'  => array(
+			'rbBorderRightMobile'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverBottomTablet' => array(
+			'rbBorderBottomTablet'      => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverBottomMobile' => array(
+			'rbBorderBottomMobile'      => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverLeftTablet'   => array(
+			'rbBorderLeftTablet'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverLeftMobile'   => array(
+			'rbBorderLeftMobile'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderHoverUnit'         => array(
+			'rbBorderUnit'              => array(
 				'type'    => 'string',
 				'default' => 'px',
 			),
-			'cbBorderHoverLinked'       => array(
+			'rbBorderLinked'            => array(
 				'type'    => 'boolean',
 				'default' => false,
 			),
-			'cbBorderHoverColor'        => array(
+			'rbBorderColor'             => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusTop'         => array(
+			'rbBorderHoverStyle'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusRight'       => array(
+			'rbBorderHoverTop'          => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusBottom'      => array(
+			'rbBorderHoverRight'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusLeft'        => array(
+			'rbBorderHoverBottom'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusTopTablet'   => array(
+			'rbBorderHoverLeft'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusTopMobile'   => array(
+			'rbBorderHoverTopTablet'    => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusRightTablet' => array(
+			'rbBorderHoverTopMobile'    => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusRightMobile' => array(
+			'rbBorderHoverRightTablet'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusBottomTablet' => array(
+			'rbBorderHoverRightMobile'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusBottomMobile' => array(
+			'rbBorderHoverBottomTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusLeftTablet'  => array(
+			'rbBorderHoverBottomMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusLeftMobile'  => array(
+			'rbBorderHoverLeftTablet'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusUnit'        => array(
+			'rbBorderHoverLeftMobile'   => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderHoverUnit'         => array(
 				'type'    => 'string',
 				'default' => 'px',
 			),
-			'cbBorderRadiusLinked'      => array(
+			'rbBorderHoverLinked'       => array(
 				'type'    => 'boolean',
 				'default' => false,
 			),
-			'cbBorderRadiusHoverTop'    => array(
+			'rbBorderHoverColor'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverRight'  => array(
+			'rbBorderRadiusTop'         => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverBottom' => array(
+			'rbBorderRadiusRight'       => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverLeft'   => array(
+			'rbBorderRadiusBottom'      => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverTopTablet' => array(
+			'rbBorderRadiusLeft'        => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverTopMobile' => array(
+			'rbBorderRadiusTopTablet'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverRightTablet' => array(
+			'rbBorderRadiusTopMobile'   => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverRightMobile' => array(
+			'rbBorderRadiusRightTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverBottomTablet' => array(
+			'rbBorderRadiusRightMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverBottomMobile' => array(
+			'rbBorderRadiusBottomTablet' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverLeftTablet' => array(
+			'rbBorderRadiusBottomMobile' => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverLeftMobile' => array(
+			'rbBorderRadiusLeftTablet'  => array(
 				'type'    => 'string',
 				'default' => '',
 			),
-			'cbBorderRadiusHoverUnit'   => array(
+			'rbBorderRadiusLeftMobile'  => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusUnit'        => array(
 				'type'    => 'string',
 				'default' => 'px',
 			),
-			'cbBorderRadiusHoverLinked' => array(
+			'rbBorderRadiusLinked'      => array(
 				'type'    => 'boolean',
 				'default' => false,
 			),
-			'cbInstanceKey'             => array(
+			'rbBorderRadiusHoverTop'    => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverRight'  => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverBottom' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverLeft'   => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverTopTablet' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverTopMobile' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverRightTablet' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverRightMobile' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverBottomTablet' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverBottomMobile' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverLeftTablet' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverLeftMobile' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+			'rbBorderRadiusHoverUnit'   => array(
+				'type'    => 'string',
+				'default' => 'px',
+			),
+			'rbBorderRadiusHoverLinked' => array(
+				'type'    => 'boolean',
+				'default' => false,
+			),
+			'rbInstanceKey'             => array(
 				'type'    => 'string',
 				'default' => '',
 			),

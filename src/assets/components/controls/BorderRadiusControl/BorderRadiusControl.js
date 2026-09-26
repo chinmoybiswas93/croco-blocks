@@ -9,7 +9,7 @@ import { ResponsiveSpacingControl } from '../ResponsiveSpacingControl/Responsive
  */
 export const BorderRadiusControl = ( { attributes, setAttributes, mode } ) => (
 	<ResponsiveSpacingControl
-		label={ __( 'Border radius', 'croco-blocks' ) }
+		label={ __( 'Border radius', 'rivoblocks' ) }
 		mode={ mode }
 		attributes={ attributes }
 		setAttributes={ setAttributes }

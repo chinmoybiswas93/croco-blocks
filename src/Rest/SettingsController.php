@@ -2,16 +2,16 @@
 /**
  * REST API: plugin settings (active blocks).
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\Rest;
+namespace RivoBlocks\Rest;
 
-use CrocoBlocks\Core\Plugin;
+use RivoBlocks\Core\Plugin;
 
 class SettingsController {
 
-	const NAMESPACE = 'croco-blocks/v1';
+	const NAMESPACE = 'rivoblocks/v1';
 
 	/**
 	 * @return void
@@ -71,7 +71,7 @@ class SettingsController {
 
 		$validated = array_values( array_intersect( $active_blocks, $all_slugs ) );
 
-		update_option( 'croco_blocks_active_blocks', $validated );
+		update_option( 'rivoblocks_active_blocks', $validated );
 
 		return rest_ensure_response(
 			array(

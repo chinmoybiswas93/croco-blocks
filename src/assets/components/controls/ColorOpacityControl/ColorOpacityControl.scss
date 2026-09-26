@@ -1,14 +1,14 @@
-.cb-color-opacity-control {
+.rb-color-opacity-control {
 	margin-top: 0.25rem;
 	margin-bottom: 0.5rem;
 }
 
-.cb-color-opacity-control__label {
+.rb-color-opacity-control__label {
 	font-size: 13px;
 	font-weight: 500;
 }
 
-.cb-color-opacity-control__swatch-row {
+.rb-color-opacity-control__swatch-row {
 	width: 100%;
 	display: flex;
 	align-items: center;
@@ -32,7 +32,7 @@
 	}
 }
 
-.cb-color-opacity-control__swatch-group {
+.rb-color-opacity-control__swatch-group {
 	display: flex;
 	align-items: center;
 	flex-shrink: 0;
@@ -41,12 +41,12 @@
 		gap: 0;
 		position: relative;
 
-		.cb-color-opacity-control__swatch:first-child {
+		.rb-color-opacity-control__swatch:first-child {
 			position: relative;
 			z-index: 1;
 		}
 
-		.cb-color-opacity-control__swatch--pair-front {
+		.rb-color-opacity-control__swatch--pair-front {
 			margin-left: -10px;
 			position: relative;
 			z-index: 2;
@@ -55,7 +55,7 @@
 }
 
 /* Color circle (checkerboard when empty). */
-.cb-color-opacity-control__swatch {
+.rb-color-opacity-control__swatch {
 	box-sizing: border-box;
 	width: 24px;
 	height: 24px;
@@ -64,7 +64,7 @@
 	flex-shrink: 0;
 }
 
-.cb-color-opacity-control__swatch--empty {
+.rb-color-opacity-control__swatch--empty {
 	background: repeating-conic-gradient(
 			#ccc 0% 25%,
 			#fff 0% 50%
@@ -72,13 +72,13 @@
 		50% / 8px 8px;
 }
 
-.cb-color-opacity-control__popover-inner {
+.rb-color-opacity-control__popover-inner {
 	padding: 0;
 	min-width: 280px;
 	max-width: min(100vw - 32px, 380px);
 }
 
-.cb-color-opacity-control__popover-body {
+.rb-color-opacity-control__popover-body {
 	padding: 10px 12px 12px;
 
 	.components-circular-option-picker {
@@ -86,7 +86,7 @@
 	}
 }
 
-.cb-color-opacity-control__tab-panel {
+.rb-color-opacity-control__tab-panel {
 	.components-tab-panel__tabs {
 		border-bottom: 1px solid #ddd;
 		padding: 0 8px;

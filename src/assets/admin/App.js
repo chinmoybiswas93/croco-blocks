@@ -2,7 +2,7 @@ import { useState, useCallback } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
-const { blocks: initialBlocks, version } = window.crocoBlocksData || {};
+const { blocks: initialBlocks, version } = window.rivoBlocksData || {};
 
 const DASHICON_MAP = {
 	menu: 'dashicons-menu',
@@ -31,20 +31,20 @@ const App = () => {
 					.map( ( b ) => b.slug );
 
 				await apiFetch( {
-					path: '/croco-blocks/v1/settings',
+					path: '/rivoblocks/v1/settings',
 					method: 'POST',
 					data: { active_blocks: activeSlugs },
 				} );
 
 				setNotice( {
 					status: 'success',
-					message: __( 'Settings saved.', 'croco-blocks' ),
+					message: __( 'Settings saved.', 'rivoblocks' ),
 				} );
 			} catch {
 				setBlocks( blocks );
 				setNotice( {
 					status: 'error',
-					message: __( 'Failed to save settings.', 'croco-blocks' ),
+					message: __( 'Failed to save settings.', 'rivoblocks' ),
 				} );
 			} finally {
 				setSaving( false );
@@ -56,49 +56,49 @@ const App = () => {
 	const activeCount = blocks.filter( ( b ) => b.active ).length;
 
 	return (
-		<div className="croco-blocks-admin">
-			<div className="croco-blocks-admin__header">
-				<div className="croco-blocks-admin__header-inner">
-					<div className="croco-blocks-admin__brand">
-						<span className="croco-blocks-admin__logo dashicons dashicons-screenoptions" aria-hidden="true" />
-						<span className="croco-blocks-admin__brand-text">
-							{ __( 'Croco Blocks', 'croco-blocks' ) }
+		<div className="rivoblocks-admin">
+			<div className="rivoblocks-admin__header">
+				<div className="rivoblocks-admin__header-inner">
+					<div className="rivoblocks-admin__brand">
+						<span className="rivoblocks-admin__logo dashicons dashicons-screenoptions" aria-hidden="true" />
+						<span className="rivoblocks-admin__brand-text">
+							{ __( 'Rivo Blocks', 'rivoblocks' ) }
 						</span>
-						<span className="croco-blocks-admin__version">{ version }</span>
+						<span className="rivoblocks-admin__version">{ version }</span>
 					</div>
 				</div>
 			</div>
 
-			<div className="croco-blocks-admin__body">
-				<div className="croco-blocks-admin__layout">
+			<div className="rivoblocks-admin__body">
+				<div className="rivoblocks-admin__layout">
 					{ /* Main content — card grid */ }
-					<main className="croco-blocks-admin__main">
-						<div className="croco-blocks-admin__section-header">
-							<h2>{ __( 'Blocks', 'croco-blocks' ) }</h2>
-							<p className="croco-blocks-admin__subtitle">
+					<main className="rivoblocks-admin__main">
+						<div className="rivoblocks-admin__section-header">
+							<h2>{ __( 'Blocks', 'rivoblocks' ) }</h2>
+							<p className="rivoblocks-admin__subtitle">
 								{ activeCount } / { blocks.length }{ ' ' }
-								{ __( 'blocks active', 'croco-blocks' ) }
+								{ __( 'blocks active', 'rivoblocks' ) }
 							</p>
 						</div>
 
-						<div className="croco-blocks-admin__grid">
+						<div className="rivoblocks-admin__grid">
 							{ blocks.map( ( block ) => (
 								<div
 									key={ block.slug }
-									className={ `croco-blocks-admin__card${
-										block.active ? '' : ' croco-blocks-admin__card--disabled'
+									className={ `rivoblocks-admin__card${
+										block.active ? '' : ' rivoblocks-admin__card--disabled'
 									}` }
 								>
-									<div className="croco-blocks-admin__card-top">
-										<div className="croco-blocks-admin__card-icon">
+									<div className="rivoblocks-admin__card-top">
+										<div className="rivoblocks-admin__card-icon">
 											<span
 												className={ `dashicons ${
 													DASHICON_MAP[ block.icon ] || 'dashicons-block-default'
 												}` }
 											/>
 										</div>
-										<div className="croco-blocks-admin__card-toggle">
-											<label className="croco-blocks-admin__switch">
+										<div className="rivoblocks-admin__card-toggle">
+											<label className="rivoblocks-admin__switch">
 												<input
 													type="checkbox"
 													checked={ block.active }
@@ -107,16 +107,16 @@ const App = () => {
 													}
 													disabled={ saving }
 												/>
-												<span className="croco-blocks-admin__switch-track" aria-hidden="true" />
+												<span className="rivoblocks-admin__switch-track" aria-hidden="true" />
 											</label>
 										</div>
 									</div>
-									<div className="croco-blocks-admin__card-info">
-										<h3 className="croco-blocks-admin__card-title">
+									<div className="rivoblocks-admin__card-info">
+										<h3 className="rivoblocks-admin__card-title">
 											{ block.title }
 										</h3>
 										{ block.description && (
-											<p className="croco-blocks-admin__card-desc">
+											<p className="rivoblocks-admin__card-desc">
 												{ block.description }
 											</p>
 										) }
@@ -127,53 +127,53 @@ const App = () => {
 					</main>
 
 					{ /* Sidebar */ }
-					<aside className="croco-blocks-admin__sidebar">
-						<div className="croco-blocks-admin__sidebar-box">
-							<h3>{ __( 'Getting Started', 'croco-blocks' ) }</h3>
+					<aside className="rivoblocks-admin__sidebar">
+						<div className="rivoblocks-admin__sidebar-box">
+							<h3>{ __( 'Getting Started', 'rivoblocks' ) }</h3>
 							<p>
 								{ __(
 									'Toggle blocks on or off to control which ones are available in the editor. Disabled blocks will not be registered.',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 							</p>
 						</div>
 
-						<div className="croco-blocks-admin__sidebar-box">
-							<h3>{ __( 'Overview', 'croco-blocks' ) }</h3>
-							<ul className="croco-blocks-admin__sidebar-stats">
+						<div className="rivoblocks-admin__sidebar-box">
+							<h3>{ __( 'Overview', 'rivoblocks' ) }</h3>
+							<ul className="rivoblocks-admin__sidebar-stats">
 								<li>
-									<span className="croco-blocks-admin__stat-label">
-										{ __( 'Total Blocks', 'croco-blocks' ) }
+									<span className="rivoblocks-admin__stat-label">
+										{ __( 'Total Blocks', 'rivoblocks' ) }
 									</span>
-									<span className="croco-blocks-admin__stat-value">
+									<span className="rivoblocks-admin__stat-value">
 										{ blocks.length }
 									</span>
 								</li>
 								<li>
-									<span className="croco-blocks-admin__stat-label">
-										{ __( 'Active', 'croco-blocks' ) }
+									<span className="rivoblocks-admin__stat-label">
+										{ __( 'Active', 'rivoblocks' ) }
 									</span>
-									<span className="croco-blocks-admin__stat-value croco-blocks-admin__stat-value--active">
+									<span className="rivoblocks-admin__stat-value rivoblocks-admin__stat-value--active">
 										{ activeCount }
 									</span>
 								</li>
 								<li>
-									<span className="croco-blocks-admin__stat-label">
-										{ __( 'Inactive', 'croco-blocks' ) }
+									<span className="rivoblocks-admin__stat-label">
+										{ __( 'Inactive', 'rivoblocks' ) }
 									</span>
-									<span className="croco-blocks-admin__stat-value croco-blocks-admin__stat-value--inactive">
+									<span className="rivoblocks-admin__stat-value rivoblocks-admin__stat-value--inactive">
 										{ blocks.length - activeCount }
 									</span>
 								</li>
 							</ul>
 						</div>
 
-						<div className="croco-blocks-admin__sidebar-box croco-blocks-admin__sidebar-box--accent">
-							<h3>{ __( 'Need Help?', 'croco-blocks' ) }</h3>
+						<div className="rivoblocks-admin__sidebar-box rivoblocks-admin__sidebar-box--accent">
+							<h3>{ __( 'Need Help?', 'rivoblocks' ) }</h3>
 							<p>
 								{ __(
 									'Visit our documentation or contact support for assistance with block configuration.',
-									'croco-blocks'
+									'rivoblocks'
 								) }
 							</p>
 						</div>
@@ -183,15 +183,15 @@ const App = () => {
 
 			{ notice && (
 				<div
-					className={ `croco-blocks-admin__toast croco-blocks-admin__toast--${ notice.status }` }
+					className={ `rivoblocks-admin__toast rivoblocks-admin__toast--${ notice.status }` }
 					role="status"
 				>
-					<span className="croco-blocks-admin__toast-text">{ notice.message }</span>
+					<span className="rivoblocks-admin__toast-text">{ notice.message }</span>
 					<button
 						type="button"
-						className="croco-blocks-admin__toast-dismiss"
+						className="rivoblocks-admin__toast-dismiss"
 						onClick={ () => setNotice( null ) }
-						aria-label={ __( 'Dismiss', 'croco-blocks' ) }
+						aria-label={ __( 'Dismiss', 'rivoblocks' ) }
 					>
 						&times;
 					</button>

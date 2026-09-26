@@ -1,5 +1,5 @@
 /**
- * Advanced tab spacing: consumes --cb-padding-* / --cb-margin-* from PHP.
+ * Advanced tab spacing: consumes --rb-padding-* / --rb-margin-* from PHP.
  * Breakpoints align with the block editor preview (tablet 782px, desktop 960px).
  *
  * Margins use logical longhands so they align with theme.json / global styles
@@ -7,71 +7,71 @@
  *
  * Full-width (alignfull) + useRootPaddingAwareAlignments: core sets negative
  * horizontal margins to break out of root padding — that overrides Advanced
- * margin unless we combine breakout + --cb-margin-* (see alignfull mixins).
+ * margin unless we combine breakout + --rb-margin-* (see alignfull mixins).
  */
 
-$cb-spacing-bp-tablet: 782px;
-$cb-spacing-bp-desktop: 960px;
+$rb-spacing-bp-tablet: 782px;
+$rb-spacing-bp-desktop: 960px;
 
-@mixin croco-blocks-spacing-longhands-mobile {
+@mixin rivoblocks-spacing-longhands-mobile {
 	/* Padding must not expand total width (nav and some roots default to content-box). */
 	box-sizing: border-box;
 	padding-block-start: var(
-		--cb-padding-top-mobile,
-		var(--cb-padding-top-tablet, var(--cb-padding-top))
+		--rb-padding-top-mobile,
+		var(--rb-padding-top-tablet, var(--rb-padding-top))
 	);
 	padding-inline-end: var(
-		--cb-padding-right-mobile,
-		var(--cb-padding-right-tablet, var(--cb-padding-right))
+		--rb-padding-right-mobile,
+		var(--rb-padding-right-tablet, var(--rb-padding-right))
 	);
 	padding-block-end: var(
-		--cb-padding-bottom-mobile,
-		var(--cb-padding-bottom-tablet, var(--cb-padding-bottom))
+		--rb-padding-bottom-mobile,
+		var(--rb-padding-bottom-tablet, var(--rb-padding-bottom))
 	);
 	padding-inline-start: var(
-		--cb-padding-left-mobile,
-		var(--cb-padding-left-tablet, var(--cb-padding-left))
+		--rb-padding-left-mobile,
+		var(--rb-padding-left-tablet, var(--rb-padding-left))
 	);
 	margin-block-start: var(
-		--cb-margin-top-mobile,
-		var(--cb-margin-top-tablet, var(--cb-margin-top))
+		--rb-margin-top-mobile,
+		var(--rb-margin-top-tablet, var(--rb-margin-top))
 	);
 	margin-inline-end: var(
-		--cb-margin-right-mobile,
-		var(--cb-margin-right-tablet, var(--cb-margin-right))
+		--rb-margin-right-mobile,
+		var(--rb-margin-right-tablet, var(--rb-margin-right))
 	);
 	margin-block-end: var(
-		--cb-margin-bottom-mobile,
-		var(--cb-margin-bottom-tablet, var(--cb-margin-bottom))
+		--rb-margin-bottom-mobile,
+		var(--rb-margin-bottom-tablet, var(--rb-margin-bottom))
 	);
 	margin-inline-start: var(
-		--cb-margin-left-mobile,
-		var(--cb-margin-left-tablet, var(--cb-margin-left))
+		--rb-margin-left-mobile,
+		var(--rb-margin-left-tablet, var(--rb-margin-left))
 	);
 	/* New block formatting context: reduces odd margin-collapsing with children. */
 	display: flow-root;
 }
 
-@mixin croco-blocks-spacing-longhands-tablet {
-	padding-block-start: var(--cb-padding-top-tablet, var(--cb-padding-top));
-	padding-inline-end: var(--cb-padding-right-tablet, var(--cb-padding-right));
-	padding-block-end: var(--cb-padding-bottom-tablet, var(--cb-padding-bottom));
-	padding-inline-start: var(--cb-padding-left-tablet, var(--cb-padding-left));
-	margin-block-start: var(--cb-margin-top-tablet, var(--cb-margin-top));
-	margin-inline-end: var(--cb-margin-right-tablet, var(--cb-margin-right));
-	margin-block-end: var(--cb-margin-bottom-tablet, var(--cb-margin-bottom));
-	margin-inline-start: var(--cb-margin-left-tablet, var(--cb-margin-left));
+@mixin rivoblocks-spacing-longhands-tablet {
+	padding-block-start: var(--rb-padding-top-tablet, var(--rb-padding-top));
+	padding-inline-end: var(--rb-padding-right-tablet, var(--rb-padding-right));
+	padding-block-end: var(--rb-padding-bottom-tablet, var(--rb-padding-bottom));
+	padding-inline-start: var(--rb-padding-left-tablet, var(--rb-padding-left));
+	margin-block-start: var(--rb-margin-top-tablet, var(--rb-margin-top));
+	margin-inline-end: var(--rb-margin-right-tablet, var(--rb-margin-right));
+	margin-block-end: var(--rb-margin-bottom-tablet, var(--rb-margin-bottom));
+	margin-inline-start: var(--rb-margin-left-tablet, var(--rb-margin-left));
 }
 
-@mixin croco-blocks-spacing-longhands-desktop {
-	padding-block-start: var(--cb-padding-top);
-	padding-inline-end: var(--cb-padding-right);
-	padding-block-end: var(--cb-padding-bottom);
-	padding-inline-start: var(--cb-padding-left);
-	margin-block-start: var(--cb-margin-top);
-	margin-inline-end: var(--cb-margin-right);
-	margin-block-end: var(--cb-margin-bottom);
-	margin-inline-start: var(--cb-margin-left);
+@mixin rivoblocks-spacing-longhands-desktop {
+	padding-block-start: var(--rb-padding-top);
+	padding-inline-end: var(--rb-padding-right);
+	padding-block-end: var(--rb-padding-bottom);
+	padding-inline-start: var(--rb-padding-left);
+	margin-block-start: var(--rb-margin-top);
+	margin-inline-end: var(--rb-margin-right);
+	margin-block-end: var(--rb-margin-bottom);
+	margin-inline-start: var(--rb-margin-left);
 }
 
 /*
@@ -79,46 +79,46 @@ $cb-spacing-bp-desktop: 960px;
  * uses negative margins to cancel root padding. Without this, Advanced left/right
  * margins never show. Nested rules also zero alignfull margins — !important wins.
  */
-@mixin croco-blocks-alignfull-margins-mobile {
+@mixin rivoblocks-alignfull-margins-mobile {
 	@at-root .has-global-padding > & {
 		&.alignfull {
 			margin-inline-start: calc(
 				var(--wp--style--root--padding-left, 0px) * -1 +
-					var(--cb-margin-left-mobile, var(--cb-margin-left, 0px))
+					var(--rb-margin-left-mobile, var(--rb-margin-left, 0px))
 			) !important;
 			margin-inline-end: calc(
 				var(--wp--style--root--padding-right, 0px) * -1 +
-					var(--cb-margin-right-mobile, var(--cb-margin-right, 0px))
+					var(--rb-margin-right-mobile, var(--rb-margin-right, 0px))
 			) !important;
 		}
 	}
 }
 
-@mixin croco-blocks-alignfull-margins-tablet {
+@mixin rivoblocks-alignfull-margins-tablet {
 	@at-root .has-global-padding > & {
 		&.alignfull {
 			margin-inline-start: calc(
 				var(--wp--style--root--padding-left, 0px) * -1 +
-					var(--cb-margin-left-tablet, var(--cb-margin-left, 0px))
+					var(--rb-margin-left-tablet, var(--rb-margin-left, 0px))
 			) !important;
 			margin-inline-end: calc(
 				var(--wp--style--root--padding-right, 0px) * -1 +
-					var(--cb-margin-right-tablet, var(--cb-margin-right, 0px))
+					var(--rb-margin-right-tablet, var(--rb-margin-right, 0px))
 			) !important;
 		}
 	}
 }
 
-@mixin croco-blocks-alignfull-margins-desktop {
+@mixin rivoblocks-alignfull-margins-desktop {
 	@at-root .has-global-padding > & {
 		&.alignfull {
 			margin-inline-start: calc(
 				var(--wp--style--root--padding-left, 0px) * -1 +
-					var(--cb-margin-left, 0px)
+					var(--rb-margin-left, 0px)
 			) !important;
 			margin-inline-end: calc(
 				var(--wp--style--root--padding-right, 0px) * -1 +
-					var(--cb-margin-right, 0px)
+					var(--rb-margin-right, 0px)
 			) !important;
 		}
 	}

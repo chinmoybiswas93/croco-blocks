@@ -20,17 +20,17 @@ const DEFAULT_VALUES = {
 const ALIGNMENT_OPTIONS = [
 	{
 		value: 'left',
-		label: __( 'Left', 'croco-blocks' ),
+		label: __( 'Left', 'rivoblocks' ),
 		icon: alignLeft,
 	},
 	{
 		value: 'center',
-		label: __( 'Center', 'croco-blocks' ),
+		label: __( 'Center', 'rivoblocks' ),
 		icon: alignCenter,
 	},
 	{
 		value: 'right',
-		label: __( 'Right', 'croco-blocks' ),
+		label: __( 'Right', 'rivoblocks' ),
 		icon: alignRight,
 	},
 ];
@@ -61,10 +61,10 @@ export const ResponsiveAlignmentControl = ( {
 	const activeAlignment = currentValues[ activeDevice ] || 'left';
 
 	return (
-		<div className="cb-responsive-alignment-control">
-			<div className="cb-responsive-alignment-control__header">
+		<div className="rb-responsive-alignment-control">
+			<div className="rb-responsive-alignment-control__header">
 				{ label && (
-					<div className="cb-responsive-alignment-control__label">
+					<div className="rb-responsive-alignment-control__label">
 						{ label }
 					</div>
 				) }
@@ -75,7 +75,7 @@ export const ResponsiveAlignmentControl = ( {
 			</div>
 
 			<ToggleGroupControl
-				className="cb-responsive-alignment-control__align"
+				className="rb-responsive-alignment-control__align"
 				value={ activeAlignment }
 				onChange={ handleAlignmentChange }
 				isBlock
