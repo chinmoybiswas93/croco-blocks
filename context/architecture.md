@@ -65,3 +65,5 @@ The editor preview is `ServerSideRender` with `httpMethod="POST"` (both blocks).
 ## products-grid and category-tiles
 
 Server-rendered WooCommerce blocks. `products-grid` queries with `wc_get_products` (collection, categories/tags by slug, count, per-breakpoint columns and shown-count), renders cards with badge (sale %, `hotTag` tag, sold out), price and an ajax add-to-cart link (Read more when not purchasable). `category-tiles` lists `product_cat` terms (explicit slug order, or top-level), using the term `thumbnail_id` image or a placeholder, plus an optional "View all" tile. Both style through plain SCSS driven by inline `--rb-pg-*` / `--rb-ct-*` custom properties on the wrapper (no `InstanceCss`) and override colours via those variables. Editors use `ServerSideRender` with POST.
+
+`products-grid` extras: `inherit` (uses the main WP_Query on shop/taxonomy/search archives, plus optional `showToolbar` Show/Sort/Filter row and `showPagination`), `collection: related` (single product related list), and `variant: compact` (sidebar rows with thumbnail, name and price).
