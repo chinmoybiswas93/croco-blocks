@@ -192,6 +192,26 @@ nav.wp-block-rivoblocks-navigation-menu {
 		display: none;
 	}
 
+	/* Invisible bridge over the offset gap so the pointer can travel from the
+	   parent item into the panel without the :hover state (and the panel) dropping. */
+	.sub-menu::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 100%;
+		height: var(--rb-navigation-submenu-offset-top, 0px);
+	}
+
+	.sub-menu .sub-menu::before {
+		bottom: auto;
+		top: 0;
+		right: 100%;
+		left: auto;
+		width: 4px;
+		height: 100%;
+	}
+
 	.sub-menu .menu-item {
 		margin: 0;
 	}
