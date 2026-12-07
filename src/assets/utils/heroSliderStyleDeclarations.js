@@ -5,6 +5,7 @@
  * @return {string}
  */
 import { buildAdvancedTabDeclarationsString } from './rivoInstanceCssAdvanced';
+import { sanitizeCssColor } from './sanitizeCssColor';
 
 /**
  * @param {number|string|undefined} val
@@ -450,7 +451,7 @@ const pct = ( fraction ) =>
  */
 export function buildHeroBannerVariables( a ) {
 	const vars = [];
-	const scrim = String( a.scrimColor ?? '' ).trim() || '#ffffff';
+	const scrim = sanitizeCssColor( a.scrimColor ) || '#ffffff';
 	let strength = Number( a.scrimStrength );
 	strength = Number.isFinite( strength ) ? Math.max( 0, Math.min( 1, strength ) ) : 0.9;
 	vars.push( `--rb-hero-banner-scrim:${ scrim }` );
@@ -481,7 +482,7 @@ export function buildHeroBannerVariables( a ) {
 		const v = Number.isFinite( raw ) && a[ key ] !== '' && a[ key ] !== undefined ? Math.max( 0, raw ) : def;
 		vars.push( `--rb-hero-banner-${ name }:${ v }px` );
 	}
-	const dot = String( a.dotColor ?? '' ).trim();
+	const dot = sanitizeCssColor( a.dotColor );
 	if ( dot ) {
 		vars.push( `--rb-hero-banner-dot-color:${ dot }` );
 	}
