@@ -2,7 +2,7 @@
 /**
  * Loads the plugin after translations and other plugins are available.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'plugins_loaded',
 	static function () {
-		\CrocoBlocks\Core\Plugin::instance()->run();
+		\RivoBlocks\Core\Plugin::instance()->run();
 	},
 	10
 );

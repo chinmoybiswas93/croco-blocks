@@ -69,7 +69,7 @@ export const ColorOpacityControl = ( {
 			active === TAB_HOVER ? currentHover : currentDefault;
 
 		return (
-			<div className="cb-color-opacity-control__popover-body">
+			<div className="rb-color-opacity-control__popover-body">
 				<ColorPalette
 					colors={ editorColorOrigins }
 					disableCustomColors={ editorDisableCustomColors }
@@ -85,7 +85,7 @@ export const ColorOpacityControl = ( {
 	};
 
 	const renderSinglePalette = () => (
-		<div className="cb-color-opacity-control__popover-body">
+		<div className="rb-color-opacity-control__popover-body">
 			<ColorPalette
 				colors={ editorColorOrigins }
 				disableCustomColors={ editorDisableCustomColors }
@@ -100,30 +100,30 @@ export const ColorOpacityControl = ( {
 	);
 
 	return (
-		<div className="cb-color-opacity-control">
+		<div className="rb-color-opacity-control">
 			<button
 				ref={ ( node ) => {
 					setAnchorEl( node );
 				} }
 				type="button"
-				className="cb-color-opacity-control__swatch-row"
+				className="rb-color-opacity-control__swatch-row"
 				onClick={ togglePopover }
 				aria-expanded={ isOpen }
 				aria-haspopup="dialog"
 			>
 				<span
 					className={
-						'cb-color-opacity-control__swatch-group' +
+						'rb-color-opacity-control__swatch-group' +
 						( isPair
-							? ' cb-color-opacity-control__swatch-group--pair'
+							? ' rb-color-opacity-control__swatch-group--pair'
 							: '' )
 					}
 				>
 					<span
 						className={
-							'cb-color-opacity-control__swatch' +
+							'rb-color-opacity-control__swatch' +
 							( ! currentDefault
-								? ' cb-color-opacity-control__swatch--empty'
+								? ' rb-color-opacity-control__swatch--empty'
 								: '' )
 						}
 						style={
@@ -133,21 +133,21 @@ export const ColorOpacityControl = ( {
 						}
 						title={
 							isPair
-								? __( 'Default', 'croco-blocks' )
+								? __( 'Default', 'rivoblocks' )
 								: label
 						}
 						aria-label={
 							isPair
-								? __( 'Default', 'croco-blocks' )
+								? __( 'Default', 'rivoblocks' )
 								: label
 						}
 					/>
 					{ isPair && (
 						<span
 							className={
-								'cb-color-opacity-control__swatch cb-color-opacity-control__swatch--pair-front' +
+								'rb-color-opacity-control__swatch rb-color-opacity-control__swatch--pair-front' +
 								( ! currentHover
-									? ' cb-color-opacity-control__swatch--empty'
+									? ' rb-color-opacity-control__swatch--empty'
 									: '' )
 							}
 							style={
@@ -158,41 +158,41 @@ export const ColorOpacityControl = ( {
 									  }
 									: undefined
 							}
-							title={ __( 'Hover', 'croco-blocks' ) }
-							aria-label={ __( 'Hover', 'croco-blocks' ) }
+							title={ __( 'Hover', 'rivoblocks' ) }
+							aria-label={ __( 'Hover', 'rivoblocks' ) }
 						/>
 					) }
 				</span>
-				<span className="cb-color-opacity-control__label">
+				<span className="rb-color-opacity-control__label">
 					{ label }
 				</span>
 			</button>
 
 			{ isOpen && (
 				<Popover
-					className="cb-color-opacity-control__popover"
+					className="rb-color-opacity-control__popover"
 					anchor={ anchorEl }
 					onClose={ closePopover }
 					placement="left-start"
 				>
-					<div className="cb-color-opacity-control__popover-inner">
+					<div className="rb-color-opacity-control__popover-inner">
 						{ isPair ? (
 							<TabPanel
-								className="cb-color-opacity-control__tab-panel"
+								className="rb-color-opacity-control__tab-panel"
 								activeClass="is-active"
 								tabs={ [
 									{
 										name: TAB_DEFAULT,
 										title: __(
 											'Default',
-											'croco-blocks'
+											'rivoblocks'
 										),
 									},
 									{
 										name: TAB_HOVER,
 										title: __(
 											'Hover',
-											'croco-blocks'
+											'rivoblocks'
 										),
 									},
 								] }

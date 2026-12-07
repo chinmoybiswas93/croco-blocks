@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "croco-blocks/navigation-menu",
+	"name": "rivoblocks/navigation-menu",
 	"version": "1.0.0",
 	"title": "Navigation Menu",
-	"category": "croco-blocks",
+	"category": "rivoblocks",
 	"icon": "menu",
 	"description": "A navigation block with menu selection and styling options.",
-	"textdomain": "croco-blocks",
+	"textdomain": "rivoblocks",
 	"attributes": {
 		"menuId": {
 			"type": "number",

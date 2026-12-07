@@ -1,0 +1,115 @@
+/**
+ * Filter Tabs (spec 12). Colours, radius and gap come from --rb-filter-tabs-* (block
+ * settings); a theme can restyle the buttons with a class hook (tabClassName).
+ */
+.rb-filter-tabs {
+	/* Active fill: block setting, else the theme's contrast preset, else near-black.
+	   (currentColor would resolve to the active text colour itself.) */
+	--rb-filter-tabs-active: var(--rb-filter-tabs-active-bg, var(--wp--preset--color--contrast, #1e1e1e));
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	min-width: 0;
+}
+
+.rb-filter-tabs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rb-filter-tabs-gap, 8px);
+	min-width: 0;
+}
+
+/* Until view.js has counted and applied the start tab: keep the space, hide the buttons
+   (no layout shift; without JS every item stays visible and the buttons do nothing). */
+.rb-filter-tabs:not(.rb-filter-tabs--js) .rb-filter-tabs__list {
+	visibility: hidden;
+}
+
+:where(.rb-filter-tabs__tab) {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--rb-filter-tabs-border, currentColor);
+	border-radius: var(--rb-filter-tabs-radius, 0);
+	background: transparent;
+	color: var(--rb-filter-tabs-text, inherit);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+:where(.rb-filter-tabs__tab):hover {
+	border-color: var(--rb-filter-tabs-active);
+}
+
+:where(.rb-filter-tabs__tab)[aria-pressed='true'] {
+	border-color: var(--rb-filter-tabs-active);
+	background: var(--rb-filter-tabs-active);
+	color: var(--rb-filter-tabs-active-text, #fff);
+}
+
+:where(.rb-filter-tabs__tab):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.rb-filter-tabs__tab[hidden],
+.rb-filter-tabs__count[hidden] {
+	display: none;
+}
+
+:where(.rb-filter-tabs__count) {
+	margin-left: 0;
+	font-size: 0.87em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--rb-filter-tabs-count, inherit);
+	opacity: 0.75;
+}
+
+:where(.rb-filter-tabs__tab)[aria-pressed='true'] :where(.rb-filter-tabs__count) {
+	color: inherit;
+	opacity: 1;
+}
+
+:where(.rb-filter-tabs__status) {
+	flex: none;
+	font-weight: 600;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Filtered items: `hidden` must win over theme/core display rules on cards. */
+.rb-filter-target [hidden] {
+	display: none !important;
+}
+
+@media (max-width: 768px) {
+	.rb-filter-tabs {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	/* Scroll: one row, bleeding to the screen edges through the root padding. */
+	.rb-filter-tabs--scroll .rb-filter-tabs__list {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin-inline: calc(var(--wp--style--root--padding-left, 16px) * -1)
+			calc(var(--wp--style--root--padding-right, 16px) * -1);
+		padding: 0 var(--wp--style--root--padding-right, 16px) 4px
+			var(--wp--style--root--padding-left, 16px);
+		scroll-padding-inline: var(--wp--style--root--padding-left, 16px);
+		scrollbar-width: none;
+	}
+
+	.rb-filter-tabs--scroll .rb-filter-tabs__list::-webkit-scrollbar {
+		display: none;
+	}
+}

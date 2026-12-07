@@ -1,0 +1,9 @@
+/* Editor: always show the buttons (view.js doesn't run in the editor) and mark the filtered block. */
+.rb-filter-tabs .rb-filter-tabs__list {
+	visibility: visible !important;
+}
+
+.wp-block-rivoblocks-filter-tabs.is-selected + .wp-block {
+	outline: 1px dashed currentColor;
+	outline-offset: 4px;
+}

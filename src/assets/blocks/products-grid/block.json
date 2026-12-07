@@ -1,0 +1,124 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rivoblocks/products-grid",
+	"version": "1.0.0",
+	"title": "Products Grid",
+	"category": "rivoblocks",
+	"icon": "grid-view",
+	"description": "A responsive grid of WooCommerce product cards (image, badge, name, price, add to cart) filtered by category, tag or collection, or inheriting the archive query with a Show/Sort toolbar and pagination. A compact list variant suits sidebars.",
+	"textdomain": "rivoblocks",
+	"attributes": {
+		"collection": {
+			"type": "string",
+			"default": "latest",
+			"enum": [
+				"latest",
+				"featured",
+				"on_sale",
+				"best_selling",
+				"related"
+			]
+		},
+		"categories": {
+			"type": "array",
+			"default": []
+		},
+		"tags": {
+			"type": "array",
+			"default": []
+		},
+		"orderby": {
+			"type": "string",
+			"default": "date",
+			"enum": [
+				"date",
+				"title",
+				"price",
+				"rand"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "DESC",
+			"enum": [
+				"ASC",
+				"DESC"
+			]
+		},
+		"count": {
+			"type": "number",
+			"default": 4
+		},
+		"countTablet": {
+			"type": "number",
+			"default": 0
+		},
+		"countMobile": {
+			"type": "number",
+			"default": 0
+		},
+		"columnsDesktop": {
+			"type": "number",
+			"default": 4
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 2
+		},
+		"gap": {
+			"type": "number",
+			"default": 16
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"hotTag": {
+			"type": "string",
+			"default": "hot"
+		},
+		"inherit": {
+			"type": "boolean",
+			"default": false
+		},
+		"showToolbar": {
+			"type": "boolean",
+			"default": false
+		},
+		"showPagination": {
+			"type": "boolean",
+			"default": false
+		},
+		"variant": {
+			"type": "string",
+			"default": "card",
+			"enum": [
+				"card",
+				"compact"
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

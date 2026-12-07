@@ -12,7 +12,10 @@ import {
 	parseSpacingValue,
 	formatSpacingValue,
 } from '../../../utils/spacingKeys';
+import { parsePresetSize } from '../../../utils/parsePresetSize';
 import './ResponsiveSpacingControl.scss';
+
+const PRESET_PLACEHOLDER = '';
 
 /**
  * @param {Object} props
@@ -20,12 +23,17 @@ import './ResponsiveSpacingControl.scss';
  * @param {'padding'|'margin'|'border'|'borderHover'|'borderRadius'|'borderRadiusHover'} props.mode
  * @param {Object} props.attributes
  * @param {Function} props.setAttributes
+ * @param {Array<{name: string, slug: string, size: string}>} [props.spacingSizes]
+ *   Optional theme.json presets (from useSetting('spacing.spacingSizes')).
+ *   Applies to the currently active side (all sides if linked) as a
+ *   one-shot starting value, same convention as ResponsiveUnitControl.
  */
 export const ResponsiveSpacingControl = ( {
 	label,
 	mode,
 	attributes,
 	setAttributes,
+	spacingSizes = null,
 } ) => {
 	const unitKey = getSpacingUnitKey( mode );
 	const linkedKey = getSpacingLinkedKey( mode );
@@ -36,10 +44,10 @@ export const ResponsiveSpacingControl = ( {
 
 	const sideLabels = useMemo(
 		() => ( {
-			Top: __( 'Top', 'croco-blocks' ),
-			Right: __( 'Right', 'croco-blocks' ),
-			Bottom: __( 'Bottom', 'croco-blocks' ),
-			Left: __( 'Left', 'croco-blocks' ),
+			Top: __( 'Top', 'rivoblocks' ),
+			Right: __( 'Right', 'rivoblocks' ),
+			Bottom: __( 'Bottom', 'rivoblocks' ),
+			Left: __( 'Left', 'rivoblocks' ),
 		} ),
 		[]
 	);
@@ -91,6 +99,32 @@ export const ResponsiveSpacingControl = ( {
 		setAttributes( patch );
 	};
 
+	const handlePresetChange = ( event ) => {
+		const slug = event?.target?.value;
+		event.target.value = PRESET_PLACEHOLDER;
+
+		if ( ! slug ) {
+			return;
+		}
+
+		const preset = ( spacingSizes || [] ).find( ( p ) => p.slug === slug );
+		const parsed = preset && parsePresetSize( preset.size );
+
+		if ( ! parsed ) {
+			return;
+		}
+
+		if ( parsed.unit !== unit ) {
+			handleUnitChange( parsed.unit );
+		}
+
+		// A preset applies to all four sides for the active breakpoint —
+		// there's no single "selected side" in this layout (all four are
+		// always visible), so "all sides" is the coherent target, same as
+		// what the link toggle already treats as the block's spacing value.
+		setAllSides( formatSpacingValue( String( parsed.number ), parsed.unit, mode ) );
+	};
+
 	const toggleLinked = () => {
 		const next = ! linked;
 		if ( next ) {
@@ -137,27 +171,50 @@ export const ResponsiveSpacingControl = ( {
 	};
 
 	return (
-		<div className="cb-responsive-spacing">
-			<div className="cb-responsive-spacing__header">
-				<span className="cb-responsive-spacing__title">{ label }</span>
-				<div className="cb-responsive-spacing__header-right">
+		<div className="rb-responsive-spacing">
+			<div className="rb-responsive-spacing__header">
+				<span className="rb-responsive-spacing__title">{ label }</span>
+				<div className="rb-responsive-spacing__header-right">
 					<DeviceSwitcher
 						activeDevice={ device }
 						onChange={ setDevice }
 					/>
+					{ spacingSizes && spacingSizes.length > 0 && (
+						<select
+							className="rb-responsive-spacing__preset-select"
+							defaultValue={ PRESET_PLACEHOLDER }
+							onChange={ handlePresetChange }
+							aria-label={ __(
+								'Apply a theme spacing preset',
+								'rivoblocks'
+							) }
+						>
+							<option value={ PRESET_PLACEHOLDER }>
+								{ __( 'Theme presets...', 'rivoblocks' ) }
+							</option>
+							{ spacingSizes.map( ( preset ) => (
+								<option
+									key={ preset.slug }
+									value={ preset.slug }
+								>
+									{ preset.name }
+								</option>
+							) ) }
+						</select>
+					) }
 					<SelectControl
-						className="cb-responsive-spacing__unit"
+						className="rb-responsive-spacing__unit"
 						value={ unit }
 						options={ SPACING_UNITS }
 						onChange={ handleUnitChange }
-						label={ __( 'Unit', 'croco-blocks' ) }
+						label={ __( 'Unit', 'rivoblocks' ) }
 						hideLabelFromVision
 					/>
 				</div>
 			</div>
 
-			<div className="cb-responsive-spacing__track" role="group">
-				<div className="cb-responsive-spacing__track-inputs">
+			<div className="rb-responsive-spacing__track" role="group">
+				<div className="rb-responsive-spacing__track-inputs">
 					{ SPACING_SIDES.map( ( side, index ) => {
 						const disabled =
 							linked && index > 0;
@@ -165,10 +222,10 @@ export const ResponsiveSpacingControl = ( {
 						return (
 							<div
 								key={ side }
-								className="cb-responsive-spacing__track-cell"
+								className="rb-responsive-spacing__track-cell"
 							>
 								<input
-									className="cb-responsive-spacing__input-native"
+									className="rb-responsive-spacing__input-native"
 									type="number"
 									step="any"
 									min={
@@ -195,16 +252,16 @@ export const ResponsiveSpacingControl = ( {
 						);
 					} ) }
 				</div>
-				<div className="cb-responsive-spacing__track-link">
+				<div className="rb-responsive-spacing__track-link">
 					<Button
-						className="cb-responsive-spacing__link-btn"
+						className="rb-responsive-spacing__link-btn"
 						variant="secondary"
 						onClick={ toggleLinked }
 						icon={ linked ? linkOff : link }
 						label={
 							linked
-								? __( 'Unlink sides', 'croco-blocks' )
-								: __( 'Link sides', 'croco-blocks' )
+								? __( 'Unlink sides', 'rivoblocks' )
+								: __( 'Link sides', 'rivoblocks' )
 						}
 						showTooltip
 					/>
@@ -212,24 +269,24 @@ export const ResponsiveSpacingControl = ( {
 			</div>
 
 			<div
-				className="cb-responsive-spacing__labels"
+				className="rb-responsive-spacing__labels"
 				aria-hidden="true"
 			>
 				{ SPACING_SIDES.map( ( side ) => (
 					<span
 						key={ side }
-						className="cb-responsive-spacing__label-text"
+						className="rb-responsive-spacing__label-text"
 					>
 						{ sideLabels[ side ] }
 					</span>
 				) ) }
-				<span className="cb-responsive-spacing__label-spacer" />
+				<span className="rb-responsive-spacing__label-spacer" />
 			</div>
 			{ mode === 'margin' && (
-				<p className="components-base-control__help cb-responsive-spacing__help-margin">
+				<p className="components-base-control__help rb-responsive-spacing__help-margin">
 					{ __(
 						'Empty = parent block spacing only. In flex or grid groups, gap and these margins combine; in default stack layout, a value here sets that side’s margin instead of an empty field.',
-						'croco-blocks'
+						'rivoblocks'
 					) }
 				</p>
 			) }

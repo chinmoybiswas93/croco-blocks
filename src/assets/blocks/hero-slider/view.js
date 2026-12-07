@@ -1,17 +1,19 @@
 const initHeroSlider = ( root ) => {
-	const track = root.querySelector( '.cb-hero-slider__track' );
+	const track = root.querySelector( '.rb-hero-slider__track' );
 	const slides = Array.from(
-		root.querySelectorAll( '.cb-hero-slider__slide' )
+		root.querySelectorAll( '.rb-hero-slider__slide' )
 	);
 	const prevButton = root.querySelector(
-		'.cb-hero-slider__arrow--prev'
+		'.rb-hero-slider__arrow--prev'
 	);
 	const nextButton = root.querySelector(
-		'.cb-hero-slider__arrow--next'
+		'.rb-hero-slider__arrow--next'
 	);
 	const dots = Array.from(
-		root.querySelectorAll( '.cb-hero-slider__dot' )
+		root.querySelectorAll( '.rb-hero-slider__dot' )
 	);
+	const counter = root.querySelector( '.rb-hero-slider__counter' );
+	const pad = ( n ) => String( n ).padStart( 2, '0' );
 
 	if ( ! track || slides.length === 0 ) {
 		return;
@@ -53,10 +55,10 @@ const initHeroSlider = ( root ) => {
 			slides[ previousIndex ]
 		) {
 			const prevSlide = slides[ previousIndex ];
-			prevSlide.classList.add( 'cb-hero-slider__slide--is-exiting' );
+			prevSlide.classList.add( 'rb-hero-slider__slide--is-exiting' );
 			window.setTimeout( () => {
 				prevSlide.classList.remove(
-					'cb-hero-slider__slide--is-exiting'
+					'rb-hero-slider__slide--is-exiting'
 				);
 			}, 600 );
 		}
@@ -65,28 +67,28 @@ const initHeroSlider = ( root ) => {
 		slides.forEach( ( slide, slideIndex ) => {
 			const isActive = slideIndex === target;
 			slide.classList.toggle(
-				'cb-hero-slider__slide--is-active',
+				'rb-hero-slider__slide--is-active',
 				isActive
 			);
 
 			const content = slide.querySelector(
-				'.cb-hero-slider__content'
+				'.rb-hero-slider__content'
 			);
 
 			if ( content ) {
 				if ( isActive ) {
 					content.classList.remove(
-						'cb-hero-slider__content--enter'
+						'rb-hero-slider__content--enter'
 					);
 					// Trigger reflow so animation restarts on each change.
 					// eslint-disable-next-line no-unused-expressions
 					content.offsetHeight;
 					content.classList.add(
-						'cb-hero-slider__content--enter'
+						'rb-hero-slider__content--enter'
 					);
 				} else {
 					content.classList.remove(
-						'cb-hero-slider__content--enter'
+						'rb-hero-slider__content--enter'
 					);
 				}
 			}
@@ -95,11 +97,17 @@ const initHeroSlider = ( root ) => {
 		dots.forEach( ( dot, dotIndex ) => {
 			const isActive = dotIndex === target;
 			dot.classList.toggle(
-				'cb-hero-slider__dot--is-active',
+				'rb-hero-slider__dot--is-active',
 				isActive
 			);
 			dot.setAttribute( 'aria-selected', isActive ? 'true' : 'false' );
 		} );
+
+		if ( counter ) {
+			counter.textContent = `${ pad( target + 1 ) } / ${ pad(
+				slides.length
+			) }`;
+		}
 
 		if ( ! loop ) {
 			if ( prevButton ) {
@@ -157,7 +165,7 @@ const initHeroSlider = ( root ) => {
 };
 
 const initAllHeroSliders = () => {
-	const sliders = document.querySelectorAll( '.cb-hero-slider' );
+	const sliders = document.querySelectorAll( '.rb-hero-slider' );
 
 	if ( ! sliders.length ) {
 		return;

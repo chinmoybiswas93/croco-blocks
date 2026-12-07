@@ -1,6 +1,8 @@
 /**
- * Attribute key helpers for responsive padding/margin (cbPadding*, cbMargin*).
+ * Attribute key helpers for responsive padding/margin/border (rbPadding*, rbMargin*, rbBorder*).
+ * Keys come from config/features.json through the shared builder (spec 00).
  */
+import { featureKey, FEATURE_GROUP_KEYS } from '../features/schema';
 
 export const SPACING_SIDES = [ 'Top', 'Right', 'Bottom', 'Left' ];
 
@@ -14,35 +16,30 @@ export const SPACING_UNITS = [
 ];
 
 /**
+ * Feature group key + variant for a control mode ('borderRadiusHover' → BorderRadius + Hover).
+ * Unknown modes fall back to Margin, as before.
+ *
+ * @param {string} mode
+ * @return {{ key: string, variant: string }}
+ */
+function modeToGroup( mode ) {
+	const m = /^(.*?)(Hover)?$/.exec( String( mode || '' ) );
+	const key = m[ 1 ] ? m[ 1 ].charAt( 0 ).toUpperCase() + m[ 1 ].slice( 1 ) : '';
+	if ( ! FEATURE_GROUP_KEYS.has( key ) ) {
+		return { key: 'Margin', variant: '' };
+	}
+	return { key, variant: m[ 2 ] || '' };
+}
+
+/**
  * @param {'padding'|'margin'|'border'|'borderHover'|'borderRadius'|'borderRadiusHover'} mode
  * @param {'Top'|'Right'|'Bottom'|'Left'} side
  * @param {'desktop'|'tablet'|'mobile'} device
- * @return {string} Attribute key e.g. cbPaddingTopTablet
+ * @return {string} Attribute key e.g. rbPaddingTopTablet
  */
 export function getSpacingAttrKey( mode, side, device ) {
-	let prefix;
-	if ( mode === 'padding' ) {
-		prefix = 'cbPadding';
-	} else if ( mode === 'margin' ) {
-		prefix = 'cbMargin';
-	} else if ( mode === 'border' ) {
-		prefix = 'cbBorder';
-	} else if ( mode === 'borderHover' ) {
-		prefix = 'cbBorderHover';
-	} else if ( mode === 'borderRadius' ) {
-		prefix = 'cbBorderRadius';
-	} else if ( mode === 'borderRadiusHover' ) {
-		prefix = 'cbBorderRadiusHover';
-	} else {
-		prefix = 'cbMargin';
-	}
-	const suffix =
-		device === 'desktop'
-			? ''
-			: device === 'tablet'
-				? 'Tablet'
-				: 'Mobile';
-	return `${ prefix }${ side }${ suffix }`;
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, side, device );
 }
 
 /**
@@ -50,25 +47,8 @@ export function getSpacingAttrKey( mode, side, device ) {
  * @return {string}
  */
 export function getSpacingUnitKey( mode ) {
-	if ( mode === 'padding' ) {
-		return 'cbPaddingUnit';
-	}
-	if ( mode === 'margin' ) {
-		return 'cbMarginUnit';
-	}
-	if ( mode === 'border' ) {
-		return 'cbBorderUnit';
-	}
-	if ( mode === 'borderHover' ) {
-		return 'cbBorderHoverUnit';
-	}
-	if ( mode === 'borderRadius' ) {
-		return 'cbBorderRadiusUnit';
-	}
-	if ( mode === 'borderRadiusHover' ) {
-		return 'cbBorderRadiusHoverUnit';
-	}
-	return 'cbMarginUnit';
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, 'Unit' );
 }
 
 /**
@@ -76,25 +56,8 @@ export function getSpacingUnitKey( mode ) {
  * @return {string}
  */
 export function getSpacingLinkedKey( mode ) {
-	if ( mode === 'padding' ) {
-		return 'cbPaddingLinked';
-	}
-	if ( mode === 'margin' ) {
-		return 'cbMarginLinked';
-	}
-	if ( mode === 'border' ) {
-		return 'cbBorderLinked';
-	}
-	if ( mode === 'borderHover' ) {
-		return 'cbBorderHoverLinked';
-	}
-	if ( mode === 'borderRadius' ) {
-		return 'cbBorderRadiusLinked';
-	}
-	if ( mode === 'borderRadiusHover' ) {
-		return 'cbBorderRadiusHoverLinked';
-	}
-	return 'cbMarginLinked';
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, 'Linked' );
 }
 
 /**
@@ -148,15 +111,16 @@ export function formatSpacingValue( num, unit, mode ) {
 /**
  * Build React style object for CSS variables (editor preview).
  *
- * @param {Object} attributes Block attributes
+ * @param {Object}        attributes Block attributes
+ * @param {string[]|null} only       Limit to 'padding' and/or 'margin'; null = both.
  * @return {Object<string, string>}
  */
-export function getSpacingCssVarsForEditor( attributes ) {
+export function getSpacingCssVarsForEditor( attributes, only = null ) {
 	const out = {};
 	const modes = [
 		{ name: 'padding', css: 'padding' },
 		{ name: 'margin', css: 'margin' },
-	];
+	].filter( ( m ) => ! only || only.includes( m.name ) );
 	const devices = [
 		{ id: 'desktop', suffix: '' },
 		{ id: 'tablet', suffix: '-tablet' },
@@ -165,7 +129,7 @@ export function getSpacingCssVarsForEditor( attributes ) {
 
 	for ( const { name, css } of modes ) {
 		const unitKey =
-			name === 'padding' ? 'cbPaddingUnit' : 'cbMarginUnit';
+			name === 'padding' ? 'rbPaddingUnit' : 'rbMarginUnit';
 		const unit = attributes[ unitKey ] || 'px';
 		const zeroVal = formatSpacingValue( '0', unit, name );
 
@@ -206,7 +170,7 @@ export function getSpacingCssVarsForEditor( attributes ) {
 					unit,
 					name
 				);
-				out[ `--cb-${ css }-${ sideLower }${ suffix }` ] = val;
+				out[ `--rb-${ css }-${ sideLower }${ suffix }` ] = val;
 			}
 		}
 	}
@@ -214,7 +178,7 @@ export function getSpacingCssVarsForEditor( attributes ) {
 }
 
 /**
- * Border width CSS variables for editor preview (--cb-border-*, --cb-border-hover-*).
+ * Border width CSS variables for editor preview (--rb-border-*, --rb-border-hover-*).
  *
  * @param {Object} attributes Block attributes.
  * @return {Object<string, string>}
@@ -228,7 +192,7 @@ export function getBorderCssVarsForEditor( attributes ) {
 	];
 
 	const emitWidths = ( mode, cssBase ) => {
-		const unitKey = mode === 'border' ? 'cbBorderUnit' : 'cbBorderHoverUnit';
+		const unitKey = mode === 'border' ? 'rbBorderUnit' : 'rbBorderHoverUnit';
 		const unit = attributes[ unitKey ] || 'px';
 		const zeroVal = formatSpacingValue( '0', unit, mode );
 
@@ -265,7 +229,7 @@ export function getBorderCssVarsForEditor( attributes ) {
 					unit,
 					mode
 				);
-				out[ `--cb-${ cssBase }-${ sideLower }${ suffix }` ] = val;
+				out[ `--rb-${ cssBase }-${ sideLower }${ suffix }` ] = val;
 			}
 		}
 	};
@@ -276,8 +240,8 @@ export function getBorderCssVarsForEditor( attributes ) {
 	const emitRadiusWidths = ( mode, cssBase ) => {
 		const unitKey =
 			mode === 'borderRadius'
-				? 'cbBorderRadiusUnit'
-				: 'cbBorderRadiusHoverUnit';
+				? 'rbBorderRadiusUnit'
+				: 'rbBorderRadiusHoverUnit';
 		const unit = attributes[ unitKey ] || 'px';
 
 		for ( const { id, suffix } of devices ) {
@@ -313,7 +277,7 @@ export function getBorderCssVarsForEditor( attributes ) {
 					unit,
 					mode
 				);
-				out[ `--cb-${ cssBase }-${ sideLower }${ suffix }` ] = val;
+				out[ `--rb-${ cssBase }-${ sideLower }${ suffix }` ] = val;
 			}
 		}
 	};
@@ -321,32 +285,32 @@ export function getBorderCssVarsForEditor( attributes ) {
 	emitRadiusWidths( 'borderRadius', 'border-radius' );
 	emitRadiusWidths( 'borderRadiusHover', 'border-hover-radius' );
 
-	const style = attributes.cbBorderStyle;
+	const style = attributes.rbBorderStyle;
 	if ( style !== undefined && style !== null && String( style ).trim() !== '' ) {
-		out[ '--cb-border-style' ] = String( style ).trim();
+		out[ '--rb-border-style' ] = String( style ).trim();
 	}
 
-	const hStyle = attributes.cbBorderHoverStyle;
+	const hStyle = attributes.rbBorderHoverStyle;
 	if (
 		hStyle !== undefined &&
 		hStyle !== null &&
 		String( hStyle ).trim() !== ''
 	) {
-		out[ '--cb-border-hover-style' ] = String( hStyle ).trim();
+		out[ '--rb-border-hover-style' ] = String( hStyle ).trim();
 	}
 
-	const color = attributes.cbBorderColor;
+	const color = attributes.rbBorderColor;
 	if ( color !== undefined && color !== null && String( color ).trim() !== '' ) {
-		out[ '--cb-border-color' ] = String( color ).trim();
+		out[ '--rb-border-color' ] = String( color ).trim();
 	}
 
-	const hColor = attributes.cbBorderHoverColor;
+	const hColor = attributes.rbBorderHoverColor;
 	if (
 		hColor !== undefined &&
 		hColor !== null &&
 		String( hColor ).trim() !== ''
 	) {
-		out[ '--cb-border-hover-color' ] = String( hColor ).trim();
+		out[ '--rb-border-hover-color' ] = String( hColor ).trim();
 	}
 
 	return out;

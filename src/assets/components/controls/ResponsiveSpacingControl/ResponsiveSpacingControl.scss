@@ -1,4 +1,4 @@
-.cb-responsive-spacing {
+.rb-responsive-spacing {
 	margin-bottom: 1rem;
 
 	&__header {
@@ -22,6 +22,29 @@
 		align-items: center;
 		gap: 6px;
 		flex-shrink: 0;
+	}
+
+	&__preset-select {
+		min-width: 0;
+		max-width: 108px;
+		height: 20px;
+		padding: 0 20px 0 6px;
+		border: 1px solid #cecece;
+		border-radius: 2px;
+		font-size: 11px;
+		line-height: 1.2;
+		color: #1e1e1e;
+		background-color: #fff;
+		box-shadow: none;
+		outline: none;
+		appearance: none;
+		-webkit-appearance: none;
+
+		&:focus {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+			box-shadow: none;
+			outline: none;
+		}
 	}
 
 	/* Compact unit dropdown — borderless, fixed height */

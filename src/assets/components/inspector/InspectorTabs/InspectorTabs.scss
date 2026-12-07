@@ -1,4 +1,4 @@
-.croco-blocks-inspector-tabs {
+.rivoblocks-inspector-tabs {
 	overflow-x: hidden;
 
 	.components-tab-panel__tabs {
@@ -59,7 +59,7 @@
 		}
 	}
 
-	.croco-blocks-inspector-tabs__content {
+	.rivoblocks-inspector-tabs__content {
 		margin-top: 0;
 
 		> .components-panel__body:first-child {
@@ -77,7 +77,7 @@
 	}
 }
 
-.croco-blocks-spacing-grid {
+.rivoblocks-spacing-grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 8px;
@@ -87,17 +87,17 @@
 	}
 }
 
-.croco-blocks-spacing-grid--2col {
+.rivoblocks-spacing-grid--2col {
 	grid-template-columns: 1fr 1fr;
 }
 
-.croco-blocks-advanced-controls {
+.rivoblocks-advanced-controls {
 	/* Padding + margin live in a padded group; Border uses core PanelBody full-width below it. */
 	&__spacing {
 		padding: 12px 16px;
 
-		.croco-blocks-advanced-controls__section
-			+ .croco-blocks-advanced-controls__section {
+		.rivoblocks-advanced-controls__section
+			+ .rivoblocks-advanced-controls__section {
 			margin-top: 1rem;
 			padding-top: 1rem;
 			border-top: 1px solid #e0e0e0;

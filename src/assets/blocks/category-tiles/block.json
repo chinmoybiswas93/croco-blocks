@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rivoblocks/category-tiles",
+	"version": "1.0.0",
+	"title": "Category Tiles",
+	"category": "rivoblocks",
+	"icon": "screenoptions",
+	"description": "A grid of WooCommerce product category tiles: category image (or placeholder) above the name, with an optional \"View all\" tile. The list variant renders plain rows for sidebars and highlights the current category.",
+	"textdomain": "rivoblocks",
+	"attributes": {
+		"categories": {
+			"type": "array",
+			"default": []
+		},
+		"count": {
+			"type": "number",
+			"default": 0
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"showViewAll": {
+			"type": "boolean",
+			"default": true
+		},
+		"viewAllLabel": {
+			"type": "string",
+			"default": "View all categories"
+		},
+		"viewAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"columnsDesktop": {
+			"type": "number",
+			"default": 6
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 4
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 3
+		},
+		"gap": {
+			"type": "number",
+			"default": 12
+		},
+		"variant": {
+			"type": "string",
+			"default": "tiles",
+			"enum": [
+				"tiles",
+				"list"
+			]
+		},
+		"childrenOfCurrent": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

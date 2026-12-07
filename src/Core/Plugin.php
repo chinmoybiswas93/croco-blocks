@@ -2,14 +2,14 @@
 /**
  * Core plugin singleton: wires WordPress hooks to controllers.
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\Core;
+namespace RivoBlocks\Core;
 
-use CrocoBlocks\Controllers\AdminController;
-use CrocoBlocks\Controllers\BlockController;
-use CrocoBlocks\Rest\SettingsController;
+use RivoBlocks\Controllers\AdminController;
+use RivoBlocks\Controllers\BlockController;
+use RivoBlocks\Rest\SettingsController;
 
 class Plugin {
 
@@ -76,9 +76,9 @@ class Plugin {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain(
-			'croco-blocks',
+			'rivoblocks',
 			false,
-			dirname( plugin_basename( CROCO_BLOCKS_PLUGIN_FILE ) ) . '/languages'
+			dirname( plugin_basename( RIVOBLOCKS_PLUGIN_FILE ) ) . '/languages'
 		);
 	}
 
@@ -96,7 +96,7 @@ class Plugin {
 		add_theme_support( 'menus' );
 		register_nav_menus(
 			array(
-				'primary' => __( 'Primary Menu', 'croco-blocks' ),
+				'primary' => __( 'Primary Menu', 'rivoblocks' ),
 			)
 		);
 	}
@@ -119,7 +119,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function add_image_sizes() {
-		add_image_size( 'cb-hero-image', 1920, 800, true );
+		add_image_size( 'rb-hero-image', 1920, 800, true );
 	}
 
 	/**
@@ -130,8 +130,8 @@ class Plugin {
 		array_unshift(
 			$categories,
 			array(
-				'slug'  => 'croco-blocks',
-				'title' => __( 'Croco Blocks', 'croco-blocks' ),
+				'slug'  => 'rivoblocks',
+				'title' => __( 'Rivo Blocks', 'rivoblocks' ),
 			)
 		);
 		return $categories;
@@ -144,7 +144,7 @@ class Plugin {
 	 */
 	public static function get_all_block_slugs() {
 		$config = array();
-		$path   = CROCO_BLOCKS_PLUGIN_DIR . 'config/blocks.php';
+		$path   = RIVOBLOCKS_PLUGIN_DIR . 'config/blocks.php';
 		if ( file_exists( $path ) ) {
 			$config = require $path;
 		}
@@ -161,7 +161,7 @@ class Plugin {
 	 */
 	public static function get_active_blocks() {
 		$all    = self::get_all_block_slugs();
-		$active = get_option( 'croco_blocks_active_blocks', null );
+		$active = get_option( 'rivoblocks_active_blocks', null );
 
 		if ( null === $active || ! is_array( $active ) ) {
 			return $all;

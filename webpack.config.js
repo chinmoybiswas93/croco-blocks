@@ -8,6 +8,10 @@ const editorSharedEntry = path.resolve(
 	__dirname,
 	`${ sourcePath }/editor-shared/index.js`
 );
+const blockSupportEntry = path.resolve(
+	__dirname,
+	`${ sourcePath }/block-support/index.js`
+);
 
 function addAdminEntry( config ) {
 	if ( Array.isArray( config ) ) {
@@ -25,6 +29,7 @@ function addAdminEntry( config ) {
 					...base,
 					'admin/index': adminEntry,
 					'editor-shared/index': editorSharedEntry,
+					'block-support/index': blockSupportEntry,
 				};
 			},
 		};
@@ -41,6 +46,7 @@ function addAdminEntry( config ) {
 				...originalEntry,
 				'admin/index': adminEntry,
 				'editor-shared/index': editorSharedEntry,
+				'block-support/index': blockSupportEntry,
 			},
 		};
 	}

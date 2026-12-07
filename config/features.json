@@ -1,0 +1,41 @@
+{
+	"$comment": "Single schema for block features (spec 00). PHP Features::expand() and JS expandFeature() build attribute keys from it: rb + key + [Hover] + [Side] + [Tablet|Mobile], rb + key + [Hover] + Unit|Linked, and rb + key + [Hover] + before/after suffix. Feature order is panel order and declaration order.",
+	"sides": [ "Top", "Right", "Bottom", "Left" ],
+	"devices": [ "Tablet", "Mobile" ],
+	"features": [
+		{
+			"name": "padding",
+			"tab": "advanced",
+			"groups": [ { "key": "Padding", "sides": true, "unit": "px", "linked": true } ]
+		},
+		{
+			"name": "margin",
+			"tab": "advanced",
+			"groups": [ { "key": "Margin", "sides": true, "unit": "px", "linked": true } ]
+		},
+		{
+			"name": "border",
+			"tab": "advanced",
+			"groups": [
+				{
+					"key": "Border",
+					"hover": true,
+					"before": { "Style": { "type": "string", "default": "" } },
+					"sides": true,
+					"unit": "px",
+					"linked": true,
+					"after": { "Color": { "type": "string", "default": "" } }
+				},
+				{ "key": "BorderRadius", "hover": true, "sides": true, "unit": "px", "linked": true }
+			]
+		},
+		{
+			"name": "background",
+			"tab": "advanced",
+			"groups": [ { "key": "AdvancedBackground", "after": { "Color": { "type": "string", "default": "" } } } ]
+		}
+	],
+	"extra": {
+		"rbInstanceKey": { "type": "string", "default": "" }
+	}
+}

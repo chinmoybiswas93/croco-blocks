@@ -8,11 +8,11 @@
 import { buildHeroSliderStyleDeclarationsString } from './heroSliderStyleDeclarations';
 import { buildNavigationMenuStyleDeclarationsString } from './navigationMenuStyleDeclarations';
 
-export function buildCrocoInstanceCssText( blockName, attributes ) {
-	if ( blockName === 'croco-blocks/hero-slider' ) {
+export function buildRivoInstanceCssText( blockName, attributes ) {
+	if ( blockName === 'rivoblocks/hero-slider' ) {
 		return buildHeroSliderStyleDeclarationsString( attributes );
 	}
-	if ( blockName === 'croco-blocks/navigation-menu' ) {
+	if ( blockName === 'rivoblocks/navigation-menu' ) {
 		return buildNavigationMenuStyleDeclarationsString( attributes );
 	}
 	return '';

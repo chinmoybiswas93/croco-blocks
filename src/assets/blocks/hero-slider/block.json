@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "croco-blocks/hero-slider",
+	"name": "rivoblocks/hero-slider",
 	"version": "1.0.0",
 	"title": "Hero Slider",
-	"category": "croco-blocks",
+	"category": "rivoblocks",
 	"icon": "images-alt2",
-	"description": "A hero slider with background images, heading, text, and a call-to-action button for each slide.",
-	"textdomain": "croco-blocks",
+	"description": "A hero slider. Overlay layout: background image with heading, text and a button per slide. Split layout: a copy panel beside an image, with arrows, dots and a slide counter. Banner layout: a full-width photo with the copy on one side over a scrim, and the controls in one strip.",
+	"textdomain": "rivoblocks",
 	"attributes": {
 		"slides": {
 			"type": "array",
@@ -40,7 +40,11 @@
 		"heightMode": {
 			"type": "string",
 			"default": "vh",
-			"enum": [ "auto", "fixed", "vh" ]
+			"enum": [
+				"auto",
+				"fixed",
+				"vh"
+			]
 		},
 		"heightDesktop": {
 			"type": "string",
@@ -280,11 +284,159 @@
 		},
 		"style": {
 			"type": "object"
+		},
+		"layout": {
+			"type": "string",
+			"default": "overlay",
+			"enum": [
+				"overlay",
+				"split",
+				"banner"
+			]
+		},
+		"showCounter": {
+			"type": "boolean",
+			"default": false
+		},
+		"containerBgColor": {
+			"type": "string",
+			"default": ""
+		},
+		"containerRadius": {
+			"type": "number",
+			"default": 0
+		},
+		"accentColor": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaBgColor": {
+			"type": "string",
+			"default": ""
+		},
+		"splitMediaWidth": {
+			"type": "number",
+			"default": 560
+		},
+		"scrimColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"scrimStrength": {
+			"type": "number",
+			"default": 0.9
+		},
+		"controlsPosition": {
+			"type": "string",
+			"default": "bottom-end",
+			"enum": [
+				"bottom-end",
+				"bottom-start",
+				"bottom-center"
+			]
+		},
+		"controlsStyle": {
+			"type": "string",
+			"default": "panel",
+			"enum": [
+				"panel",
+				"plain"
+			]
+		},
+		"controlsOffsetY": {
+			"type": "number",
+			"default": 24
+		},
+		"dotStyle": {
+			"type": "string",
+			"default": "dot",
+			"enum": [
+				"dot",
+				"bar"
+			]
+		},
+		"dotSkew": {
+			"type": "number",
+			"default": 0
+		},
+		"dotColor": {
+			"type": "string",
+			"default": ""
+		},
+		"mobileImageHeight": {
+			"type": "number",
+			"default": 240
+		},
+		"bannerEndOffset": {
+			"type": "string",
+			"default": "50%"
+		},
+		"bannerHeadingMaxWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"bannerTextMaxWidth": {
+			"type": "number",
+			"default": 0
+		},
+		"bannerPaddingBottomDesktop": {
+			"type": "number",
+			"default": 0
+		},
+		"bannerPaddingBottomMobile": {
+			"type": "number",
+			"default": 24
+		},
+		"bannerPaddingTopMobile": {
+			"type": "number",
+			"default": 32
+		},
+		"firstHeadingLevel": {
+			"type": "string",
+			"default": "h2",
+			"enum": [
+				"h1",
+				"h2"
+			]
+		},
+		"eyebrowMarker": {
+			"type": "boolean",
+			"default": false
+		},
+		"eyebrowClassName": {
+			"type": "string",
+			"default": ""
+		},
+		"headingClassName": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonClassName": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryButtonClassName": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryIcon": {
+			"type": "string",
+			"default": "none",
+			"enum": [
+				"none",
+				"whatsapp",
+				"phone",
+				"mail",
+				"arrow"
+			]
 		}
 	},
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ],
+		"align": [
+			"wide",
+			"full"
+		],
 		"color": false,
 		"spacing": false,
 		"typography": false,

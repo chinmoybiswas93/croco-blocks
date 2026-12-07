@@ -1,11 +1,11 @@
-.croco-blocks-admin {
-	--croco-accent: #2271b1;
-	--croco-accent-dark: #135e96;
-	--croco-surface: #f3f4f9;
-	--croco-border: #e8eaef;
-	--croco-text: #1e1e1e;
-	--croco-muted: #6b7280;
-	--croco-panel-shadow: 0 1px 2px rgba(15, 23, 42, 0.05),
+.rivoblocks-admin {
+	--rivo-accent: #2271b1;
+	--rivo-accent-dark: #135e96;
+	--rivo-surface: #f3f4f9;
+	--rivo-border: #e8eaef;
+	--rivo-text: #1e1e1e;
+	--rivo-muted: #6b7280;
+	--rivo-panel-shadow: 0 1px 2px rgba(15, 23, 42, 0.05),
 		0 4px 14px rgba(15, 23, 42, 0.04);
 
 	margin: 0 0 0 -20px;
@@ -13,8 +13,8 @@
 	max-width: none;
 	font-size: 14px;
 	line-height: 1.5;
-	color: var(--croco-text);
-	background: var(--croco-surface);
+	color: var(--rivo-text);
+	background: var(--rivo-surface);
 	min-height: calc(100vh - 32px);
 
 	@media screen and (max-width: 782px) {
@@ -30,7 +30,7 @@
 	// ── Header ──
 	&__header {
 		background: #fff;
-		border-bottom: 1px solid var(--croco-border);
+		border-bottom: 1px solid var(--rivo-border);
 		position: sticky;
 		top: 32px;
 		z-index: 10;
@@ -56,13 +56,13 @@
 		font-size: 24px;
 		width: 24px;
 		height: 24px;
-		color: var(--croco-accent);
+		color: var(--rivo-accent);
 	}
 
 	&__brand-text {
 		font-size: 16px;
 		font-weight: 600;
-		color: var(--croco-text);
+		color: var(--rivo-text);
 		letter-spacing: -0.01em;
 	}
 
@@ -71,7 +71,7 @@
 		padding: 2px 8px;
 		font-size: 11px;
 		font-weight: 600;
-		color: var(--croco-accent);
+		color: var(--rivo-accent);
 		background: #f0f6fc;
 		border: 1px solid #c3c4c7;
 		border-radius: 3px;
@@ -121,7 +121,7 @@
 	&__subtitle {
 		margin: 4px 0 0;
 		font-size: 13px;
-		color: var(--croco-muted);
+		color: var(--rivo-muted);
 		line-height: 1.4;
 	}
 
@@ -143,7 +143,7 @@
 	// ── Block card ──
 	&__card {
 		background: #fff;
-		border: 1px solid var(--croco-border);
+		border: 1px solid var(--rivo-border);
 		border-radius: 10px;
 		padding: 20px;
 		display: flex;
@@ -154,7 +154,7 @@
 
 		&:hover {
 			border-color: #d1d5db;
-			box-shadow: var(--croco-panel-shadow);
+			box-shadow: var(--rivo-panel-shadow);
 		}
 
 		&--disabled {
@@ -187,7 +187,7 @@
 			font-size: 22px;
 			width: 22px;
 			height: 22px;
-			color: var(--croco-accent);
+			color: var(--rivo-accent);
 		}
 	}
 
@@ -213,7 +213,7 @@
 		margin: 6px 0 0;
 		font-size: 13px;
 		line-height: 1.5;
-		color: var(--croco-muted);
+		color: var(--rivo-muted);
 	}
 
 	// ── Toggle switch ──
@@ -254,7 +254,7 @@
 	}
 
 	input:checked + &__switch-track {
-		background: var(--croco-accent);
+		background: var(--rivo-accent);
 
 		&::after {
 			transform: translateX(18px);
@@ -262,7 +262,7 @@
 	}
 
 	input:focus-visible + &__switch-track {
-		box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--croco-accent);
+		box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rivo-accent);
 	}
 
 	input:disabled + &__switch-track {
@@ -288,7 +288,7 @@
 
 	&__sidebar-box {
 		background: #fff;
-		border: 1px solid var(--croco-border);
+		border: 1px solid var(--rivo-border);
 		border-radius: 10px;
 		padding: 20px;
 
@@ -309,7 +309,7 @@
 			margin: 0;
 			font-size: 13px;
 			line-height: 1.6;
-			color: var(--croco-muted);
+			color: var(--rivo-muted);
 		}
 
 		&--accent {
@@ -317,7 +317,7 @@
 			border-color: #c3daf5;
 
 			h3 {
-				color: var(--croco-accent-dark);
+				color: var(--rivo-accent-dark);
 			}
 		}
 	}
@@ -347,7 +347,7 @@
 
 	&__stat-label {
 		font-size: 13px;
-		color: var(--croco-muted);
+		color: var(--rivo-muted);
 	}
 
 	&__stat-value {
@@ -381,7 +381,7 @@
 		font-weight: 500;
 		z-index: 100000;
 		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-		animation: croco-toast-in 0.3s ease;
+		animation: rivo-toast-in 0.3s ease;
 
 		&--success {
 			background: #111827;
@@ -414,7 +414,7 @@
 	}
 }
 
-@keyframes croco-toast-in {
+@keyframes rivo-toast-in {
 	from {
 		opacity: 0;
 		transform: translateX(-50%) translateY(10px);

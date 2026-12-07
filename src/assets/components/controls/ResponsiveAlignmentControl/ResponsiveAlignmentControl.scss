@@ -1,4 +1,4 @@
-.cb-responsive-alignment-control {
+.rb-responsive-alignment-control {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
@@ -6,23 +6,23 @@
 	margin-bottom: 10px;
 }
 
-.cb-responsive-alignment-control__header {
+.rb-responsive-alignment-control__header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
 }
 
-.cb-responsive-alignment-control__label {
+.rb-responsive-alignment-control__label {
 	font-size: 13px;
 	font-weight: 500;
 }
 
-.cb-responsive-alignment-control__align {
+.rb-responsive-alignment-control__align {
 	flex: 1 1 auto;
 }
 
-.cb-responsive-alignment-control .components-base-control,
-.cb-responsive-alignment-control .components-base-control__field {
+.rb-responsive-alignment-control .components-base-control,
+.rb-responsive-alignment-control .components-base-control__field {
 	margin-bottom: 0 !important;
 }

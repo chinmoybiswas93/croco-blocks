@@ -5,22 +5,19 @@
  * dropdowns on hover/focus of their parent menu item.
  */
 
-@use '../../scss/shared/responsive-spacing-frontend' as *;
-@use '../../scss/shared/responsive-border-frontend' as *;
-
-nav.wp-block-croco-blocks-navigation-menu {
+nav.wp-block-rivoblocks-navigation-menu {
 	display: block;
 }
 
-.cb-navigation {
+.rb-navigation {
 	&__list {
 		display: flex;
 		align-items: center;
 		justify-content: var(
-			--cb-navigation-justify-desktop,
+			--rb-navigation-justify-desktop,
 			flex-start
 		);
-		gap: var(--cb-navigation-gap, 20px);
+		gap: var(--rb-navigation-gap, 20px);
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -29,35 +26,35 @@ nav.wp-block-croco-blocks-navigation-menu {
 	&__list > li > a {
 		display: block;
 		padding: var(
-				--cb-navigation-menu-item-padding-vertical,
+				--rb-navigation-menu-item-padding-vertical,
 				0
 			)
 			var(
-				--cb-navigation-menu-item-padding-horizontal,
+				--rb-navigation-menu-item-padding-horizontal,
 				0
 			);
 	}
 
 	/* Desktop / horizontal top-level links only — not off-canvas. */
-	&__list:not(.cb-navigation__list--offcanvas) > li > a {
-		color: var(--cb-navigation-menu-item-text-color, inherit);
-		font-size: var(--cb-navigation-menu-item-font-size, inherit);
+	&__list:not(.rb-navigation__list--offcanvas) > li > a {
+		color: var(--rb-navigation-menu-item-text-color, inherit);
+		font-size: var(--rb-navigation-menu-item-font-size, inherit);
 		line-height: var(
-			--cb-navigation-menu-item-line-height,
+			--rb-navigation-menu-item-line-height,
 			normal
 		);
-		font-weight: var(--cb-navigation-menu-item-font-weight, inherit);
+		font-weight: var(--rb-navigation-menu-item-font-weight, inherit);
 		letter-spacing: var(
-			--cb-navigation-menu-item-letter-spacing,
+			--rb-navigation-menu-item-letter-spacing,
 			normal
 		);
 	}
 
-	&__list:not(.cb-navigation__list--offcanvas) > li > a:hover,
-	&__list:not(.cb-navigation__list--offcanvas) > li > a:focus {
+	&__list:not(.rb-navigation__list--offcanvas) > li > a:hover,
+	&__list:not(.rb-navigation__list--offcanvas) > li > a:focus {
 		color: var(
-			--cb-navigation-menu-item-text-hover-color,
-			var(--cb-navigation-menu-item-text-color, inherit)
+			--rb-navigation-menu-item-text-hover-color,
+			var(--rb-navigation-menu-item-text-color, inherit)
 		);
 	}
 
@@ -67,29 +64,29 @@ nav.wp-block-croco-blocks-navigation-menu {
 	}
 
 	/* Desktop dropdown indicator: absolute chevron so icon size does not add flex gap. */
-	&.cb-navigation--show-indicators {
+	&.rb-navigation--show-indicators {
 		/* Desktop / horizontal list only — not off-canvas (mobile panel). */
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas) {
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas) {
 			> .menu-item-has-children > a {
 				position: relative;
 				display: inline-block;
 				vertical-align: middle;
 				padding-top: var(
-					--cb-navigation-menu-item-padding-vertical,
+					--rb-navigation-menu-item-padding-vertical,
 					0
 				);
 				padding-bottom: var(
-					--cb-navigation-menu-item-padding-vertical,
+					--rb-navigation-menu-item-padding-vertical,
 					0
 				);
 				padding-left: var(
-					--cb-navigation-menu-item-padding-horizontal,
+					--rb-navigation-menu-item-padding-horizontal,
 					0
 				);
 				padding-right: calc(
-					var(--cb-navigation-menu-item-padding-horizontal, 0px) +
-						var(--cb-navigation-indicator-gap, 8px) +
-						var(--cb-navigation-indicator-size, 12px)
+					var(--rb-navigation-menu-item-padding-horizontal, 0px) +
+						var(--rb-navigation-indicator-gap, 8px) +
+						var(--rb-navigation-indicator-size, 12px)
 				);
 			}
 
@@ -97,9 +94,9 @@ nav.wp-block-croco-blocks-navigation-menu {
 				content: '';
 				position: absolute;
 				top: 50%;
-				right: var(--cb-navigation-menu-item-padding-horizontal, 0px);
-				width: var(--cb-navigation-indicator-size, 12px);
-				height: var(--cb-navigation-indicator-size, 12px);
+				right: var(--rb-navigation-menu-item-padding-horizontal, 0px);
+				width: var(--rb-navigation-indicator-size, 12px);
+				height: var(--rb-navigation-indicator-size, 12px);
 				background-color: currentColor;
 				-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
 				mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
@@ -115,29 +112,29 @@ nav.wp-block-croco-blocks-navigation-menu {
 			}
 		}
 
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			> .menu-item-has-children:hover
 			> a::after,
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			> .menu-item-has-children:focus-within
 			> a::after {
 			transform: translateY(-50%) rotate(180deg);
 		}
 
 		/* Nested flyout parents: chevron points right; icon sits after label. */
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			.sub-menu
 			.menu-item-has-children
 			> a {
 			position: relative;
 			display: block;
 			padding-right: calc(
-				1rem + var(--cb-navigation-indicator-gap, 8px) +
-					var(--cb-navigation-indicator-size, 12px)
+				1rem + var(--rb-navigation-indicator-gap, 8px) +
+					var(--rb-navigation-indicator-size, 12px)
 			);
 		}
 
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			.sub-menu
 			.menu-item-has-children
 			> a::after {
@@ -145,8 +142,8 @@ nav.wp-block-croco-blocks-navigation-menu {
 			position: absolute;
 			top: 50%;
 			right: 0.65rem;
-			width: var(--cb-navigation-indicator-size, 12px);
-			height: var(--cb-navigation-indicator-size, 12px);
+			width: var(--rb-navigation-indicator-size, 12px);
+			height: var(--rb-navigation-indicator-size, 12px);
 			background-color: currentColor;
 			-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
 			mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
@@ -162,11 +159,11 @@ nav.wp-block-croco-blocks-navigation-menu {
 			pointer-events: none;
 		}
 
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			.sub-menu
 			.menu-item-has-children:hover
 			> a::after,
-		.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+		.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 			.sub-menu
 			.menu-item-has-children:focus-within
 			> a::after {
@@ -179,7 +176,7 @@ nav.wp-block-croco-blocks-navigation-menu {
 		position: absolute;
 		left: 50%;
 		top: calc(
-			100% + var(--cb-navigation-submenu-offset-top, 0px)
+			100% + var(--rb-navigation-submenu-offset-top, 0px)
 		);
 		transform: translateX(-50%);
 		min-width: 200px;
@@ -192,6 +189,26 @@ nav.wp-block-croco-blocks-navigation-menu {
 		display: none;
 	}
 
+	/* Invisible bridge over the offset gap so the pointer can travel from the
+	   parent item into the panel without the :hover state (and the panel) dropping. */
+	.sub-menu::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 100%;
+		height: var(--rb-navigation-submenu-offset-top, 0px);
+	}
+
+	.sub-menu .sub-menu::before {
+		bottom: auto;
+		top: 0;
+		right: 100%;
+		left: auto;
+		width: 4px;
+		height: 100%;
+	}
+
 	.sub-menu .menu-item {
 		margin: 0;
 	}
@@ -199,16 +216,16 @@ nav.wp-block-croco-blocks-navigation-menu {
 	.sub-menu a {
 		display: block;
 		padding: var(
-			--cb-navigation-submenu-item-padding,
+			--rb-navigation-submenu-item-padding,
 			0.4rem 1rem
 		);
 		white-space: nowrap;
 		color: var(
-			--cb-navigation-submenu-text-color,
+			--rb-navigation-submenu-text-color,
 			inherit
 		);
 		text-align: var(
-			--cb-navigation-submenu-text-align,
+			--rb-navigation-submenu-text-align,
 			left
 		);
 	}
@@ -216,27 +233,27 @@ nav.wp-block-croco-blocks-navigation-menu {
 	.sub-menu a:hover,
 	.sub-menu a:focus {
 		background-color: var(
-			--cb-navigation-submenu-hover-bg,
+			--rb-navigation-submenu-hover-bg,
 			transparent
 		);
 		color: var(
-			--cb-navigation-submenu-text-hover-color,
-			var(--cb-navigation-submenu-text-color, currentColor)
+			--rb-navigation-submenu-text-hover-color,
+			var(--rb-navigation-submenu-text-color, currentColor)
 		);
 	}
 
 	/* Show submenu on hover / focus (all depths; desktop / non-offcanvas only). */
-	.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+	.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 		.menu-item-has-children:hover
 		> .sub-menu,
-	.cb-navigation__list:not(.cb-navigation__list--offcanvas)
+	.rb-navigation__list:not(.rb-navigation__list--offcanvas)
 		.menu-item-has-children:focus-within
 		> .sub-menu {
 		display: block;
 	}
 
 	/* Nested panels open to the right of the parent item. */
-	.cb-navigation__list:not(.cb-navigation__list--offcanvas) .sub-menu .sub-menu {
+	.rb-navigation__list:not(.rb-navigation__list--offcanvas) .sub-menu .sub-menu {
 		left: 100%;
 		right: auto;
 		top: 0;
@@ -253,10 +270,10 @@ nav.wp-block-croco-blocks-navigation-menu {
 		justify-content: center;
 		width: 40px;
 		height: 40px;
-		padding: var(--cb-navigation-toggle-padding, 0);
+		padding: var(--rb-navigation-toggle-padding, 0);
 		border: 1px solid currentColor;
 		color: var(
-			--cb-navigation-toggle-icon-color,
+			--rb-navigation-toggle-icon-color,
 			currentColor
 		);
 		background: transparent;
@@ -266,7 +283,7 @@ nav.wp-block-croco-blocks-navigation-menu {
 	&__toggle-icon {
 		position: relative;
 		display: block;
-		width: var(--cb-navigation-toggle-icon-size, 18px);
+		width: var(--rb-navigation-toggle-icon-size, 18px);
 		height: 2px;
 		background-color: currentColor;
 
@@ -275,7 +292,7 @@ nav.wp-block-croco-blocks-navigation-menu {
 			content: '';
 			position: absolute;
 			left: 0;
-			width: var(--cb-navigation-toggle-icon-size, 18px);
+			width: var(--rb-navigation-toggle-icon-size, 18px);
 			height: 2px;
 			background-color: currentColor;
 		}
@@ -301,11 +318,11 @@ nav.wp-block-croco-blocks-navigation-menu {
 	}
 
 	&__offcanvas-inner {
-		width: var(--cb-navigation-offcanvas-width, 70vw);
+		width: var(--rb-navigation-offcanvas-width, 70vw);
 		max-width: 480px;
 		height: 100%;
 		background: var(
-			--cb-navigation-offcanvas-bg,
+			--rb-navigation-offcanvas-bg,
 			var(--wp--preset--color--primary, #1e40af)
 		);
 		margin-left: auto;
@@ -315,12 +332,41 @@ nav.wp-block-croco-blocks-navigation-menu {
 		overflow-y: auto;
 	}
 
+	/* Close button: sticks to the top-right of the scrolling panel. */
+	&__close-button {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin: -0.5rem -0.25rem 0.25rem auto;
+		padding: 0;
+		border: 1px solid
+			color-mix(
+				in srgb,
+				var(--rb-navigation-mobile-menu-text-color, #ffffff) 35%,
+				transparent
+			);
+		border-radius: 50%;
+		background: var(--rb-navigation-offcanvas-bg, transparent);
+		color: var(--rb-navigation-mobile-menu-text-color, #ffffff);
+		cursor: pointer;
+	}
+
 	/* Off-canvas header with logo centered */
 	&__offcanvas-header {
 		text-align: center;
 		padding-bottom: 1.25rem;
 		margin-bottom: 1.25rem;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+		border-bottom: 1px solid
+			color-mix(
+				in srgb,
+				var(--rb-navigation-mobile-menu-text-color, #ffffff) 20%,
+				transparent
+			);
 	}
 
 	&__offcanvas-header img {
@@ -353,9 +399,14 @@ nav.wp-block-croco-blocks-navigation-menu {
 		background: transparent;
 		-webkit-appearance: none;
 		appearance: none;
-		border: 1px solid rgba(255, 255, 255, 0.35);
+		border: 1px solid
+			color-mix(
+				in srgb,
+				var(--rb-navigation-mobile-menu-text-color, #ffffff) 35%,
+				transparent
+			);
 		border-radius: 6px;
-		color: var(--wp--preset--color--background, #ffffff);
+		color: var(--rb-navigation-mobile-menu-text-color, #ffffff);
 		font-size: 0.95rem;
 		line-height: 1.4;
 		box-sizing: border-box;
@@ -363,12 +414,20 @@ nav.wp-block-croco-blocks-navigation-menu {
 	}
 
 	&__offcanvas-search-input::placeholder {
-		color: rgba(255, 255, 255, 0.65);
+		color: color-mix(
+			in srgb,
+			var(--rb-navigation-mobile-menu-text-color, #ffffff) 65%,
+			transparent
+		);
 	}
 
 	&__offcanvas-search-input:focus {
 		outline: none;
-		border-color: rgba(255, 255, 255, 0.6);
+		border-color: color-mix(
+			in srgb,
+			var(--rb-navigation-mobile-menu-text-color, #ffffff) 60%,
+			transparent
+		);
 	}
 
 	&__offcanvas-search-icon {
@@ -377,7 +436,11 @@ nav.wp-block-croco-blocks-navigation-menu {
 		top: 50%;
 		transform: translateY(-50%);
 		pointer-events: none;
-		color: rgba(255, 255, 255, 0.8);
+		color: color-mix(
+			in srgb,
+			var(--rb-navigation-mobile-menu-text-color, #ffffff) 80%,
+			transparent
+		);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -391,19 +454,19 @@ nav.wp-block-croco-blocks-navigation-menu {
 
 	/* Off-canvas open state */
 	&--is-open {
-		.cb-navigation__offcanvas {
+		.rb-navigation__offcanvas {
 			opacity: 1;
 			pointer-events: auto;
 		}
 
-		.cb-navigation__offcanvas-inner {
+		.rb-navigation__offcanvas-inner {
 			transform: translateX(0);
 		}
 	}
 }
 
-.cb-navigation.cb-navigation--submenu-align-left
-	.cb-navigation__list
+.rb-navigation.rb-navigation--submenu-align-left
+	.rb-navigation__list
 	> .menu-item-has-children
 	> .sub-menu {
 	left: 0;
@@ -411,8 +474,8 @@ nav.wp-block-croco-blocks-navigation-menu {
 	transform: none;
 }
 
-.cb-navigation.cb-navigation--submenu-align-right
-	.cb-navigation__list
+.rb-navigation.rb-navigation--submenu-align-right
+	.rb-navigation__list
 	> .menu-item-has-children
 	> .sub-menu {
 	right: 0;
@@ -421,42 +484,42 @@ nav.wp-block-croco-blocks-navigation-menu {
 }
 
 @media (max-width: 1024px) {
-	.cb-navigation {
-		&__list:not(.cb-navigation__list--offcanvas) > li > a {
+	.rb-navigation {
+		&__list:not(.rb-navigation__list--offcanvas) > li > a {
 			font-size: var(
-				--cb-navigation-menu-item-font-size-tablet,
-				var(--cb-navigation-menu-item-font-size, inherit)
+				--rb-navigation-menu-item-font-size-tablet,
+				var(--rb-navigation-menu-item-font-size, inherit)
 			);
 		}
 
 		&__list {
 			justify-content: var(
-				--cb-navigation-justify-tablet,
-				var(--cb-navigation-justify-desktop, flex-start)
+				--rb-navigation-justify-tablet,
+				var(--rb-navigation-justify-desktop, flex-start)
 			);
 		}
 
 		&--vertical &__list {
 			align-items: var(
-				--cb-navigation-justify-tablet,
-				var(--cb-navigation-justify-desktop, flex-start)
+				--rb-navigation-justify-tablet,
+				var(--rb-navigation-justify-desktop, flex-start)
 			);
 		}
 
 		/* When toggle is enabled from tablet and below. */
-		&.cb-navigation--has-toggle.cb-navigation--toggle-from-tablet {
+		&.rb-navigation--has-toggle.rb-navigation--toggle-from-tablet {
 			display: flex;
 			align-items: center;
 			justify-content: var(
-				--cb-navigation-justify-tablet,
-				var(--cb-navigation-justify-desktop, flex-start)
+				--rb-navigation-justify-tablet,
+				var(--rb-navigation-justify-desktop, flex-start)
 			);
 
-			.cb-navigation__toggle-button {
+			.rb-navigation__toggle-button {
 				display: inline-flex;
 			}
 
-			.cb-navigation__list--desktop {
+			.rb-navigation__list--desktop {
 				display: none;
 			}
 		}
@@ -464,135 +527,135 @@ nav.wp-block-croco-blocks-navigation-menu {
 }
 
 @media (max-width: 768px) {
-	.cb-navigation {
-		&__list:not(.cb-navigation__list--offcanvas) > li > a {
+	.rb-navigation {
+		&__list:not(.rb-navigation__list--offcanvas) > li > a {
 			font-size: var(
-				--cb-navigation-menu-item-font-size-mobile,
+				--rb-navigation-menu-item-font-size-mobile,
 				var(
-					--cb-navigation-menu-item-font-size-tablet,
-					var(--cb-navigation-menu-item-font-size, inherit)
+					--rb-navigation-menu-item-font-size-tablet,
+					var(--rb-navigation-menu-item-font-size, inherit)
 				)
 			);
 		}
 
 		&__list {
 			justify-content: var(
-				--cb-navigation-justify-mobile,
-				var(--cb-navigation-justify-tablet, var(--cb-navigation-justify-desktop, flex-start))
+				--rb-navigation-justify-mobile,
+				var(--rb-navigation-justify-tablet, var(--rb-navigation-justify-desktop, flex-start))
 			);
 		}
 
 		&--vertical &__list {
 			align-items: var(
-				--cb-navigation-justify-mobile,
-				var(--cb-navigation-justify-tablet, var(--cb-navigation-justify-desktop, flex-start))
+				--rb-navigation-justify-mobile,
+				var(--rb-navigation-justify-tablet, var(--rb-navigation-justify-desktop, flex-start))
 			);
 		}
 
 		/* Toggle from tablet still applies on mobile. */
-		&.cb-navigation--has-toggle.cb-navigation--toggle-from-tablet {
+		&.rb-navigation--has-toggle.rb-navigation--toggle-from-tablet {
 			display: flex;
 			align-items: center;
 			justify-content: var(
-				--cb-navigation-justify-mobile,
-				var(--cb-navigation-justify-tablet, var(--cb-navigation-justify-desktop, flex-start))
+				--rb-navigation-justify-mobile,
+				var(--rb-navigation-justify-tablet, var(--rb-navigation-justify-desktop, flex-start))
 			);
 
-			.cb-navigation__toggle-button {
+			.rb-navigation__toggle-button {
 				display: inline-flex;
 			}
 
-			.cb-navigation__list--desktop {
+			.rb-navigation__list--desktop {
 				display: none;
 			}
 		}
 
 		/* Toggle only from mobile and below. */
-		&.cb-navigation--has-toggle.cb-navigation--toggle-from-mobile {
+		&.rb-navigation--has-toggle.rb-navigation--toggle-from-mobile {
 			display: flex;
 			align-items: center;
 			justify-content: var(
-				--cb-navigation-justify-mobile,
-				var(--cb-navigation-justify-tablet, var(--cb-navigation-justify-desktop, flex-start))
+				--rb-navigation-justify-mobile,
+				var(--rb-navigation-justify-tablet, var(--rb-navigation-justify-desktop, flex-start))
 			);
 
-			.cb-navigation__toggle-button {
+			.rb-navigation__toggle-button {
 				display: inline-flex;
 			}
 
-			.cb-navigation__list--desktop {
+			.rb-navigation__list--desktop {
 				display: none;
 			}
 		}
 
 		/* Off-canvas list layout (vertical, accordion-style) */
-		&.cb-navigation--has-toggle {
-			.cb-navigation__list--offcanvas {
+		&.rb-navigation--has-toggle {
+			.rb-navigation__list--offcanvas {
 				display: block;
 				list-style: none;
 				margin: 0;
 				padding: 0;
 			}
 
-			.cb-navigation__list--offcanvas > li {
+			.rb-navigation__list--offcanvas > li {
 				margin: 0;
 			}
 
-			.cb-navigation__list--offcanvas > li > a {
+			.rb-navigation__list--offcanvas > li > a {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
 				padding: var(
-						--cb-navigation-offcanvas-menu-item-padding-vertical,
+						--rb-navigation-offcanvas-menu-item-padding-vertical,
 						0
 					)
 					var(
-						--cb-navigation-offcanvas-menu-item-padding-horizontal,
+						--rb-navigation-offcanvas-menu-item-padding-horizontal,
 						0
 					);
 				border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 				text-align: left;
 				color: var(
-					--cb-navigation-mobile-menu-text-color,
+					--rb-navigation-mobile-menu-text-color,
 					var(--wp--preset--color--background, #ffffff)
 				);
 			}
 
-			.cb-navigation__list--offcanvas > li > a:hover,
-			.cb-navigation__list--offcanvas > li > a:focus {
+			.rb-navigation__list--offcanvas > li > a:hover,
+			.rb-navigation__list--offcanvas > li > a:focus {
 				color: var(
-					--cb-navigation-mobile-menu-text-hover-color,
+					--rb-navigation-mobile-menu-text-hover-color,
 					var(--wp--preset--color--primary-light, rgba(255, 255, 255, 0.9))
 				);
 			}
 
-			&.cb-navigation--show-indicators {
-				.cb-navigation__list--offcanvas
+			&.rb-navigation--show-indicators {
+				.rb-navigation__list--offcanvas
 					.menu-item-has-children
 					> a {
 					display: block;
 					position: relative;
 					padding-right: calc(
 						var(
-								--cb-navigation-offcanvas-menu-item-padding-horizontal,
+								--rb-navigation-offcanvas-menu-item-padding-horizontal,
 								0px
-							) + var(--cb-navigation-indicator-gap, 8px) +
-							var(--cb-navigation-indicator-size, 12px)
+							) + var(--rb-navigation-indicator-gap, 8px) +
+							var(--rb-navigation-indicator-size, 12px)
 					);
 				}
 
-				.cb-navigation__list--offcanvas
+				.rb-navigation__list--offcanvas
 					.menu-item-has-children
 					> a::after {
 					content: '';
 					position: absolute;
 					top: 50%;
 					right: var(
-						--cb-navigation-offcanvas-menu-item-padding-horizontal,
+						--rb-navigation-offcanvas-menu-item-padding-horizontal,
 						0px
 					);
-					width: var(--cb-navigation-indicator-size, 12px);
-					height: var(--cb-navigation-indicator-size, 12px);
+					width: var(--rb-navigation-indicator-size, 12px);
+					height: var(--rb-navigation-indicator-size, 12px);
 					background-color: currentColor;
 					-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
 					mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M17.5%2011.6L12%2016l-5.5-4.4.9-1.2L12%2014l4.5-3.6%201%201.2z'/%3E%3C/svg%3E");
@@ -607,14 +670,14 @@ nav.wp-block-croco-blocks-navigation-menu {
 					pointer-events: none;
 				}
 
-				.cb-navigation__list--offcanvas
+				.rb-navigation__list--offcanvas
 					.menu-item-has-children.is-open
 					> a::after {
 					transform: translateY(-50%) rotate(180deg);
 				}
 			}
 
-			.cb-navigation__list--offcanvas .sub-menu {
+			.rb-navigation__list--offcanvas .sub-menu {
 				position: static;
 				transform: none;
 				min-width: 0;
@@ -628,149 +691,47 @@ nav.wp-block-croco-blocks-navigation-menu {
 				transition: max-height 0.25s ease;
 			}
 
-			.cb-navigation__list--offcanvas .sub-menu a {
+			.rb-navigation__list--offcanvas .sub-menu a {
 				display: block;
 				padding: var(
-						--cb-navigation-offcanvas-submenu-padding-vertical,
+						--rb-navigation-offcanvas-submenu-padding-vertical,
 						0.5rem
 					)
 					var(
-						--cb-navigation-offcanvas-menu-item-padding-horizontal,
+						--rb-navigation-offcanvas-menu-item-padding-horizontal,
 						0
 					)
 					var(
-						--cb-navigation-offcanvas-submenu-padding-vertical,
+						--rb-navigation-offcanvas-submenu-padding-vertical,
 						0.5rem
 					)
 					calc(
 						1rem + var(
-							--cb-navigation-offcanvas-menu-item-padding-horizontal,
+							--rb-navigation-offcanvas-menu-item-padding-horizontal,
 							0px
 						)
 					);
 				border: 0;
 				text-align: left;
 				color: var(
-					--cb-navigation-mobile-submenu-text-color,
+					--rb-navigation-mobile-submenu-text-color,
 					var(--wp--preset--color--background, #ffffff)
 				);
 				opacity: 0.9;
 			}
 
-			.cb-navigation__list--offcanvas .sub-menu a:hover,
-			.cb-navigation__list--offcanvas .sub-menu a:focus {
+			.rb-navigation__list--offcanvas .sub-menu a:hover,
+			.rb-navigation__list--offcanvas .sub-menu a:focus {
 				color: var(
-					--cb-navigation-mobile-submenu-text-hover-color,
+					--rb-navigation-mobile-submenu-text-hover-color,
 					var(--wp--preset--color--background, #ffffff)
 				);
 				opacity: 1;
 			}
 
-			.cb-navigation__list--offcanvas .menu-item-has-children.is-open > .sub-menu {
+			.rb-navigation__list--offcanvas .menu-item-has-children.is-open > .sub-menu {
 				max-height: 500px;
 			}
 		}
-	}
-}
-
-// Use .wp-block-* only (not nav) so Advanced spacing applies on the real block
-// root. Exclude the editor-only wrapper around ServerSideRender to avoid doubling.
-.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-	@include croco-blocks-spacing-longhands-mobile;
-	@include croco-blocks-alignfull-margins-mobile;
-}
-
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-spacing-longhands-tablet;
-		@include croco-blocks-alignfull-margins-tablet;
-	}
-}
-
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-spacing-longhands-desktop;
-		@include croco-blocks-alignfull-margins-desktop;
-	}
-}
-
-.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-	@include croco-blocks-border-widths-mobile;
-	@include croco-blocks-border-base-styles;
-	@include croco-blocks-border-radius-mobile;
-}
-
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-border-widths-tablet;
-		@include croco-blocks-border-radius-tablet;
-	}
-}
-
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root) {
-		@include croco-blocks-border-widths-desktop;
-		@include croco-blocks-border-radius-desktop;
-	}
-}
-
-.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-	@include croco-blocks-border-hover-widths-mobile;
-	@include croco-blocks-border-hover-base-styles;
-	@include croco-blocks-border-hover-radius-mobile;
-}
-
-@media (min-width: $cb-spacing-bp-tablet) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-		@include croco-blocks-border-hover-widths-tablet;
-		@include croco-blocks-border-hover-radius-tablet;
-	}
-}
-
-@media (min-width: $cb-spacing-bp-desktop) {
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-		@include croco-blocks-border-hover-widths-desktop;
-		@include croco-blocks-border-hover-radius-desktop;
-	}
-}
-
-/*
- * Editor: outer .croco-blocks-ssr-editor-root owns Advanced tab layout; inner <nav> from
- * get_block_wrapper_attributes() also matches wp-block rules above — duplicate padding/border.
- */
-.croco-blocks-ssr-editor-root
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root),
-.croco-blocks-ssr-editor-root
-	.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-	margin: 0;
-	padding: 0;
-	border-style: none;
-	border-width: 0;
-	border-radius: 0;
-}
-
-@media (min-width: $cb-spacing-bp-tablet) {
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root),
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-		margin: 0;
-		padding: 0;
-		border-style: none;
-		border-width: 0;
-		border-radius: 0;
-	}
-}
-
-@media (min-width: $cb-spacing-bp-desktop) {
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root),
-	.croco-blocks-ssr-editor-root
-		.wp-block-croco-blocks-navigation-menu:not(.croco-blocks-ssr-editor-root):hover {
-		margin: 0;
-		padding: 0;
-		border-style: none;
-		border-width: 0;
-		border-radius: 0;
 	}
 }

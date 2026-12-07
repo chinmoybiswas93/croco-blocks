@@ -38,7 +38,7 @@ function generateCbInstanceKey() {
 }
 
 /**
- * Assign a persistent cbInstanceKey once when empty (mirrors PHP expecting saved key).
+ * Assign a persistent rbInstanceKey once when empty (mirrors PHP expecting saved key).
  * When duplicate keys exist (e.g. duplicated block), regenerates for every instance except
  * the one with the lexicographically smallest clientId so instance-scoped CSS stays unique.
  *
@@ -47,7 +47,7 @@ function generateCbInstanceKey() {
  * @param {string}   [clientId]    From useBlockEditContext — enables duplicate detection.
  * @param {string}   [blockName]   Block name (e.g. metadata.name) — enables duplicate detection.
  */
-export function useCrocoInstanceKey(
+export function useRivoInstanceKey(
 	attributes,
 	setAttributes,
 	clientId,
@@ -57,34 +57,34 @@ export function useCrocoInstanceKey(
 
 	const duplicateKeyPeers = useSelect(
 		( select ) => {
-			if ( ! clientId || ! blockName || ! attributes.cbInstanceKey ) {
+			if ( ! clientId || ! blockName || ! attributes.rbInstanceKey ) {
 				return null;
 			}
 			const tree = select( blockEditorStore ).getBlocks();
 			const flat = flattenBlocks( tree );
-			const key = attributes.cbInstanceKey;
+			const key = attributes.rbInstanceKey;
 			return flat.filter(
 				( b ) =>
 					b.name === blockName &&
-					b.attributes?.cbInstanceKey === key
+					b.attributes?.rbInstanceKey === key
 			);
 		},
-		[ clientId, blockName, attributes.cbInstanceKey ]
+		[ clientId, blockName, attributes.rbInstanceKey ]
 	);
 
 	useEffect( () => {
-		if ( attributes.cbInstanceKey ) {
+		if ( attributes.rbInstanceKey ) {
 			return;
 		}
 		if ( ran.current ) {
 			return;
 		}
 		ran.current = true;
-		setAttributes( { cbInstanceKey: generateCbInstanceKey() } );
-	}, [ attributes.cbInstanceKey, setAttributes ] );
+		setAttributes( { rbInstanceKey: generateCbInstanceKey() } );
+	}, [ attributes.rbInstanceKey, setAttributes ] );
 
 	useEffect( () => {
-		if ( ! clientId || ! blockName || ! attributes.cbInstanceKey ) {
+		if ( ! clientId || ! blockName || ! attributes.rbInstanceKey ) {
 			return;
 		}
 		if ( ! duplicateKeyPeers || duplicateKeyPeers.length <= 1 ) {
@@ -96,9 +96,9 @@ export function useCrocoInstanceKey(
 		if ( sorted[ 0 ].clientId === clientId ) {
 			return;
 		}
-		setAttributes( { cbInstanceKey: generateCbInstanceKey() } );
+		setAttributes( { rbInstanceKey: generateCbInstanceKey() } );
 	}, [
-		attributes.cbInstanceKey,
+		attributes.rbInstanceKey,
 		blockName,
 		clientId,
 		duplicateKeyPeers,

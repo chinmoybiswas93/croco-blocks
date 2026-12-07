@@ -2,10 +2,10 @@
 /**
  * Navigation menu: concatenated CSS declaration string (custom properties + advanced tab).
  *
- * @package Croco_Blocks
+ * @package RivoBlocks
  */
 
-namespace CrocoBlocks\BlockSupport;
+namespace RivoBlocks\BlockSupport;
 
 class NavigationMenuStyleDeclarations {
 
@@ -105,47 +105,47 @@ class NavigationMenuStyleDeclarations {
 			$dropdown_indicator_size = '12px';
 		}
 	
-		$style = '--cb-navigation-gap:' . esc_attr( $item_spacing ) . ';';
-		$style .= '--cb-navigation-justify-desktop:' . esc_attr( $justify_desktop ) . ';';
+		$style = '--rb-navigation-gap:' . esc_attr( $item_spacing ) . ';';
+		$style .= '--rb-navigation-justify-desktop:' . esc_attr( $justify_desktop ) . ';';
 	
 		if ( $justify_tablet ) {
-			$style .= '--cb-navigation-justify-tablet:' . esc_attr( $justify_tablet ) . ';';
+			$style .= '--rb-navigation-justify-tablet:' . esc_attr( $justify_tablet ) . ';';
 		}
 	
 		if ( $justify_mobile ) {
-			$style .= '--cb-navigation-justify-mobile:' . esc_attr( $justify_mobile ) . ';';
+			$style .= '--rb-navigation-justify-mobile:' . esc_attr( $justify_mobile ) . ';';
 		}
 	
 		if ( $submenu_text_color ) {
-			$style .= '--cb-navigation-submenu-text-color:' . esc_attr( $submenu_text_color ) . ';';
+			$style .= '--rb-navigation-submenu-text-color:' . esc_attr( $submenu_text_color ) . ';';
 		}
 	
 		if ( $submenu_text_hover_color ) {
-			$style .= '--cb-navigation-submenu-text-hover-color:' . esc_attr( $submenu_text_hover_color ) . ';';
+			$style .= '--rb-navigation-submenu-text-hover-color:' . esc_attr( $submenu_text_hover_color ) . ';';
 		}
 	
 		if ( $submenu_text_alignment ) {
-			$style .= '--cb-navigation-submenu-text-align:' . esc_attr( $submenu_text_alignment ) . ';';
+			$style .= '--rb-navigation-submenu-text-align:' . esc_attr( $submenu_text_alignment ) . ';';
 		}
 	
 		if ( $submenu_offset_top ) {
-			$style .= '--cb-navigation-submenu-offset-top:' . esc_attr( $submenu_offset_top ) . ';';
+			$style .= '--rb-navigation-submenu-offset-top:' . esc_attr( $submenu_offset_top ) . ';';
 		}
 	
 		if ( $submenu_hover_bg ) {
-			$style .= '--cb-navigation-submenu-hover-bg:' . esc_attr( $submenu_hover_bg ) . ';';
+			$style .= '--rb-navigation-submenu-hover-bg:' . esc_attr( $submenu_hover_bg ) . ';';
 		}
 	
 		if ( $submenu_item_padding ) {
-			$style .= '--cb-navigation-submenu-item-padding:' . esc_attr( $submenu_item_padding ) . ';';
+			$style .= '--rb-navigation-submenu-item-padding:' . esc_attr( $submenu_item_padding ) . ';';
 		}
 	
 		if ( $menu_item_padding ) {
-			$style .= '--cb-navigation-menu-item-padding-horizontal:' . esc_attr( $menu_item_padding ) . ';';
+			$style .= '--rb-navigation-menu-item-padding-horizontal:' . esc_attr( $menu_item_padding ) . ';';
 		}
 	
 		if ( $menu_item_padding_vertical ) {
-			$style .= '--cb-navigation-menu-item-padding-vertical:' . esc_attr( $menu_item_padding_vertical ) . ';';
+			$style .= '--rb-navigation-menu-item-padding-vertical:' . esc_attr( $menu_item_padding_vertical ) . ';';
 		}
 
 		$menu_item_text_color = ! empty( $attributes['menuItemTextColor'] )
@@ -167,64 +167,64 @@ class NavigationMenuStyleDeclarations {
 		$menu_item_letter_spacing = self::menu_item_letter_spacing_merged( $attributes );
 
 		if ( $menu_item_text_color ) {
-			$style .= '--cb-navigation-menu-item-text-color:' . esc_attr( $menu_item_text_color ) . ';';
+			$style .= '--rb-navigation-menu-item-text-color:' . esc_attr( $menu_item_text_color ) . ';';
 		}
 
 		if ( $menu_item_text_hover_color ) {
-			$style .= '--cb-navigation-menu-item-text-hover-color:' . esc_attr( $menu_item_text_hover_color ) . ';';
+			$style .= '--rb-navigation-menu-item-text-hover-color:' . esc_attr( $menu_item_text_hover_color ) . ';';
 		}
 
 		if ( ! empty( $menu_item_font_sizes['desktop'] ) ) {
-			$style .= '--cb-navigation-menu-item-font-size:' . esc_attr( $menu_item_font_sizes['desktop'] ) . ';';
+			$style .= '--rb-navigation-menu-item-font-size:' . esc_attr( $menu_item_font_sizes['desktop'] ) . ';';
 		}
 
 		if ( ! empty( $menu_item_font_sizes['tablet'] ) ) {
-			$style .= '--cb-navigation-menu-item-font-size-tablet:' . esc_attr( $menu_item_font_sizes['tablet'] ) . ';';
+			$style .= '--rb-navigation-menu-item-font-size-tablet:' . esc_attr( $menu_item_font_sizes['tablet'] ) . ';';
 		}
 
 		if ( ! empty( $menu_item_font_sizes['mobile'] ) ) {
-			$style .= '--cb-navigation-menu-item-font-size-mobile:' . esc_attr( $menu_item_font_sizes['mobile'] ) . ';';
+			$style .= '--rb-navigation-menu-item-font-size-mobile:' . esc_attr( $menu_item_font_sizes['mobile'] ) . ';';
 		}
 
 		if ( $menu_item_font_weight ) {
-			$style .= '--cb-navigation-menu-item-font-weight:' . esc_attr( $menu_item_font_weight ) . ';';
+			$style .= '--rb-navigation-menu-item-font-weight:' . esc_attr( $menu_item_font_weight ) . ';';
 		}
 
 		if ( $menu_item_line_height ) {
-			$style .= '--cb-navigation-menu-item-line-height:' . esc_attr( $menu_item_line_height ) . ';';
+			$style .= '--rb-navigation-menu-item-line-height:' . esc_attr( $menu_item_line_height ) . ';';
 		}
 
 		if ( $menu_item_letter_spacing ) {
-			$style .= '--cb-navigation-menu-item-letter-spacing:' . esc_attr( $menu_item_letter_spacing ) . ';';
+			$style .= '--rb-navigation-menu-item-letter-spacing:' . esc_attr( $menu_item_letter_spacing ) . ';';
 		}
 	
-		$style .= '--cb-navigation-mobile-menu-text-color:' . esc_attr( $mobile_menu_text_color ) . ';';
+		$style .= '--rb-navigation-mobile-menu-text-color:' . esc_attr( $mobile_menu_text_color ) . ';';
 	
 		if ( $mobile_menu_hover_text_color ) {
-			$style .= '--cb-navigation-mobile-menu-text-hover-color:' . esc_attr( $mobile_menu_hover_text_color ) . ';';
+			$style .= '--rb-navigation-mobile-menu-text-hover-color:' . esc_attr( $mobile_menu_hover_text_color ) . ';';
 		}
 	
-		$style .= '--cb-navigation-mobile-submenu-text-color:' . esc_attr( $mobile_submenu_text_color ) . ';';
+		$style .= '--rb-navigation-mobile-submenu-text-color:' . esc_attr( $mobile_submenu_text_color ) . ';';
 	
 		if ( $mobile_submenu_hover_text_color ) {
-			$style .= '--cb-navigation-mobile-submenu-text-hover-color:' . esc_attr( $mobile_submenu_hover_text_color ) . ';';
+			$style .= '--rb-navigation-mobile-submenu-text-hover-color:' . esc_attr( $mobile_submenu_hover_text_color ) . ';';
 		}
 	
-		$style .= '--cb-navigation-toggle-icon-size:' . esc_attr( $toggle_icon_size ) . ';';
-		$style .= '--cb-navigation-toggle-padding:' . esc_attr( $toggle_icon_padding ) . ';';
+		$style .= '--rb-navigation-toggle-icon-size:' . esc_attr( $toggle_icon_size ) . ';';
+		$style .= '--rb-navigation-toggle-padding:' . esc_attr( $toggle_icon_padding ) . ';';
 	
 		if ( $toggle_icon_color ) {
-			$style .= '--cb-navigation-toggle-icon-color:' . esc_attr( $toggle_icon_color ) . ';';
+			$style .= '--rb-navigation-toggle-icon-color:' . esc_attr( $toggle_icon_color ) . ';';
 		}
 	
-		$style .= '--cb-navigation-offcanvas-width:' . esc_attr( $offcanvas_width ) . ';';
+		$style .= '--rb-navigation-offcanvas-width:' . esc_attr( $offcanvas_width ) . ';';
 	
 		if ( '' !== $offcanvas_background_color ) {
-			$style .= '--cb-navigation-offcanvas-bg:' . esc_attr( $offcanvas_background_color ) . ';';
+			$style .= '--rb-navigation-offcanvas-bg:' . esc_attr( $offcanvas_background_color ) . ';';
 		}
 	
-		$style .= '--cb-navigation-offcanvas-menu-item-padding-horizontal:' . esc_attr( $offcanvas_menu_item_padding_horizontal ) . ';';
-		$style .= '--cb-navigation-offcanvas-menu-item-padding-vertical:' . esc_attr( $offcanvas_menu_item_padding_vertical ) . ';';
+		$style .= '--rb-navigation-offcanvas-menu-item-padding-horizontal:' . esc_attr( $offcanvas_menu_item_padding_horizontal ) . ';';
+		$style .= '--rb-navigation-offcanvas-menu-item-padding-vertical:' . esc_attr( $offcanvas_menu_item_padding_vertical ) . ';';
 	
 		if ( $show_dropdown_indicator ) {
 			$indicator_gap_css = ( is_int( $dropdown_indicator_gap ) || is_float( $dropdown_indicator_gap ) || ( is_string( $dropdown_indicator_gap ) && is_numeric( $dropdown_indicator_gap ) ) )
@@ -233,23 +233,13 @@ class NavigationMenuStyleDeclarations {
 			$indicator_size_css = ( is_int( $dropdown_indicator_size ) || is_float( $dropdown_indicator_size ) || ( is_string( $dropdown_indicator_size ) && is_numeric( $dropdown_indicator_size ) ) )
 				? floatval( $dropdown_indicator_size ) . 'px'
 				: $dropdown_indicator_size;
-			$style .= '--cb-navigation-indicator-gap:' . esc_attr( $indicator_gap_css ) . ';';
-			$style .= '--cb-navigation-indicator-size:' . esc_attr( $indicator_size_css ) . ';';
+			$style .= '--rb-navigation-indicator-gap:' . esc_attr( $indicator_gap_css ) . ';';
+			$style .= '--rb-navigation-indicator-size:' . esc_attr( $indicator_size_css ) . ';';
 		}
 	
-		$cb_spacing_vars = SpacingCss::spacing_vars_style( $attributes );
-		if ( '' !== $cb_spacing_vars ) {
-			$style .= $cb_spacing_vars;
-		}
-	
-		$cb_border_vars = SpacingCss::border_vars_style( $attributes );
-		if ( '' !== $cb_border_vars ) {
-			$style .= ( '' !== $style ? ';' : '' ) . $cb_border_vars;
-		}
-	
-		$cb_bg = SpacingCss::background_style_fragment( $attributes );
-		if ( '' !== $cb_bg ) {
-			$style .= ( '' !== $style ? ';' : '' ) . rtrim( $cb_bg, ';' );
+		$features = Features::declarations( 'rivoblocks/navigation-menu', $attributes );
+		if ( '' !== $features ) {
+			$style .= ( '' !== $style && ';' !== substr( $style, -1 ) ? ';' : '' ) . rtrim( $features, ';' );
 		}
 	
 		return $style;

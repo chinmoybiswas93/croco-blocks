@@ -1,101 +1,101 @@
 /**
- * Advanced tab border: --cb-border-* and --cb-border-hover-* custom properties.
- * Breakpoints ($cb-spacing-bp-*) live in _responsive-spacing-frontend.scss — load that module in the same entry stylesheet before using these mixins.
+ * Advanced tab border: --rb-border-* and --rb-border-hover-* custom properties.
+ * Breakpoints ($rb-spacing-bp-*) live in _responsive-spacing-frontend.scss — load that module in the same entry stylesheet before using these mixins.
  */
 
-@mixin croco-blocks-border-widths-mobile {
+@mixin rivoblocks-border-widths-mobile {
 	border-top-width: var(
-		--cb-border-top-mobile,
-		var(--cb-border-top-tablet, var(--cb-border-top, 0))
+		--rb-border-top-mobile,
+		var(--rb-border-top-tablet, var(--rb-border-top, 0))
 	);
 	border-right-width: var(
-		--cb-border-right-mobile,
-		var(--cb-border-right-tablet, var(--cb-border-right, 0))
+		--rb-border-right-mobile,
+		var(--rb-border-right-tablet, var(--rb-border-right, 0))
 	);
 	border-bottom-width: var(
-		--cb-border-bottom-mobile,
-		var(--cb-border-bottom-tablet, var(--cb-border-bottom, 0))
+		--rb-border-bottom-mobile,
+		var(--rb-border-bottom-tablet, var(--rb-border-bottom, 0))
 	);
 	border-left-width: var(
-		--cb-border-left-mobile,
-		var(--cb-border-left-tablet, var(--cb-border-left, 0))
+		--rb-border-left-mobile,
+		var(--rb-border-left-tablet, var(--rb-border-left, 0))
 	);
 }
 
-@mixin croco-blocks-border-widths-tablet {
-	border-top-width: var(--cb-border-top-tablet, var(--cb-border-top, 0));
-	border-right-width: var(--cb-border-right-tablet, var(--cb-border-right, 0));
-	border-bottom-width: var(--cb-border-bottom-tablet, var(--cb-border-bottom, 0));
-	border-left-width: var(--cb-border-left-tablet, var(--cb-border-left, 0));
+@mixin rivoblocks-border-widths-tablet {
+	border-top-width: var(--rb-border-top-tablet, var(--rb-border-top, 0));
+	border-right-width: var(--rb-border-right-tablet, var(--rb-border-right, 0));
+	border-bottom-width: var(--rb-border-bottom-tablet, var(--rb-border-bottom, 0));
+	border-left-width: var(--rb-border-left-tablet, var(--rb-border-left, 0));
 }
 
-@mixin croco-blocks-border-widths-desktop {
-	border-top-width: var(--cb-border-top, 0);
-	border-right-width: var(--cb-border-right, 0);
-	border-bottom-width: var(--cb-border-bottom, 0);
-	border-left-width: var(--cb-border-left, 0);
+@mixin rivoblocks-border-widths-desktop {
+	border-top-width: var(--rb-border-top, 0);
+	border-right-width: var(--rb-border-right, 0);
+	border-bottom-width: var(--rb-border-bottom, 0);
+	border-left-width: var(--rb-border-left, 0);
 }
 
-@mixin croco-blocks-border-hover-widths-mobile {
+@mixin rivoblocks-border-hover-widths-mobile {
 	border-top-width: var(
-		--cb-border-hover-top-mobile,
+		--rb-border-hover-top-mobile,
 		var(
-			--cb-border-hover-top-tablet,
+			--rb-border-hover-top-tablet,
 			var(
-				--cb-border-hover-top,
+				--rb-border-hover-top,
 				var(
-					--cb-border-top-mobile,
+					--rb-border-top-mobile,
 					var(
-						--cb-border-top-tablet,
-						var(--cb-border-top, 0)
+						--rb-border-top-tablet,
+						var(--rb-border-top, 0)
 					)
 				)
 			)
 		)
 	);
 	border-right-width: var(
-		--cb-border-hover-right-mobile,
+		--rb-border-hover-right-mobile,
 		var(
-			--cb-border-hover-right-tablet,
+			--rb-border-hover-right-tablet,
 			var(
-				--cb-border-hover-right,
+				--rb-border-hover-right,
 				var(
-					--cb-border-right-mobile,
+					--rb-border-right-mobile,
 					var(
-						--cb-border-right-tablet,
-						var(--cb-border-right, 0)
+						--rb-border-right-tablet,
+						var(--rb-border-right, 0)
 					)
 				)
 			)
 		)
 	);
 	border-bottom-width: var(
-		--cb-border-hover-bottom-mobile,
+		--rb-border-hover-bottom-mobile,
 		var(
-			--cb-border-hover-bottom-tablet,
+			--rb-border-hover-bottom-tablet,
 			var(
-				--cb-border-hover-bottom,
+				--rb-border-hover-bottom,
 				var(
-					--cb-border-bottom-mobile,
+					--rb-border-bottom-mobile,
 					var(
-						--cb-border-bottom-tablet,
-						var(--cb-border-bottom, 0)
+						--rb-border-bottom-tablet,
+						var(--rb-border-bottom, 0)
 					)
 				)
 			)
 		)
 	);
 	border-left-width: var(
-		--cb-border-hover-left-mobile,
+		--rb-border-hover-left-mobile,
 		var(
-			--cb-border-hover-left-tablet,
+			--rb-border-hover-left-tablet,
 			var(
-				--cb-border-hover-left,
+				--rb-border-hover-left,
 				var(
-					--cb-border-left-mobile,
+					--rb-border-left-mobile,
 					var(
-						--cb-border-left-tablet,
-						var(--cb-border-left, 0)
+						--rb-border-left-tablet,
+						var(--rb-border-left, 0)
 					)
 				)
 			)
@@ -103,175 +103,175 @@
 	);
 }
 
-@mixin croco-blocks-border-hover-widths-tablet {
+@mixin rivoblocks-border-hover-widths-tablet {
 	border-top-width: var(
-		--cb-border-hover-top-tablet,
+		--rb-border-hover-top-tablet,
 		var(
-			--cb-border-hover-top,
-			var(--cb-border-top-tablet, var(--cb-border-top, 0))
+			--rb-border-hover-top,
+			var(--rb-border-top-tablet, var(--rb-border-top, 0))
 		)
 	);
 	border-right-width: var(
-		--cb-border-hover-right-tablet,
+		--rb-border-hover-right-tablet,
 		var(
-			--cb-border-hover-right,
-			var(--cb-border-right-tablet, var(--cb-border-right, 0))
+			--rb-border-hover-right,
+			var(--rb-border-right-tablet, var(--rb-border-right, 0))
 		)
 	);
 	border-bottom-width: var(
-		--cb-border-hover-bottom-tablet,
+		--rb-border-hover-bottom-tablet,
 		var(
-			--cb-border-hover-bottom,
-			var(--cb-border-bottom-tablet, var(--cb-border-bottom, 0))
+			--rb-border-hover-bottom,
+			var(--rb-border-bottom-tablet, var(--rb-border-bottom, 0))
 		)
 	);
 	border-left-width: var(
-		--cb-border-hover-left-tablet,
+		--rb-border-hover-left-tablet,
 		var(
-			--cb-border-hover-left,
-			var(--cb-border-left-tablet, var(--cb-border-left, 0))
+			--rb-border-hover-left,
+			var(--rb-border-left-tablet, var(--rb-border-left, 0))
 		)
 	);
 }
 
-@mixin croco-blocks-border-hover-widths-desktop {
+@mixin rivoblocks-border-hover-widths-desktop {
 	border-top-width: var(
-		--cb-border-hover-top,
-		var(--cb-border-top, 0)
+		--rb-border-hover-top,
+		var(--rb-border-top, 0)
 	);
 	border-right-width: var(
-		--cb-border-hover-right,
-		var(--cb-border-right, 0)
+		--rb-border-hover-right,
+		var(--rb-border-right, 0)
 	);
 	border-bottom-width: var(
-		--cb-border-hover-bottom,
-		var(--cb-border-bottom, 0)
+		--rb-border-hover-bottom,
+		var(--rb-border-bottom, 0)
 	);
 	border-left-width: var(
-		--cb-border-hover-left,
-		var(--cb-border-left, 0)
+		--rb-border-hover-left,
+		var(--rb-border-left, 0)
 	);
 }
 
-@mixin croco-blocks-border-base-styles {
-	border-style: var(--cb-border-style, none);
-	border-color: var(--cb-border-color, currentColor);
+@mixin rivoblocks-border-base-styles {
+	border-style: var(--rb-border-style, none);
+	border-color: var(--rb-border-color, currentColor);
 }
 
-@mixin croco-blocks-border-hover-base-styles {
+@mixin rivoblocks-border-hover-base-styles {
 	border-style: var(
-		--cb-border-hover-style,
-		var(--cb-border-style, none)
+		--rb-border-hover-style,
+		var(--rb-border-style, none)
 	);
-	border-color: var(--cb-border-hover-color, var(--cb-border-color, currentColor));
+	border-color: var(--rb-border-hover-color, var(--rb-border-color, currentColor));
 }
 
 /* Top/Right/Bottom/Left map to TL / TR / BR / BL corners (same labels as spacing). */
-@mixin croco-blocks-border-radius-mobile {
+@mixin rivoblocks-border-radius-mobile {
 	border-top-left-radius: var(
-		--cb-border-radius-top-mobile,
-		var(--cb-border-radius-top-tablet, var(--cb-border-radius-top, 0))
+		--rb-border-radius-top-mobile,
+		var(--rb-border-radius-top-tablet, var(--rb-border-radius-top, 0))
 	);
 	border-top-right-radius: var(
-		--cb-border-radius-right-mobile,
-		var(--cb-border-radius-right-tablet, var(--cb-border-radius-right, 0))
+		--rb-border-radius-right-mobile,
+		var(--rb-border-radius-right-tablet, var(--rb-border-radius-right, 0))
 	);
 	border-bottom-right-radius: var(
-		--cb-border-radius-bottom-mobile,
-		var(--cb-border-radius-bottom-tablet, var(--cb-border-radius-bottom, 0))
+		--rb-border-radius-bottom-mobile,
+		var(--rb-border-radius-bottom-tablet, var(--rb-border-radius-bottom, 0))
 	);
 	border-bottom-left-radius: var(
-		--cb-border-radius-left-mobile,
-		var(--cb-border-radius-left-tablet, var(--cb-border-radius-left, 0))
+		--rb-border-radius-left-mobile,
+		var(--rb-border-radius-left-tablet, var(--rb-border-radius-left, 0))
 	);
 }
 
-@mixin croco-blocks-border-radius-tablet {
+@mixin rivoblocks-border-radius-tablet {
 	border-top-left-radius: var(
-		--cb-border-radius-top-tablet,
-		var(--cb-border-radius-top, 0)
+		--rb-border-radius-top-tablet,
+		var(--rb-border-radius-top, 0)
 	);
 	border-top-right-radius: var(
-		--cb-border-radius-right-tablet,
-		var(--cb-border-radius-right, 0)
+		--rb-border-radius-right-tablet,
+		var(--rb-border-radius-right, 0)
 	);
 	border-bottom-right-radius: var(
-		--cb-border-radius-bottom-tablet,
-		var(--cb-border-radius-bottom, 0)
+		--rb-border-radius-bottom-tablet,
+		var(--rb-border-radius-bottom, 0)
 	);
 	border-bottom-left-radius: var(
-		--cb-border-radius-left-tablet,
-		var(--cb-border-radius-left, 0)
+		--rb-border-radius-left-tablet,
+		var(--rb-border-radius-left, 0)
 	);
 }
 
-@mixin croco-blocks-border-radius-desktop {
-	border-top-left-radius: var(--cb-border-radius-top, 0);
-	border-top-right-radius: var(--cb-border-radius-right, 0);
-	border-bottom-right-radius: var(--cb-border-radius-bottom, 0);
-	border-bottom-left-radius: var(--cb-border-radius-left, 0);
+@mixin rivoblocks-border-radius-desktop {
+	border-top-left-radius: var(--rb-border-radius-top, 0);
+	border-top-right-radius: var(--rb-border-radius-right, 0);
+	border-bottom-right-radius: var(--rb-border-radius-bottom, 0);
+	border-bottom-left-radius: var(--rb-border-radius-left, 0);
 }
 
-@mixin croco-blocks-border-hover-radius-mobile {
+@mixin rivoblocks-border-hover-radius-mobile {
 	border-top-left-radius: var(
-		--cb-border-hover-radius-top-mobile,
+		--rb-border-hover-radius-top-mobile,
 		var(
-			--cb-border-hover-radius-top-tablet,
+			--rb-border-hover-radius-top-tablet,
 			var(
-				--cb-border-hover-radius-top,
+				--rb-border-hover-radius-top,
 				var(
-					--cb-border-radius-top-mobile,
+					--rb-border-radius-top-mobile,
 					var(
-						--cb-border-radius-top-tablet,
-						var(--cb-border-radius-top, 0)
+						--rb-border-radius-top-tablet,
+						var(--rb-border-radius-top, 0)
 					)
 				)
 			)
 		)
 	);
 	border-top-right-radius: var(
-		--cb-border-hover-radius-right-mobile,
+		--rb-border-hover-radius-right-mobile,
 		var(
-			--cb-border-hover-radius-right-tablet,
+			--rb-border-hover-radius-right-tablet,
 			var(
-				--cb-border-hover-radius-right,
+				--rb-border-hover-radius-right,
 				var(
-					--cb-border-radius-right-mobile,
+					--rb-border-radius-right-mobile,
 					var(
-						--cb-border-radius-right-tablet,
-						var(--cb-border-radius-right, 0)
+						--rb-border-radius-right-tablet,
+						var(--rb-border-radius-right, 0)
 					)
 				)
 			)
 		)
 	);
 	border-bottom-right-radius: var(
-		--cb-border-hover-radius-bottom-mobile,
+		--rb-border-hover-radius-bottom-mobile,
 		var(
-			--cb-border-hover-radius-bottom-tablet,
+			--rb-border-hover-radius-bottom-tablet,
 			var(
-				--cb-border-hover-radius-bottom,
+				--rb-border-hover-radius-bottom,
 				var(
-					--cb-border-radius-bottom-mobile,
+					--rb-border-radius-bottom-mobile,
 					var(
-						--cb-border-radius-bottom-tablet,
-						var(--cb-border-radius-bottom, 0)
+						--rb-border-radius-bottom-tablet,
+						var(--rb-border-radius-bottom, 0)
 					)
 				)
 			)
 		)
 	);
 	border-bottom-left-radius: var(
-		--cb-border-hover-radius-left-mobile,
+		--rb-border-hover-radius-left-mobile,
 		var(
-			--cb-border-hover-radius-left-tablet,
+			--rb-border-hover-radius-left-tablet,
 			var(
-				--cb-border-hover-radius-left,
+				--rb-border-hover-radius-left,
 				var(
-					--cb-border-radius-left-mobile,
+					--rb-border-radius-left-mobile,
 					var(
-						--cb-border-radius-left-tablet,
-						var(--cb-border-radius-left, 0)
+						--rb-border-radius-left-tablet,
+						var(--rb-border-radius-left, 0)
 					)
 				)
 			)
@@ -279,52 +279,52 @@
 	);
 }
 
-@mixin croco-blocks-border-hover-radius-tablet {
+@mixin rivoblocks-border-hover-radius-tablet {
 	border-top-left-radius: var(
-		--cb-border-hover-radius-top-tablet,
+		--rb-border-hover-radius-top-tablet,
 		var(
-			--cb-border-hover-radius-top,
-			var(--cb-border-radius-top-tablet, var(--cb-border-radius-top, 0))
+			--rb-border-hover-radius-top,
+			var(--rb-border-radius-top-tablet, var(--rb-border-radius-top, 0))
 		)
 	);
 	border-top-right-radius: var(
-		--cb-border-hover-radius-right-tablet,
+		--rb-border-hover-radius-right-tablet,
 		var(
-			--cb-border-hover-radius-right,
-			var(--cb-border-radius-right-tablet, var(--cb-border-radius-right, 0))
+			--rb-border-hover-radius-right,
+			var(--rb-border-radius-right-tablet, var(--rb-border-radius-right, 0))
 		)
 	);
 	border-bottom-right-radius: var(
-		--cb-border-hover-radius-bottom-tablet,
+		--rb-border-hover-radius-bottom-tablet,
 		var(
-			--cb-border-hover-radius-bottom,
-			var(--cb-border-radius-bottom-tablet, var(--cb-border-radius-bottom, 0))
+			--rb-border-hover-radius-bottom,
+			var(--rb-border-radius-bottom-tablet, var(--rb-border-radius-bottom, 0))
 		)
 	);
 	border-bottom-left-radius: var(
-		--cb-border-hover-radius-left-tablet,
+		--rb-border-hover-radius-left-tablet,
 		var(
-			--cb-border-hover-radius-left,
-			var(--cb-border-radius-left-tablet, var(--cb-border-radius-left, 0))
+			--rb-border-hover-radius-left,
+			var(--rb-border-radius-left-tablet, var(--rb-border-radius-left, 0))
 		)
 	);
 }
 
-@mixin croco-blocks-border-hover-radius-desktop {
+@mixin rivoblocks-border-hover-radius-desktop {
 	border-top-left-radius: var(
-		--cb-border-hover-radius-top,
-		var(--cb-border-radius-top, 0)
+		--rb-border-hover-radius-top,
+		var(--rb-border-radius-top, 0)
 	);
 	border-top-right-radius: var(
-		--cb-border-hover-radius-right,
-		var(--cb-border-radius-right, 0)
+		--rb-border-hover-radius-right,
+		var(--rb-border-radius-right, 0)
 	);
 	border-bottom-right-radius: var(
-		--cb-border-hover-radius-bottom,
-		var(--cb-border-radius-bottom, 0)
+		--rb-border-hover-radius-bottom,
+		var(--rb-border-radius-bottom, 0)
 	);
 	border-bottom-left-radius: var(
-		--cb-border-hover-radius-left,
-		var(--cb-border-radius-left, 0)
+		--rb-border-hover-radius-left,
+		var(--rb-border-radius-left, 0)
 	);
 }

@@ -10,17 +10,17 @@ import {
 const DEVICE_OPTIONS = [
 	{
 		value: 'Desktop',
-		label: __( 'Desktop', 'croco-blocks' ),
+		label: __( 'Desktop', 'rivoblocks' ),
 		icon: desktopIcon,
 	},
 	{
 		value: 'Tablet',
-		label: __( 'Tablet', 'croco-blocks' ),
+		label: __( 'Tablet', 'rivoblocks' ),
 		icon: tabletIcon,
 	},
 	{
 		value: 'Mobile',
-		label: __( 'Mobile', 'croco-blocks' ),
+		label: __( 'Mobile', 'rivoblocks' ),
 		icon: mobileIcon,
 	},
 ];
@@ -79,12 +79,12 @@ export const DeviceSwitcher = ( { activeDevice, onChange } ) => {
 	};
 
 	return (
-		<div className="cb-device-switcher" role="group">
+		<div className="rb-device-switcher" role="group">
 			{ DEVICE_OPTIONS.map( ( option ) => (
 				<Button
 					key={ option.value }
 					className={
-						'cb-device-switcher__btn' +
+						'rb-device-switcher__btn' +
 						( editorDevice === option.value
 							? ' is-active'
 							: '' )
