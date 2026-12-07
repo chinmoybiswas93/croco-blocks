@@ -12,5 +12,6 @@ return array(
 		'products-grid',
 		'category-tiles',
 		'filter-tabs',
+		'scale-diagram',
 	),
 );

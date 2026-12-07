@@ -1,6 +1,6 @@
 # Block Spec 13 — Scale diagram
 
-**Status:** Not started
+**Status:** Done (branch `feature/spec-13-scale-diagram`). The "Done when" machine page is built in SinajetBD Phase 2.
 **Slug:** `scale-diagram`
 **Depends on:** spec 00 (feature framework)
 **Touches:** `src/assets/blocks/scale-diagram/`, `config/blocks.php`
@@ -77,3 +77,27 @@ SinajetBD's machine page ("six bed sizes, drawn to scale") is the first user.
 
 SinajetBD's machine detail page draws the published cutting areas from block attributes only
 (sizes from the source datasheet; no invented model-to-size pairing).
+
+## Outcome notes (built)
+
+**Changed from the spec, to match the first real use (the SinajetBD machine page board):**
+- **Groups instead of `grid`.** Each item has a `group`; in `nested`, items of one group share the top-left corner (largest area drawn first) and groups stack downwards. This covers "long beds" vs "standard beds" in one drawing. `grid` was dropped; `row` remains (bottom-aligned, gap 2% of the largest width).
+- **Selection is buttons, not hover.** The legend is a row of `aria-pressed` buttons (`selectable`). The chosen box is highlighted and painted last (SVG has no z-index), and a readout shows "W × H unit" plus a line from `readoutTemplate` (`{area}`, `{areaUnit}` m² or ft², `{unit}`) or the item's `note`. A tiny `view.js` handles it. `highlight` is the selection at load.
+- **Readout placement.** In `nested`, it is drawn in the SVG beside the narrowest cluster when at least 40% of the width is free; otherwise it is the HTML readout under the drawing. The HTML readout is always present as a `role="status"` region (visually hidden when drawn in the SVG). On small screens (≤768px) the SVG text is hidden and the HTML readout shows.
+- **Size labels per item:** `labelPosition` `end` (after the box), `below` (under its end) or `none` (nested boxes sharing an end would overlap).
+
+**Added:** a ruler (`showRuler`, `rulerStep`, `rulerMajorEvery`, `rulerDivisor`, `rulerUnit`), `areaDecimals`, `ariaLabel`, `buttonClassName`, colours (`lineColor`, `highlightColor`, `highlightFill`, `textColor`, `readoutColor`, all sanitised), and the font variables `--rb-scale-font` / `--rb-scale-readout-font` for the theme.
+
+**Proportions.** All spacing, tick and font sizes scale with the largest width (base 12000). With SinajetBD's six DG sizes the output equals the approved board: the same viewBox (`-120 -560 12260 4460`), boxes, label and readout coordinates.
+
+**Area rounding** is PHP `round()` (half up): 2500 × 2100 mm = 5.25 m² shows as 5.3 at one decimal (the board, computed elsewhere, says 5.2).
+
+**Verified:**
+- **Test 1:** nested boxes are proportional (9000 vs 12000 → 587.3 / 783 px = 0.75).
+- **Test 2:** `row` keeps the scale (1000 vs 2000 wide = 0.500).
+- **Test 3:** clicking or pressing Enter on a size button highlights its box (painted last) and updates both readouts.
+- **Test 4:** `highlight` marks the item at load; without JS the buttons are hidden and the default box stays highlighted.
+- **Test 5:** the SVG has `<title>`/`<desc>` via `aria-labelledby`; a visually hidden table lists size, width and height.
+- **Test 6:** the editor preview is the same server render.
+- **Mobile 390:** no overflow, SVG text hidden, HTML readout shown, buttons in one scrolling row.
+- Labels and colours with markup are escaped or dropped.

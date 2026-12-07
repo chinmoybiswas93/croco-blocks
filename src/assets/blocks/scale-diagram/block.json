@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rivoblocks/scale-diagram",
+	"version": "1.0.0",
+	"title": "Scale Diagram",
+	"category": "rivoblocks",
+	"icon": "image-crop",
+	"description": "Rectangles (width × height) drawn to one shared scale, so sizes can be compared at a glance: working areas, beds, rooms, paper or packaging formats. Optional ruler, size buttons and a readout.",
+	"keywords": [ "scale", "size", "dimensions", "area", "compare" ],
+	"textdomain": "rivoblocks",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [
+				{ "label": "", "width": 2500, "height": 1600, "note": "", "group": "", "labelPosition": "none" },
+				{ "label": "", "width": 3000, "height": 1600, "note": "", "group": "", "labelPosition": "none" },
+				{ "label": "", "width": 6000, "height": 900, "note": "", "group": "long", "labelPosition": "end" }
+			]
+		},
+		"unit": { "type": "string", "default": "mm", "enum": [ "mm", "cm", "m", "in" ] },
+		"arrangement": { "type": "string", "default": "nested", "enum": [ "nested", "row" ] },
+		"highlight": { "type": "number", "default": 0 },
+		"selectable": { "type": "boolean", "default": true },
+		"legendLabel": { "type": "string", "default": "" },
+		"showRuler": { "type": "boolean", "default": true },
+		"rulerStep": { "type": "number", "default": 1000 },
+		"rulerMajorEvery": { "type": "number", "default": 2 },
+		"rulerDivisor": { "type": "number", "default": 1000 },
+		"rulerUnit": { "type": "string", "default": "m" },
+		"showReadout": { "type": "boolean", "default": true },
+		"readoutTemplate": { "type": "string", "default": "{area} {areaUnit}" },
+		"areaDecimals": { "type": "number", "default": 1 },
+		"ariaLabel": { "type": "string", "default": "" },
+		"caption": { "type": "string", "default": "" },
+		"maxHeight": { "type": "number", "default": 0 },
+		"buttonClassName": { "type": "string", "default": "" },
+		"lineColor": { "type": "string", "default": "" },
+		"highlightColor": { "type": "string", "default": "" },
+		"highlightFill": { "type": "string", "default": "" },
+		"textColor": { "type": "string", "default": "" },
+		"readoutColor": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": false,
+		"spacing": false,
+		"typography": false,
+		"className": true,
+		"anchor": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [
+		"file:../../editor-shared/index.css",
+		"file:./index.css"
+	],
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

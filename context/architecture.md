@@ -90,3 +90,7 @@ Server-rendered WooCommerce blocks. `products-grid` queries with `wc_get_product
 - **Match:** the item has the class `{prefix}{key}`. The default prefix follows `post_class()`: `category-`, `tag-` or `{taxonomy}-`; manual tabs default to `is-`.
 - It toggles the `hidden` attribute (`.rb-filter-target [hidden]` forces `display: none`), so nothing is hidden on the server and no-JS shows everything.
 - It only filters what is rendered on the page: no pagination across pages.
+
+## Scale Diagram (spec 13)
+
+`rivoblocks/scale-diagram` renders one inline SVG whose user units are the items' unit (mm, cm, m or in), so every box shares one scale by construction, and `width: 100%` keeps it at every breakpoint. All geometry is computed in `render.php` (nested groups or a row, ruler, labels, readout position), proportional to the largest width. `view.js` only switches the selected box and the readouts.

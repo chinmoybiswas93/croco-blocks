@@ -1,0 +1,157 @@
+/**
+ * Scale Diagram (spec 13). Colours come from --rb-scale-* (block settings); fonts from
+ * --rb-scale-font (labels, ruler) and --rb-scale-readout-font, which a theme can set.
+ */
+.rb-scale {
+	--rb-scale-on-default: var(--wp--preset--color--primary, #d63638);
+	margin: 0;
+}
+
+.rb-scale__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: var(--rb-scale-max-h, none);
+	overflow: visible;
+}
+
+.rb-scale__box {
+	fill: transparent;
+	stroke: var(--rb-scale-line, currentColor);
+	stroke-opacity: 0.45;
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+	transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.rb-scale__box.is-on {
+	fill: var(--rb-scale-on-fill, color-mix(in srgb, var(--rb-scale-on, var(--rb-scale-on-default)) 10%, transparent));
+	stroke: var(--rb-scale-on, var(--rb-scale-on-default));
+	stroke-opacity: 1;
+	stroke-width: 3;
+}
+
+.rb-scale__tick {
+	stroke: var(--rb-scale-text, currentColor);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.rb-scale__label,
+.rb-scale__ruler-label,
+.rb-scale__ro-sub {
+	font-family: var(--rb-scale-font, inherit);
+	font-weight: 600;
+	fill: var(--rb-scale-text, currentColor);
+}
+
+.rb-scale__ro {
+	font-family: var(--rb-scale-readout-font, inherit);
+	font-weight: 800;
+	fill: var(--rb-scale-readout, currentColor);
+}
+
+/* HTML readout: always present for screen readers; visible when it isn't drawn in the
+   SVG, and on small screens (where SVG text would be too small). */
+.rb-scale--ro-in-svg .rb-scale__readout {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+:where(.rb-scale__readout) {
+	margin: 12px 0 0;
+}
+
+:where(.rb-scale__readout) b {
+	display: block;
+	font-family: var(--rb-scale-readout-font, inherit);
+	font-weight: 800;
+	font-size: 1.5em;
+	line-height: 1.2;
+	color: var(--rb-scale-readout, inherit);
+}
+
+:where(.rb-scale__readout) span {
+	font-family: var(--rb-scale-font, inherit);
+	font-weight: 600;
+	color: var(--rb-scale-text, inherit);
+}
+
+.rb-scale__legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+/* Until view.js is ready the buttons can't do anything: keep the space, hide them. */
+.rb-scale:not(.rb-scale--js) .rb-scale__pick {
+	visibility: hidden;
+}
+
+:where(.rb-scale__legend-label) {
+	flex: none;
+	margin-right: 12px;
+	white-space: nowrap;
+	font-weight: 600;
+	color: var(--rb-scale-text, inherit);
+}
+
+:where(.rb-scale__pick) {
+	flex: none;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid currentColor;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+:where(.rb-scale__pick)[aria-pressed='true'] {
+	border-color: var(--wp--preset--color--contrast, #1e1e1e);
+	background: var(--wp--preset--color--contrast, #1e1e1e);
+	color: var(--wp--preset--color--base, #fff);
+}
+
+:where(.rb-scale__pick):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+:where(.rb-scale__caption) {
+	margin-top: 12px;
+	font-size: 0.875em;
+}
+
+@media (max-width: 768px) {
+	.rb-scale__svg text {
+		display: none;
+	}
+
+	.rb-scale--ro-in-svg .rb-scale__readout {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+
+	.rb-scale__legend {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.rb-scale__legend::-webkit-scrollbar {
+		display: none;
+	}
+}
