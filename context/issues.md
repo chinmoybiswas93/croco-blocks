@@ -31,6 +31,9 @@ Tracked list — check here before reporting something as newly discovered, and 
 - **Navigation Menu off-canvas always slides in from the right**, whatever side the toggle is on. An optional side attribute would fix it.
 - **Navigation Menu top-level styling is high-specificity** (`.rb-navigation.rb-navigation--show-indicators .rb-navigation__list:not(...) > .menu-item-has-children > a`), so a theme cannot restyle a top-level item, such as a pill-shaped "All categories" button, without matching that selector. Also, `--rb-navigation-gap` is written inline, so a theme can only override it with `!important`. Consider exposing per-item classes and a lower-specificity base.
 - **Navigation Menu `supports.customClassName` is `false`**, so patterns cannot attach a CSS class to the block itself; the Agrotexbd header wraps each instance in a classed group instead.
+- **No in-page nav with scroll-spy** (gap, from the SinajetBD machine page). A row of `#anchor` links whose current item gets `aria-current` as its section scrolls into view. SinajetBD renders the links statically (core/html), so no item is marked current. A small generic block (or a Navigation Menu "in-page" mode) would cover it.
+- **Scale Diagram stacks groups in order of first appearance.** A drawing that wants the long beds above the standard ones must list them first, which also reorders the legend. An optional group order (or "stack groups by width") would decouple the drawing from the legend. SinajetBD's machine page draws the standard beds first (the board has the long beds on top).
+- **No description-list block.** Static `<dl>` term/value lists (SinajetBD "facts" rows) use core/html. Core has no `dl` block; a small generic one would keep them editable.
 
 ## Notes on deliberate design choices
 
