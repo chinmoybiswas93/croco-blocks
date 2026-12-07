@@ -28,10 +28,15 @@ dependency for four of the ten.
 | 04 | [text](04-text.md) | heading | Nearly identical; do them together |
 | 05 | [button](05-button.md) | 04, 11, 12 | First block with states + links + icons |
 | 06 | [image](06-image.md) | 01–05 | Needs its own sizing/ratio work |
-| 07 | [icon](07-icon.md) | 12 | Thin wrapper once the icon library exists |
-| 08 | [accordion](08-accordion.md) | container | First block needing frontend interactivity |
-| 09 | [tabs](09-tabs.md) | accordion | Shares the a11y pattern with accordion |
-| 10 | [posts](10-posts.md) | 03, 04, 06 | Largest; the only query-driven block here |
+| 07 | ~~[icon](07-icon.md)~~ | — | **Superseded by core `icon` (WP 7.1)** |
+| 08 | ~~[accordion](08-accordion.md)~~ | — | **Superseded by core `accordion` (WP 7.1)** |
+| 09 | ~~[tabs](09-tabs.md)~~ | — | **Superseded by core `tabs` (WP 7.1)** |
+| 10 | [posts](10-posts.md) | 03, 04, 06 | Largest; the only query-driven block here. Its client-side filtering is covered by 12 (filter tabs) over core Query Loop |
+| 11 | [hero-slider banner layout](11-hero-slider-banner-layout.md) | 00 | Extends the existing hero-slider; first needed by SinajetBD |
+| 12 | [filter-tabs](12-filter-tabs.md) | 00 | Generic client-side filter over any items (query loops, galleries, groups) |
+| 13 | [scale-diagram](13-scale-diagram.md) | 00 | W×H items drawn to one shared scale |
+
+**11–13 were added on 2026-12-08 for the SinajetBD site and are generic.** They depend on spec 00 only: through 00 each block opts in to just the shared features it uses, and their look comes from the theme (tokens and block styles). So they don't wait for Phase 1 specs 01–04, unlike the 01–10 tranche above.
 
 ## Rules for every block in this tranche
 

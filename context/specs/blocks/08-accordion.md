@@ -1,6 +1,6 @@
 # Block Spec 08 — Accordion
 
-**Status:** Not started
+**Status:** Superseded by WordPress core: `core/accordion (with accordion-item/heading/panel)` ships in WP 7.1 (verified on 7.1.5, 2026-12-08). Do not build; style the core block from the theme instead. Reopen only if a site must support WP < 7.0.
 **Slugs:** `accordion`, `accordion-item`
 **Depends on:** block spec 01 (container)
 **Touches:** `src/assets/blocks/accordion/`, `src/assets/blocks/accordion-item/`, `config/blocks.php`

@@ -1,6 +1,6 @@
 # Block Spec 07 — Icon
 
-**Status:** Not started
+**Status:** Superseded by WordPress core: `core/icon` ships in WP 7.1 (verified on 7.1.5, 2026-12-08). Do not build; style the core block from the theme instead. Reopen only if a site must support WP < 7.0.
 **Slug:** `icon`
 **Depends on:** spec 12 (icon library) — hard dependency, nothing to build without it
 **Touches:** `src/assets/blocks/icon/`, `config/blocks.php`

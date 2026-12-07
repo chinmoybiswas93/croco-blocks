@@ -1,6 +1,6 @@
 # Block Spec 09 — Tabs
 
-**Status:** Not started
+**Status:** Superseded by WordPress core: `core/tabs (with tab-list/tab-panel/tab-panels)` ships in WP 7.1 (verified on 7.1.5, 2026-12-08). Do not build; style the core block from the theme instead. Reopen only if a site must support WP < 7.0.
 **Slugs:** `tabs`, `tab-labels`, `tab-content`
 **Depends on:** block spec 08 (accordion — shares the interactivity and a11y groundwork)
 **Touches:** `src/assets/blocks/tabs/`, `src/assets/blocks/tab-labels/`, `src/assets/blocks/tab-content/`, `config/blocks.php`
