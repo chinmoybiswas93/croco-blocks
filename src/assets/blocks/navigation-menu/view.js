@@ -26,6 +26,7 @@ const initCbNavigationToggle = () => {
 			nav.classList.add( 'rb-navigation--is-open' );
 			toggleButton.setAttribute( 'aria-expanded', 'true' );
 			offcanvas.setAttribute( 'aria-hidden', 'false' );
+			offcanvas.inert = false;
 			document.body.classList.add( 'rb-navigation-offcanvas-open' );
 		};
 
@@ -33,6 +34,9 @@ const initCbNavigationToggle = () => {
 			nav.classList.remove( 'rb-navigation--is-open' );
 			toggleButton.setAttribute( 'aria-expanded', 'false' );
 			offcanvas.setAttribute( 'aria-hidden', 'true' );
+			// Closed panel: its links leave the tab order too (aria-hidden alone hides them
+			// from screen readers but keeps them focusable).
+			offcanvas.inert = true;
 			document.body.classList.remove( 'rb-navigation-offcanvas-open' );
 		};
 

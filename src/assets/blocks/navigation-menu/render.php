@@ -143,7 +143,7 @@ if ( $enable_toggle ) {
 				<span class="screen-reader-text">%5$s</span>
 			</button>
 			<ul class="rb-navigation__list rb-navigation__list--desktop">%6$s</ul>
-			<div class="rb-navigation__offcanvas" id="%4$s" aria-hidden="true">
+			<div class="rb-navigation__offcanvas" id="%4$s" aria-hidden="true" inert>
 				<div class="rb-navigation__offcanvas-inner">
 					<button class="rb-navigation__close-button" type="button" aria-label="%8$s">
 						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
