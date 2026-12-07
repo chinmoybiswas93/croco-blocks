@@ -230,7 +230,7 @@
 		"spacing": false,
 		"typography": false,
 		"className": true,
-		"customClassName": false,
+		"customClassName": true,
 		"anchor": true
 	},
 	"editorScript": "file:./index.js",
