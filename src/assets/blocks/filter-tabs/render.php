@@ -26,7 +26,9 @@ $rb_ft_taxonomy = isset( $attributes['taxonomy'] ) ? sanitize_key( $attributes['
 $rb_ft_tabs     = array();
 
 if ( 'taxonomy' === $rb_ft_source ) {
-	if ( taxonomy_exists( $rb_ft_taxonomy ) ) {
+	// Only publicly viewable taxonomies: the block renderer is open to any editor, so a
+	// private taxonomy's term names must not be listed through it.
+	if ( taxonomy_exists( $rb_ft_taxonomy ) && 'nav_menu' !== $rb_ft_taxonomy && is_taxonomy_viewable( $rb_ft_taxonomy ) ) {
 		$rb_ft_include = isset( $attributes['terms'] ) ? array_values( array_filter( array_map( 'absint', (array) $attributes['terms'] ) ) ) : array();
 		$rb_ft_exclude = isset( $attributes['excludeTerms'] ) ? array_values( array_filter( array_map( 'absint', (array) $attributes['excludeTerms'] ) ) ) : array();
 		$rb_ft_orderby = isset( $attributes['orderBy'] ) && in_array( $attributes['orderBy'], array( 'name', 'count', 'include' ), true ) ? $attributes['orderBy'] : 'name';
