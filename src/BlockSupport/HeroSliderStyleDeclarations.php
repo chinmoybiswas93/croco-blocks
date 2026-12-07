@@ -132,6 +132,10 @@ class HeroSliderStyleDeclarations {
 			$style_variables[] = '--rb-hero-slider-media-width:' . $media_width . 'px';
 		}
 	
+		if ( isset( $attributes['layout'] ) && 'banner' === $attributes['layout'] ) {
+			$style_variables = array_merge( $style_variables, self::banner_variables( $attributes ) );
+		}
+
 		if ( 'auto' !== $height_mode ) {
 			if ( $height_desktop ) {
 				$style_variables[] = '--rb-hero-slider-height-desktop:' . esc_attr( $height_desktop );
@@ -348,5 +352,71 @@ class HeroSliderStyleDeclarations {
 			return (string) $v . $u;
 		}
 		return (string) $v;
+	}
+
+	/**
+	 * Banner layout custom properties (spec 11). Emitted only for layout "banner", so the
+	 * overlay and split output is unchanged.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string[] "name:value" items.
+	 */
+	public static function banner_variables( $attributes ) {
+		$vars = array();
+
+		$scrim    = isset( $attributes['scrimColor'] ) ? SpacingCss::sanitize_background_color( $attributes['scrimColor'] ) : '#ffffff';
+		$scrim    = '' !== $scrim ? $scrim : '#ffffff';
+		$strength = isset( $attributes['scrimStrength'] ) && is_numeric( $attributes['scrimStrength'] ) ? (float) $attributes['scrimStrength'] : 0.9;
+		$strength = max( 0, min( 1, $strength ) );
+		$vars[] = '--rb-hero-banner-scrim:' . $scrim;
+		// Solid part at full strength, the middle stop at 7/9 of it (0.9 → 0.7), fading out by 58%.
+		$vars[] = '--rb-hero-banner-scrim-a:color-mix(in srgb, ' . $scrim . ' ' . self::pct( $strength ) . ', transparent)';
+		$vars[] = '--rb-hero-banner-scrim-b:color-mix(in srgb, ' . $scrim . ' ' . self::pct( $strength * 7 / 9 ) . ', transparent)';
+
+		$offset = isset( $attributes['bannerEndOffset'] ) ? trim( (string) $attributes['bannerEndOffset'] ) : '50%';
+		if ( preg_match( '/^\d+(\.\d+)?(%|px|rem|em|vw)$/', $offset ) ) {
+			$vars[] = '--rb-hero-banner-end-offset:' . $offset;
+		}
+
+		$px = array(
+			'bannerHeadingMaxWidth'      => 'heading-max',
+			'bannerTextMaxWidth'         => 'text-max',
+			'bannerPaddingBottomDesktop' => 'pad-bottom',
+		);
+		foreach ( $px as $key => $name ) {
+			if ( ! empty( $attributes[ $key ] ) && (float) $attributes[ $key ] > 0 ) {
+				$vars[] = '--rb-hero-banner-' . $name . ':' . (float) $attributes[ $key ] . 'px';
+			}
+		}
+
+		$always = array(
+			'bannerPaddingBottomMobile' => array( 'pad-bottom-mobile', 24 ),
+			'bannerPaddingTopMobile'    => array( 'pad-top-mobile', 32 ),
+			'mobileImageHeight'         => array( 'mobile-img-h', 240 ),
+			'controlsOffsetY'           => array( 'controls-offset', 24 ),
+		);
+		foreach ( $always as $key => $cfg ) {
+			$v      = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] ) ? max( 0, (float) $attributes[ $key ] ) : $cfg[1];
+			$vars[] = '--rb-hero-banner-' . $cfg[0] . ':' . $v . 'px';
+		}
+
+		$dot = isset( $attributes['dotColor'] ) ? SpacingCss::sanitize_background_color( $attributes['dotColor'] ) : '';
+		if ( '' !== $dot ) {
+			$vars[] = '--rb-hero-banner-dot-color:' . $dot;
+		}
+
+		if ( ! empty( $attributes['dotSkew'] ) && is_numeric( $attributes['dotSkew'] ) ) {
+			$vars[] = '--rb-hero-banner-dot-skew:' . max( -45, min( 45, (float) $attributes['dotSkew'] ) ) . 'deg';
+		}
+
+		return $vars;
+	}
+
+	/**
+	 * @param float $fraction 0–1.
+	 * @return string e.g. "70%".
+	 */
+	private static function pct( $fraction ) {
+		return rtrim( rtrim( number_format( $fraction * 100, 2, '.', '' ), '0' ), '.' ) . '%';
 	}
 }

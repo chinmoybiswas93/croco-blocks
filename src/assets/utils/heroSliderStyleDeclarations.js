@@ -209,6 +209,10 @@ export function buildHeroSliderStyleDeclarationsString( a ) {
 		styleVars.push( `--rb-hero-slider-media-width:${ media_width }px` );
 	}
 
+	if ( a.layout === 'banner' ) {
+		styleVars.push( ...buildHeroBannerVariables( a ) );
+	}
+
 	if ( height_mode !== 'auto' ) {
 		if ( height_desktop ) {
 			styleVars.push( `--rb-hero-slider-height-desktop:${ String( height_desktop ) }` );
@@ -433,4 +437,57 @@ export function buildHeroSliderStyleDeclarationsString( a ) {
 		styleValue = styleValue ? `${ styleValue };${ adv }` : adv;
 	}
 	return styleValue;
+}
+
+const pct = ( fraction ) =>
+	`${ Number( ( fraction * 100 ).toFixed( 2 ) ) }%`;
+
+/**
+ * Banner layout custom properties (spec 11); mirrors HeroSliderStyleDeclarations::banner_variables().
+ *
+ * @param {Object} a Block attributes.
+ * @return {string[]} "name:value" items.
+ */
+export function buildHeroBannerVariables( a ) {
+	const vars = [];
+	const scrim = String( a.scrimColor ?? '' ).trim() || '#ffffff';
+	let strength = Number( a.scrimStrength );
+	strength = Number.isFinite( strength ) ? Math.max( 0, Math.min( 1, strength ) ) : 0.9;
+	vars.push( `--rb-hero-banner-scrim:${ scrim }` );
+	vars.push( `--rb-hero-banner-scrim-a:color-mix(in srgb, ${ scrim } ${ pct( strength ) }, transparent)` );
+	vars.push( `--rb-hero-banner-scrim-b:color-mix(in srgb, ${ scrim } ${ pct( ( strength * 7 ) / 9 ) }, transparent)` );
+
+	const offset = String( a.bannerEndOffset ?? '50%' ).trim();
+	if ( /^\d+(\.\d+)?(%|px|rem|em|vw)$/.test( offset ) ) {
+		vars.push( `--rb-hero-banner-end-offset:${ offset }` );
+	}
+	for ( const [ key, name ] of [
+		[ 'bannerHeadingMaxWidth', 'heading-max' ],
+		[ 'bannerTextMaxWidth', 'text-max' ],
+		[ 'bannerPaddingBottomDesktop', 'pad-bottom' ],
+	] ) {
+		const v = Number( a[ key ] );
+		if ( v > 0 ) {
+			vars.push( `--rb-hero-banner-${ name }:${ v }px` );
+		}
+	}
+	for ( const [ key, name, def ] of [
+		[ 'bannerPaddingBottomMobile', 'pad-bottom-mobile', 24 ],
+		[ 'bannerPaddingTopMobile', 'pad-top-mobile', 32 ],
+		[ 'mobileImageHeight', 'mobile-img-h', 240 ],
+		[ 'controlsOffsetY', 'controls-offset', 24 ],
+	] ) {
+		const raw = Number( a[ key ] );
+		const v = Number.isFinite( raw ) && a[ key ] !== '' && a[ key ] !== undefined ? Math.max( 0, raw ) : def;
+		vars.push( `--rb-hero-banner-${ name }:${ v }px` );
+	}
+	const dot = String( a.dotColor ?? '' ).trim();
+	if ( dot ) {
+		vars.push( `--rb-hero-banner-dot-color:${ dot }` );
+	}
+	const skew = Number( a.dotSkew );
+	if ( skew ) {
+		vars.push( `--rb-hero-banner-dot-skew:${ Math.max( -45, Math.min( 45, skew ) ) }deg` );
+	}
+	return vars;
 }

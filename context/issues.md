@@ -21,6 +21,10 @@ Tracked list — check here before reporting something as newly discovered, and 
 - **Pre-existing editor page error:** opening a post with a rivoblocks block in the post editor (WP 7.1.5, Brightfold) logs `Cannot destructure property 'documentElement' of 'D' as it is null` once. It happens before and after spec 00 (checked on the same post with both builds), so it is not from the feature framework. Source not traced yet.
 - **Feature declarations are still mirrored PHP↔JS by hand, one small function per feature** (spec 00 kept that on purpose). The keys can't drift any more (one schema), but a feature's CSS output can.
 
+- **Hero banner scrim direction is physical** (`90deg`/`270deg`), so in RTL the start side gets the end-side gradient. Swap the angles under `[dir=rtl]` when an RTL site needs it.
+- **Hero banner: the tablet range has no per-breakpoint heading/text margin** (desktop and mobile only), the same as the attributes it reuses.
+- **Hero dots use `role="tab"`/`aria-selected` without tab panels** (all layouts). `aria-current` on plain buttons would be more accurate; change it in `view.js` and every layout together.
+
 - **Navigation Menu off-canvas always slides in from the right**, whatever side the toggle is on. An optional side attribute would fix it.
 - **Navigation Menu top-level styling is high-specificity** (`.rb-navigation.rb-navigation--show-indicators .rb-navigation__list:not(...) > .menu-item-has-children > a`), so a theme cannot restyle a top-level item, such as a pill-shaped "All categories" button, without matching that selector. Also, `--rb-navigation-gap` is written inline, so a theme can only override it with `!important`. Consider exposing per-item classes and a lower-specificity base.
 - **Navigation Menu `supports.customClassName` is `false`**, so patterns cannot attach a CSS class to the block itself; the Agrotexbd header wraps each instance in a classed group instead.

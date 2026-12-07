@@ -737,3 +737,483 @@
 		}
 	}
 }
+
+/* ==========================================================================
+   Banner layout (spec 11): full-width photo, copy on one side over a scrim,
+   controls grouped in one strip inside the content width. Below 768px the
+   copy stacks above the image.
+   ========================================================================== */
+$rb-banner-mobile: 768px;
+
+.rb-hero-slider--banner {
+	.rb-hero-slider__slide--banner {
+		display: block;
+		background: none;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+	}
+
+	.rb-hero-slider__slide--banner.rb-hero-slider__slide--is-active {
+		z-index: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition: opacity 0.9s ease, visibility 0s;
+	}
+
+	.rb-hero-slider__banner-img {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--rb-hero-slide-focal, 50% 50%);
+	}
+
+	/* Scrim from the text side, transparent by 58%. */
+	.rb-hero-slider__slide--banner::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			90deg,
+			var(--rb-hero-banner-scrim-a, rgba(255, 255, 255, 0.9)) 0%,
+			var(--rb-hero-banner-scrim-b, rgba(255, 255, 255, 0.7)) 36%,
+			transparent 58%
+		);
+	}
+
+	.rb-hero-slider__slide--banner[data-side='end']::after {
+		background: linear-gradient(
+			270deg,
+			var(--rb-hero-banner-scrim-a, rgba(255, 255, 255, 0.9)) 0%,
+			var(--rb-hero-banner-scrim-b, rgba(255, 255, 255, 0.7)) 36%,
+			transparent 58%
+		);
+	}
+
+	.rb-hero-slider__banner-inner,
+	.rb-hero-slider__controls-inner {
+		box-sizing: border-box;
+		max-width: var(--wp--style--global--wide-size, 1240px);
+		margin-inline: auto;
+		padding-inline: var(--wp--style--root--padding-left, 24px)
+			var(--wp--style--root--padding-right, 24px);
+	}
+
+	.rb-hero-slider__banner-inner {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+		padding-bottom: var(--rb-hero-banner-pad-bottom, 0px);
+	}
+
+	.rb-hero-slider__banner-copy {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.rb-hero-slider__slide--banner[data-side='end'] .rb-hero-slider__banner-copy {
+		margin-inline-start: var(--rb-hero-banner-end-offset, 50%);
+		max-width: calc(100% - var(--rb-hero-banner-end-offset, 50%));
+	}
+
+	/* Zero-specificity defaults: theme styles and class hooks win. */
+	:where(.rb-hero-slider__banner-eyebrow),
+	:where(.rb-hero-slider__banner-heading) {
+		margin: 0;
+	}
+
+	:where(.rb-hero-slider__banner-heading) {
+		max-width: var(--rb-hero-banner-heading-max, none);
+	}
+
+	:where(.rb-hero-slider__banner-text) {
+		max-width: var(--rb-hero-banner-text-max, none);
+		margin: 0;
+	}
+
+	:where(.rb-hero-slider__banner-text) > p {
+		margin: 0;
+	}
+
+	:where(.rb-hero-slider__banner-text) > p + p {
+		margin-top: 0.5em;
+	}
+
+	.rb-hero-slider__banner-mark:empty {
+		display: inline-flex;
+	}
+
+	.rb-hero-slider__banner-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.rb-hero-slider__banner-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		text-decoration: none;
+	}
+
+	.rb-hero-slider__banner-icon {
+		flex: none;
+		width: 1.25em;
+		height: 1.25em;
+	}
+
+	/* Block typography, only where set in the block (see render.php). */
+	&.rb-hero-slider--set-heading-size .rb-hero-slider__banner-heading {
+		font-size: var(
+			--rb-hero-slider-heading-font-size-desktop,
+			var(--rb-hero-slider-heading-font-size)
+		);
+	}
+
+	&.rb-hero-slider--set-heading-lh .rb-hero-slider__banner-heading {
+		line-height: var(--rb-hero-slider-heading-line-height);
+	}
+
+	&.rb-hero-slider--set-heading-color .rb-hero-slider__banner-heading {
+		color: var(--rb-hero-slider-heading-color);
+	}
+
+	&.rb-hero-slider--set-heading-mb .rb-hero-slider__banner-heading {
+		margin-bottom: var(
+			--rb-hero-slider-heading-margin-bottom-desktop,
+			var(--rb-hero-slider-heading-margin-bottom, 0px)
+		);
+	}
+
+	&.rb-hero-slider--set-text-size .rb-hero-slider__banner-text {
+		font-size: var(
+			--rb-hero-slider-text-font-size-desktop,
+			var(--rb-hero-slider-text-font-size)
+		);
+	}
+
+	&.rb-hero-slider--set-text-lh .rb-hero-slider__banner-text {
+		line-height: var(--rb-hero-slider-text-line-height);
+	}
+
+	&.rb-hero-slider--set-text-color .rb-hero-slider__banner-text {
+		color: var(--rb-hero-slider-text-color);
+	}
+
+	&.rb-hero-slider--set-text-mb .rb-hero-slider__banner-text {
+		margin-bottom: var(
+			--rb-hero-slider-text-margin-bottom-desktop,
+			var(--rb-hero-slider-text-margin-bottom, 0px)
+		);
+	}
+
+	/* Controls: one strip, inside the content width. */
+	.rb-hero-slider__controls--banner {
+		position: absolute;
+		inset-inline: 0;
+		bottom: var(--rb-hero-banner-controls-offset, 24px);
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.rb-hero-slider__controls-inner {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	&.rb-hero-slider--controls-bottom-start .rb-hero-slider__controls-inner {
+		justify-content: flex-start;
+	}
+
+	&.rb-hero-slider--controls-bottom-center .rb-hero-slider__controls-inner {
+		justify-content: center;
+	}
+
+	.rb-hero-slider__controls-strip {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		pointer-events: auto;
+	}
+
+	&.rb-hero-slider--controls-panel .rb-hero-slider__controls-strip {
+		padding: 0 4px 0 12px;
+		background: color-mix(
+			in srgb,
+			var(--rb-hero-banner-scrim, #fff) 82%,
+			transparent
+		);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__dots {
+		position: static;
+		inset: auto;
+		transform: none;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0 8px 0 0;
+		padding: 0;
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__dot {
+		position: relative;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		opacity: 1;
+		transform: none;
+		cursor: pointer;
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__dot::before {
+		content: '';
+		position: absolute;
+		top: 17px;
+		left: 17px;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--rb-hero-banner-dot-color, rgba(0, 0, 0, 0.35));
+	}
+
+	&.rb-hero-slider--dots-bar .rb-hero-slider__controls--banner .rb-hero-slider__dot::before {
+		top: 19px;
+		right: 8px;
+		left: 8px;
+		width: auto;
+		height: 6px;
+		border-radius: 0;
+		transform: skewX(var(--rb-hero-banner-dot-skew, 0deg));
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__dot--is-active::before {
+		background: var(--rb-hero-slider-accent, currentColor);
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__arrow {
+		position: static;
+		inset: auto;
+		transform: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		opacity: 1;
+		cursor: pointer;
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__arrow svg {
+		width: 24px;
+		height: 24px;
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__arrow:hover {
+		background: transparent;
+		color: var(--rb-hero-slider-accent, currentColor);
+	}
+
+	.rb-hero-slider__controls--banner .rb-hero-slider__arrow:focus-visible,
+	.rb-hero-slider__controls--banner .rb-hero-slider__dot:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 1024px) {
+		&.rb-hero-slider--set-heading-size .rb-hero-slider__banner-heading {
+			font-size: var(
+				--rb-hero-slider-heading-font-size-tablet,
+				var(
+					--rb-hero-slider-heading-font-size-desktop,
+					var(--rb-hero-slider-heading-font-size)
+				)
+			);
+		}
+
+		&.rb-hero-slider--set-text-size .rb-hero-slider__banner-text {
+			font-size: var(
+				--rb-hero-slider-text-font-size-tablet,
+				var(
+					--rb-hero-slider-text-font-size-desktop,
+					var(--rb-hero-slider-text-font-size)
+				)
+			);
+		}
+	}
+
+	/* Stack: copy, then the image at a set height; no scrim. */
+	@media (max-width: $rb-banner-mobile) {
+		.rb-hero-slider__track,
+		.rb-hero-slider__slide {
+			min-height: 0;
+		}
+
+		.rb-hero-slider__track {
+			display: grid;
+			height: auto;
+		}
+
+		.rb-hero-slider__slide--banner {
+			position: relative;
+			inset: auto;
+			grid-area: 1 / 1;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.rb-hero-slider__slide--banner::after {
+			display: none;
+		}
+
+		.rb-hero-slider__banner-img {
+			position: relative;
+			inset: auto;
+			order: 2;
+			height: var(--rb-hero-banner-mobile-img-h, 240px);
+			object-position: var(
+				--rb-hero-slide-focal-mobile,
+				var(--rb-hero-slide-focal, 50% 50%)
+			);
+		}
+
+		.rb-hero-slider__banner-inner {
+			order: 1;
+			flex: 1 0 auto;
+			width: 100%;
+			height: auto;
+			justify-content: flex-start;
+			padding-top: var(--rb-hero-banner-pad-top-mobile, 32px);
+			padding-bottom: var(--rb-hero-banner-pad-bottom-mobile, 24px);
+		}
+
+		.rb-hero-slider__slide--banner[data-side='end'] .rb-hero-slider__banner-copy {
+			margin-inline-start: 0;
+			max-width: none;
+		}
+
+		.rb-hero-slider__banner-actions {
+			gap: 0.5rem;
+		}
+
+		/* Dots over the top-start corner of the image; arrows hidden (swipe/dots). */
+		.rb-hero-slider__controls--banner {
+			bottom: calc(var(--rb-hero-banner-mobile-img-h, 240px) - 56px);
+		}
+
+		.rb-hero-slider__controls-inner {
+			max-width: none;
+			padding-inline: 6px;
+			justify-content: flex-start;
+		}
+
+		&.rb-hero-slider--controls-bottom-start .rb-hero-slider__controls-inner,
+		&.rb-hero-slider--controls-bottom-center .rb-hero-slider__controls-inner {
+			justify-content: flex-start;
+		}
+
+		&.rb-hero-slider--controls-panel .rb-hero-slider__controls-strip {
+			gap: 0;
+			padding: 0;
+			background: transparent;
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+
+		.rb-hero-slider__controls--banner .rb-hero-slider__dots {
+			margin-right: 0;
+		}
+
+		.rb-hero-slider__controls--banner .rb-hero-slider__dot {
+			width: 32px;
+		}
+
+		.rb-hero-slider__controls--banner .rb-hero-slider__dot::before {
+			left: 11px;
+		}
+
+		&.rb-hero-slider--dots-bar .rb-hero-slider__controls--banner .rb-hero-slider__dot::before {
+			right: 6px;
+			left: 6px;
+		}
+
+		.rb-hero-slider__controls--banner .rb-hero-slider__arrow {
+			display: none;
+		}
+
+		&.rb-hero-slider--set-heading-size .rb-hero-slider__banner-heading {
+			font-size: var(
+				--rb-hero-slider-heading-font-size-mobile,
+				var(
+					--rb-hero-slider-heading-font-size-tablet,
+					var(
+						--rb-hero-slider-heading-font-size-desktop,
+						var(--rb-hero-slider-heading-font-size)
+					)
+				)
+			);
+		}
+
+		&.rb-hero-slider--set-heading-mb .rb-hero-slider__banner-heading {
+			margin-bottom: var(
+				--rb-hero-slider-heading-margin-bottom-mobile,
+				var(
+					--rb-hero-slider-heading-margin-bottom-tablet,
+					var(
+						--rb-hero-slider-heading-margin-bottom-desktop,
+						var(--rb-hero-slider-heading-margin-bottom, 0px)
+					)
+				)
+			);
+		}
+
+		&.rb-hero-slider--set-text-size .rb-hero-slider__banner-text {
+			font-size: var(
+				--rb-hero-slider-text-font-size-mobile,
+				var(
+					--rb-hero-slider-text-font-size-tablet,
+					var(
+						--rb-hero-slider-text-font-size-desktop,
+						var(--rb-hero-slider-text-font-size)
+					)
+				)
+			);
+		}
+
+		&.rb-hero-slider--set-text-mb .rb-hero-slider__banner-text {
+			margin-bottom: var(
+				--rb-hero-slider-text-margin-bottom-mobile,
+				var(
+					--rb-hero-slider-text-margin-bottom-tablet,
+					var(
+						--rb-hero-slider-text-margin-bottom-desktop,
+						var(--rb-hero-slider-text-margin-bottom, 0px)
+					)
+				)
+			);
+		}
+	}
+}

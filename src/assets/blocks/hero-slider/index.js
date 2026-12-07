@@ -22,6 +22,7 @@ import {
 	Placeholder,
 } from '@wordpress/components';
 import { InspectorTabs } from '../../components/inspector/InspectorTabs/InspectorTabs';
+import { BannerSlideFields, BannerPanels } from './BannerControls';
 import { ResponsiveUnitControl } from '../../components/controls/ResponsiveUnitControl/ResponsiveUnitControl';
 import { ColorOpacityControl } from '../../components/controls/ColorOpacityControl/ColorOpacityControl';
 import { SliderUnitControl } from '../../components/controls/SliderUnitControl/SliderUnitControl';
@@ -53,6 +54,9 @@ const DEFAULT_SLIDE = {
 	secondaryLabel: '',
 	secondaryUrl: '',
 	secondaryNewTab: false,
+	// Banner layout only.
+	textSide: 'start',
+	mobileFocalPoint: null,
 };
 
 const SLIDER_PX_UNITS = [ { value: 'px', label: 'px' } ];
@@ -144,6 +148,7 @@ registerBlockType( metadata.name, {
 			splitMediaWidth,
 		} = attributes;
 		const isSplit = layout === 'split';
+		const isBanner = layout === 'banner';
 
 		useRivoInstanceKey(
 			attributes,
@@ -368,6 +373,13 @@ registerBlockType( metadata.name, {
 									'rivoblocks'
 								),
 								value: 'split',
+							},
+							{
+								label: __(
+									'Banner (photo, copy on one side)',
+									'rivoblocks'
+								),
+								value: 'banner',
 							},
 						] }
 						onChange={ ( value ) =>
@@ -611,6 +623,14 @@ registerBlockType( metadata.name, {
 								/>
 							</div>
 
+							{ isBanner && (
+								<BannerSlideFields
+									slide={ slide }
+									index={ index }
+									updateSlide={ updateSlide }
+								/>
+							) }
+
 							{ isSplit && (
 								<>
 							<div className="rb-hero-slider-editor__field-group">
@@ -818,6 +838,8 @@ registerBlockType( metadata.name, {
 						/>
 					</div>
 
+					{ ! isBanner && (
+						<>
 					<div className="rb-hero-slider-control-group">
 						<div className="rb-hero-slider-control-group-label">
 							{ __( 'Overlay', 'rivoblocks' ) }
@@ -868,7 +890,16 @@ registerBlockType( metadata.name, {
 							} )
 						}
 					/>
+						</>
+					) }
 				</PanelBody>
+
+				{ isBanner && (
+					<BannerPanels
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+					/>
+				) }
 
 				{ isSplit && (
 					<PanelBody

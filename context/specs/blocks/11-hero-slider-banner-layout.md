@@ -1,6 +1,6 @@
 # Block Spec 11 — Hero slider: `banner` layout
 
-**Status:** Not started
+**Status:** Done (branch `feature/spec-11-hero-banner`). The "Done when" homepage mirror check runs in SinajetBD Phase 2, once the theme exists.
 **Slug:** `hero-slider` (existing block, new `layout` value)
 **Depends on:** spec 00 (feature framework)
 **Touches:** `src/assets/blocks/hero-slider/{block.json,index.js,render.php,style.scss,view.js}`, `src/Blocks/*HeroSliderStyleDeclarations*` (+ JS twin)
@@ -95,3 +95,33 @@ The existing slide fields are reused: eyebrow, heading, text, two buttons, alt.
 
 The SinajetBD homepage hero passes its mirror check at 1440 and 390 using only block settings and
 theme tokens, with no hero CSS in the theme beyond colour tokens.
+
+## Outcome notes (built)
+
+**Attributes added beyond the table above.** They came from the SinajetBD artboard, and each is generic:
+- **Layout and spacing:**
+  - `controlsOffsetY` (px): lifts the controls above content that overlaps the banner
+  - `bannerEndOffset` (`50%`): where end-side copy starts
+  - `bannerHeadingMaxWidth`, `bannerTextMaxWidth`
+  - `bannerPaddingBottomDesktop`, `bannerPaddingTopMobile`, `bannerPaddingBottomMobile`
+- **Controls look:**
+  - `dotSkew`: slant for the `bar` dot style
+  - `dotColor`; the active dot and arrow hover use the existing `accentColor`
+- **Copy:**
+  - `firstHeadingLevel`: `h1`/`h2` for the first slide only
+  - class hooks `eyebrowClassName`, `headingClassName`, `buttonClassName`, `secondaryButtonClassName`
+  - `eyebrowMarker`: an empty `<i>` for a theme mark
+  - `secondaryIcon`: `none`, `whatsapp`, `phone`, `mail` or `arrow`
+
+**Design choice.** Banner copy uses its own element classes and zero-specificity defaults, so a theme styles it with tokens and its own component classes. Block typography attributes apply only when they are set (`--set-*` classes). See `context/architecture.md`.
+
+**Mobile breakpoint.** 768px, the block's existing one. The SinajetBD artboard stacks at 800px, so 769–800px differs; the mirror check runs at 390 and 1440.
+
+**Verified:**
+- **Test 1:** sides and scrim flip per slide.
+- **Test 2:** the panel strip sits inside the content width, and Enter/Space work on the arrows and dots.
+- **Test 3:** first image `fetchpriority="high"` with no `loading`, the others lazy, `srcset` present.
+- **Test 4:** at 390, copy first, image 240px, no scrim, per-slide mobile focal point, no overflow.
+- **Test 5:** overlay and split render byte-identical (fixture); agrotexbd home/shop/about at 1440 and 390 unchanged. The only diff is a product image that loads inconsistently between runs, also seen before.
+- **Editor:** the SSR preview equals the front end.
+- **Geometry against the SinajetBD artboard at 1440:** heading, text, buttons and control strip at the same offsets and sizes.
