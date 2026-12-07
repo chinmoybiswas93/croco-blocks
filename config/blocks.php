@@ -11,5 +11,6 @@ return array(
 		'hero-slider',
 		'products-grid',
 		'category-tiles',
+		'filter-tabs',
 	),
 );

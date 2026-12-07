@@ -1,6 +1,6 @@
 # Block Spec 12 — Filter tabs
 
-**Status:** Not started
+**Status:** Done (branch `feature/spec-12-filter-tabs`). The "Done when" SinajetBD pages are built in Phase 2.
 **Slug:** `filter-tabs`
 **Depends on:** spec 00 (feature framework)
 **Touches:** `src/assets/blocks/filter-tabs/`, `config/blocks.php`
@@ -91,3 +91,28 @@ This one block replaces the filtering part of spec 10 (posts) without a REST end
 
 SinajetBD's Home product filter, Machines list, News list and Solution set-up gallery all use this
 block with no custom JS in the theme.
+
+## Outcome notes (built)
+
+**Changes from the spec:**
+- **Plain `viewScript`, not the Interactivity API.** The items live outside the block (in the target), so they can't carry `data-wp-*` directives, and a store would only wrap DOM calls. The script is small, has no dependencies and runs once per block.
+- **`role="group"`, not `toolbar`.** A toolbar promises arrow-key roving focus; these are ordinary Tab-reachable toggle buttons (`aria-pressed`).
+- **Item auto-detection looks only at the target or its direct child** (`.wp-block-post-template`, `.wp-block-gallery`), else the target's children. Otherwise a groups wrapper whose groups each hold a Query Loop picks the first loop's posts.
+
+**Added beyond the table:**
+- `excludeTerms`, `orderBy` (name, count, include = as listed)
+- `countSelector`: counts distinct posts (`post-N` class) inside the matching items, so a post shown in two groups counts once (the Machines "All" view)
+- `urlParam`, `label` (accessible name)
+- status line: `showStatus` (always announced to screen readers; shown when on), `statusSingular`, `statusPlural`, `statusAllText` with `{count}`
+- look: `tabClassName` hook, `tabTextColor`, `tabBorderColor`, `activeBgColor`, `activeTextColor`, `countColor` (all colour-sanitised), `tabRadius`, `gap`
+- event `rivoblocks:filter` on the target (`detail.key`, `detail.count`)
+
+**Styling.** Button defaults are `:where()` (zero specificity), so a theme's class hook wins. The active fill falls back to the `contrast` preset, never `currentColor` (that resolved to the white active text).
+
+**Verified (test page with 3 cases: Query Loop by category, gallery with manual tabs, two groups with a query each):**
+- **Tests 1–3:** counts match the rendered items (All 6 / 3 / 1; gallery 2 / 1; groups All = 4 distinct posts, not 5), each tab filters, All restores.
+- **Test 4:** Enter and Space toggle, focus stays on the button, and the status region updates.
+- **Test 5:** `?filter=ft-events` and `#setup-line` open their tabs; clicks update the URL with `replaceState` (no new history entries); an unknown key falls back to the default.
+- **Test 6:** without JS, every item shows and the buttons are hidden (space kept, no layout shift when JS adds them).
+- **Mobile 390:** one scrolling row bleeding to the screen edges, no page overflow.
+- **Editor:** the server preview lists the taxonomy's terms; the next block gets a dashed outline while the tabs are selected.

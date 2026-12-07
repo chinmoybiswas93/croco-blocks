@@ -81,3 +81,12 @@ The editor preview is `ServerSideRender` with `httpMethod="POST"` (both blocks).
 Server-rendered WooCommerce blocks. `products-grid` queries with `wc_get_products` (collection, categories/tags by slug, count, per-breakpoint columns and shown-count), renders cards with badge (sale %, `hotTag` tag, sold out), price and an ajax add-to-cart link (Read more when not purchasable). `category-tiles` lists `product_cat` terms (explicit slug order, or top-level), using the term `thumbnail_id` image or a placeholder, plus an optional "View all" tile. Both style through plain SCSS driven by inline `--rb-pg-*` / `--rb-ct-*` custom properties on the wrapper (no `InstanceCss`) and override colours via those variables. Editors use `ServerSideRender` with POST.
 
 `products-grid` extras: `inherit` (uses the main WP_Query on shop/taxonomy/search archives, plus optional `showToolbar` Show/Sort/Filter row and `showPagination`), `collection: related` (single product related list), and `variant: compact` (sidebar rows with thumbnail, name and price).
+
+## Filter Tabs (spec 12)
+
+`rivoblocks/filter-tabs` prints toggle buttons (`render.php`, tabs from taxonomy terms or a manual list) and a `data-rb-filter` JSON config. `view.js` does the rest on the client:
+- **Target:** the `target` selector, else the next sibling element.
+- **Items:** `itemSelector`, else a Query Loop's post template or a gallery (the target itself or its direct child only), else the target's children.
+- **Match:** the item has the class `{prefix}{key}`. The default prefix follows `post_class()`: `category-`, `tag-` or `{taxonomy}-`; manual tabs default to `is-`.
+- It toggles the `hidden` attribute (`.rb-filter-target [hidden]` forces `display: none`), so nothing is hidden on the server and no-JS shows everything.
+- It only filters what is rendered on the page: no pagination across pages.
