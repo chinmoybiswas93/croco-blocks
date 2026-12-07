@@ -237,19 +237,9 @@ class NavigationMenuStyleDeclarations {
 			$style .= '--rb-navigation-indicator-size:' . esc_attr( $indicator_size_css ) . ';';
 		}
 	
-		$cb_spacing_vars = SpacingCss::spacing_vars_style( $attributes );
-		if ( '' !== $cb_spacing_vars ) {
-			$style .= $cb_spacing_vars;
-		}
-	
-		$cb_border_vars = SpacingCss::border_vars_style( $attributes );
-		if ( '' !== $cb_border_vars ) {
-			$style .= ( '' !== $style ? ';' : '' ) . $cb_border_vars;
-		}
-	
-		$cb_bg = SpacingCss::background_style_fragment( $attributes );
-		if ( '' !== $cb_bg ) {
-			$style .= ( '' !== $style ? ';' : '' ) . rtrim( $cb_bg, ';' );
+		$features = Features::declarations( 'rivoblocks/navigation-menu', $attributes );
+		if ( '' !== $features ) {
+			$style .= ( '' !== $style && ';' !== substr( $style, -1 ) ? ';' : '' ) . rtrim( $features, ';' );
 		}
 	
 		return $style;

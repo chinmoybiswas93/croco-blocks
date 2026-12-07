@@ -1,0 +1,112 @@
+/**
+ * Shared block-feature rules (spec 00), loaded once for every rivoblocks/* block
+ * (added to each block's style_handles by BlockController). Keyed on .rb-block, the
+ * class every block root carries (InstanceCss::wrapper_class_string). Specificity
+ * matches the former per-block copies, so the cascade is unchanged.
+ */
+@use '../scss/shared/responsive-spacing-frontend' as *;
+@use '../scss/shared/responsive-border-frontend' as *;
+
+// Front end + SSR preview: one root with spacing. Editor wraps SSR in an extra
+// div.rivoblocks-ssr-editor-root — exclude it so padding/margin are not doubled.
+.rb-block:not(.rivoblocks-ssr-editor-root) {
+	@include rivoblocks-spacing-longhands-mobile;
+	@include rivoblocks-alignfull-margins-mobile;
+}
+
+@media (min-width: $rb-spacing-bp-tablet) {
+	.rb-block:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-spacing-longhands-tablet;
+		@include rivoblocks-alignfull-margins-tablet;
+	}
+}
+
+@media (min-width: $rb-spacing-bp-desktop) {
+	.rb-block:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-spacing-longhands-desktop;
+		@include rivoblocks-alignfull-margins-desktop;
+	}
+}
+
+.rb-block:not(.rivoblocks-ssr-editor-root) {
+	@include rivoblocks-border-widths-mobile;
+	@include rivoblocks-border-base-styles;
+	@include rivoblocks-border-radius-mobile;
+}
+
+@media (min-width: $rb-spacing-bp-tablet) {
+	.rb-block:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-border-widths-tablet;
+		@include rivoblocks-border-radius-tablet;
+	}
+}
+
+@media (min-width: $rb-spacing-bp-desktop) {
+	.rb-block:not(.rivoblocks-ssr-editor-root) {
+		@include rivoblocks-border-widths-desktop;
+		@include rivoblocks-border-radius-desktop;
+	}
+}
+
+.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+	@include rivoblocks-border-hover-widths-mobile;
+	@include rivoblocks-border-hover-base-styles;
+	@include rivoblocks-border-hover-radius-mobile;
+}
+
+@media (min-width: $rb-spacing-bp-tablet) {
+	.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+		@include rivoblocks-border-hover-widths-tablet;
+		@include rivoblocks-border-hover-radius-tablet;
+	}
+}
+
+@media (min-width: $rb-spacing-bp-desktop) {
+	.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+		@include rivoblocks-border-hover-widths-desktop;
+		@include rivoblocks-border-hover-radius-desktop;
+	}
+}
+
+/*
+ * Editor canvas only: outer useBlockProps + editor.scss apply Advanced spacing/border on
+ * .rivoblocks-ssr-editor-root. SSR inner get_block_wrapper_attributes() repeats
+ * the block class (and .rb-block), so rules above would duplicate — extra padding and
+ * borders vs front end. Strip Advanced longhands from the inner node.
+ */
+.rivoblocks-ssr-editor-root
+	.rb-block:not(.rivoblocks-ssr-editor-root),
+.rivoblocks-ssr-editor-root
+	.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+	margin: 0;
+	padding: 0;
+	border-style: none;
+	border-width: 0;
+	border-radius: 0;
+}
+
+@media (min-width: $rb-spacing-bp-tablet) {
+	.rivoblocks-ssr-editor-root
+		.rb-block:not(.rivoblocks-ssr-editor-root),
+	.rivoblocks-ssr-editor-root
+		.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+		margin: 0;
+		padding: 0;
+		border-style: none;
+		border-width: 0;
+		border-radius: 0;
+	}
+}
+
+@media (min-width: $rb-spacing-bp-desktop) {
+	.rivoblocks-ssr-editor-root
+		.rb-block:not(.rivoblocks-ssr-editor-root),
+	.rivoblocks-ssr-editor-root
+		.rb-block:not(.rivoblocks-ssr-editor-root):hover {
+		margin: 0;
+		padding: 0;
+		border-style: none;
+		border-width: 0;
+		border-radius: 0;
+	}
+}

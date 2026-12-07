@@ -428,7 +428,7 @@ export function buildHeroSliderStyleDeclarationsString( a ) {
 	}
 
 	let styleValue = styleVars.length ? styleVars.join( ';' ) : '';
-	const adv = buildAdvancedTabDeclarationsString( a );
+	const adv = buildAdvancedTabDeclarationsString( a, 'rivoblocks/hero-slider' );
 	if ( adv ) {
 		styleValue = styleValue ? `${ styleValue };${ adv }` : adv;
 	}

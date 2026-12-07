@@ -1,22 +1,14 @@
 /**
- * Advanced tab spacing + border + background as a single declaration string (mirrors PHP fragments).
- *
+ * Feature declarations (padding, margin, border, background, …) as one declaration string;
+ * mirrors PHP Features::declarations().
+ */
+import { getFeatureDeclarationsString } from '../features';
+
+/**
  * @param {Object} attributes Block attributes.
+ * @param {string} blockName  Block name (disabled features are skipped).
  * @return {string}
  */
-import { getBorderCssVarsForEditor, getSpacingCssVarsForEditor } from './spacingKeys';
-import { getAdvancedBackgroundStyle } from './advancedBackground';
-
-export function buildAdvancedTabDeclarationsString( attributes ) {
-	const sp = getSpacingCssVarsForEditor( attributes );
-	const br = getBorderCssVarsForEditor( attributes );
-	const bg = getAdvancedBackgroundStyle( attributes );
-	const parts = [];
-	for ( const [ k, v ] of Object.entries( { ...sp, ...br } ) ) {
-		parts.push( `${ k }:${ v }` );
-	}
-	if ( bg.backgroundColor ) {
-		parts.push( `background-color:${ bg.backgroundColor }` );
-	}
-	return parts.join( ';' );
+export function buildAdvancedTabDeclarationsString( attributes, blockName ) {
+	return getFeatureDeclarationsString( blockName, attributes );
 }

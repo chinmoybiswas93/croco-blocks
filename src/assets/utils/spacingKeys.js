@@ -1,6 +1,8 @@
 /**
- * Attribute key helpers for responsive padding/margin (rbPadding*, rbMargin*).
+ * Attribute key helpers for responsive padding/margin/border (rbPadding*, rbMargin*, rbBorder*).
+ * Keys come from config/features.json through the shared builder (spec 00).
  */
+import { featureKey, FEATURE_GROUP_KEYS } from '../features/schema';
 
 export const SPACING_SIDES = [ 'Top', 'Right', 'Bottom', 'Left' ];
 
@@ -14,35 +16,30 @@ export const SPACING_UNITS = [
 ];
 
 /**
+ * Feature group key + variant for a control mode ('borderRadiusHover' → BorderRadius + Hover).
+ * Unknown modes fall back to Margin, as before.
+ *
+ * @param {string} mode
+ * @return {{ key: string, variant: string }}
+ */
+function modeToGroup( mode ) {
+	const m = /^(.*?)(Hover)?$/.exec( String( mode || '' ) );
+	const key = m[ 1 ] ? m[ 1 ].charAt( 0 ).toUpperCase() + m[ 1 ].slice( 1 ) : '';
+	if ( ! FEATURE_GROUP_KEYS.has( key ) ) {
+		return { key: 'Margin', variant: '' };
+	}
+	return { key, variant: m[ 2 ] || '' };
+}
+
+/**
  * @param {'padding'|'margin'|'border'|'borderHover'|'borderRadius'|'borderRadiusHover'} mode
  * @param {'Top'|'Right'|'Bottom'|'Left'} side
  * @param {'desktop'|'tablet'|'mobile'} device
  * @return {string} Attribute key e.g. rbPaddingTopTablet
  */
 export function getSpacingAttrKey( mode, side, device ) {
-	let prefix;
-	if ( mode === 'padding' ) {
-		prefix = 'rbPadding';
-	} else if ( mode === 'margin' ) {
-		prefix = 'rbMargin';
-	} else if ( mode === 'border' ) {
-		prefix = 'rbBorder';
-	} else if ( mode === 'borderHover' ) {
-		prefix = 'rbBorderHover';
-	} else if ( mode === 'borderRadius' ) {
-		prefix = 'rbBorderRadius';
-	} else if ( mode === 'borderRadiusHover' ) {
-		prefix = 'rbBorderRadiusHover';
-	} else {
-		prefix = 'rbMargin';
-	}
-	const suffix =
-		device === 'desktop'
-			? ''
-			: device === 'tablet'
-				? 'Tablet'
-				: 'Mobile';
-	return `${ prefix }${ side }${ suffix }`;
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, side, device );
 }
 
 /**
@@ -50,25 +47,8 @@ export function getSpacingAttrKey( mode, side, device ) {
  * @return {string}
  */
 export function getSpacingUnitKey( mode ) {
-	if ( mode === 'padding' ) {
-		return 'rbPaddingUnit';
-	}
-	if ( mode === 'margin' ) {
-		return 'rbMarginUnit';
-	}
-	if ( mode === 'border' ) {
-		return 'rbBorderUnit';
-	}
-	if ( mode === 'borderHover' ) {
-		return 'rbBorderHoverUnit';
-	}
-	if ( mode === 'borderRadius' ) {
-		return 'rbBorderRadiusUnit';
-	}
-	if ( mode === 'borderRadiusHover' ) {
-		return 'rbBorderRadiusHoverUnit';
-	}
-	return 'rbMarginUnit';
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, 'Unit' );
 }
 
 /**
@@ -76,25 +56,8 @@ export function getSpacingUnitKey( mode ) {
  * @return {string}
  */
 export function getSpacingLinkedKey( mode ) {
-	if ( mode === 'padding' ) {
-		return 'rbPaddingLinked';
-	}
-	if ( mode === 'margin' ) {
-		return 'rbMarginLinked';
-	}
-	if ( mode === 'border' ) {
-		return 'rbBorderLinked';
-	}
-	if ( mode === 'borderHover' ) {
-		return 'rbBorderHoverLinked';
-	}
-	if ( mode === 'borderRadius' ) {
-		return 'rbBorderRadiusLinked';
-	}
-	if ( mode === 'borderRadiusHover' ) {
-		return 'rbBorderRadiusHoverLinked';
-	}
-	return 'rbMarginLinked';
+	const { key, variant } = modeToGroup( mode );
+	return featureKey( key, variant, 'Linked' );
 }
 
 /**
@@ -148,15 +111,16 @@ export function formatSpacingValue( num, unit, mode ) {
 /**
  * Build React style object for CSS variables (editor preview).
  *
- * @param {Object} attributes Block attributes
+ * @param {Object}        attributes Block attributes
+ * @param {string[]|null} only       Limit to 'padding' and/or 'margin'; null = both.
  * @return {Object<string, string>}
  */
-export function getSpacingCssVarsForEditor( attributes ) {
+export function getSpacingCssVarsForEditor( attributes, only = null ) {
 	const out = {};
 	const modes = [
 		{ name: 'padding', css: 'padding' },
 		{ name: 'margin', css: 'margin' },
-	];
+	].filter( ( m ) => ! only || only.includes( m.name ) );
 	const devices = [
 		{ id: 'desktop', suffix: '' },
 		{ id: 'tablet', suffix: '-tablet' },

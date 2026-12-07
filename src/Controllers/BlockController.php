@@ -8,28 +8,66 @@
 namespace RivoBlocks\Controllers;
 
 use RivoBlocks\Core\Plugin;
-use RivoBlocks\BlockSupport\AdvancedSpacingAttributes;
+use RivoBlocks\BlockSupport\Features;
 use RivoBlocks\BlockSupport\InstanceCss;
 
 class BlockController {
 
+	/** Frontend handle for the shared feature rules (keyed on .rb-block). */
+	const FEATURES_STYLE = 'rivoblocks-features';
+
+	/** Editor handle for the same rules on the editor root. */
+	const FEATURES_EDITOR_STYLE = 'rivoblocks-features-editor';
+
 	/**
-	 * Merge shared Advanced-tab spacing attributes into every rivoblocks block.
+	 * Merge the feature attributes and the shared feature stylesheets into every rivoblocks block.
 	 *
 	 * @param array  $args Block type settings.
 	 * @param string $name Block name (e.g. rivoblocks/navigation-menu).
 	 * @return array
 	 */
-	public static function merge_advanced_spacing_attributes( $args, $name ) {
+	public static function merge_feature_args( $args, $name ) {
 		if ( ! is_string( $name ) || strpos( $name, 'rivoblocks/' ) !== 0 ) {
 			return $args;
 		}
 
-		$shared = AdvancedSpacingAttributes::get_block_attributes();
-		$attrs  = isset( $args['attributes'] ) && is_array( $args['attributes'] ) ? $args['attributes'] : array();
+		$shared             = Features::block_attributes( $name );
+		$attrs              = isset( $args['attributes'] ) && is_array( $args['attributes'] ) ? $args['attributes'] : array();
 		$args['attributes'] = array_merge( $shared, $attrs );
 
+		foreach ( array(
+			'style_handles'        => self::FEATURES_STYLE,
+			'editor_style_handles' => self::FEATURES_EDITOR_STYLE,
+		) as $key => $handle ) {
+			if ( ! wp_style_is( $handle, 'registered' ) ) {
+				continue;
+			}
+			$handles = isset( $args[ $key ] ) && is_array( $args[ $key ] ) ? $args[ $key ] : array();
+			if ( ! in_array( $handle, $handles, true ) ) {
+				array_unshift( $handles, $handle );
+			}
+			$args[ $key ] = $handles;
+		}
+
 		return $args;
+	}
+
+	/**
+	 * Register the shared feature stylesheets (build/block-support/).
+	 *
+	 * @return void
+	 */
+	private static function register_feature_styles() {
+		$files = array(
+			self::FEATURES_STYLE        => 'style-index.css',
+			self::FEATURES_EDITOR_STYLE => 'index.css',
+		);
+		foreach ( $files as $handle => $file ) {
+			$path = RIVOBLOCKS_PLUGIN_DIR . 'build/block-support/' . $file;
+			if ( file_exists( $path ) ) {
+				wp_register_style( $handle, RIVOBLOCKS_PLUGIN_URL . 'build/block-support/' . $file, array(), (string) filemtime( $path ) );
+			}
+		}
 	}
 
 	/**
@@ -37,8 +75,11 @@ class BlockController {
 	 */
 	public static function register() {
 		InstanceCss::bootstrap();
+		Features::register_defaults();
+		self::register_feature_styles();
 
-		add_filter( 'register_block_type_args', array( __CLASS__, 'merge_advanced_spacing_attributes' ), 10, 2 );
+		add_filter( 'block_type_metadata', array( Features::class, 'capture_metadata' ) );
+		add_filter( 'register_block_type_args', array( __CLASS__, 'merge_feature_args' ), 10, 2 );
 
 		$active = Plugin::get_active_blocks();
 

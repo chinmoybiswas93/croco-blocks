@@ -310,25 +310,15 @@ class HeroSliderStyleDeclarations {
 			$style_variables[] = '--rb-hero-slider-button-justify:' . $justify;
 		}
 	
-		$cb_spacing_vars = SpacingCss::spacing_vars_style( $attributes );
-		$style_value     = '';
-	
+		$style_value = '';
+
 		if ( ! empty( $style_variables ) ) {
 			$style_value = implode( ';', $style_variables );
 		}
-	
-		if ( '' !== $cb_spacing_vars ) {
-			$style_value .= ( '' !== $style_value ? ';' : '' ) . $cb_spacing_vars;
-		}
-	
-		$cb_border_vars = SpacingCss::border_vars_style( $attributes );
-		if ( '' !== $cb_border_vars ) {
-			$style_value .= ( '' !== $style_value ? ';' : '' ) . $cb_border_vars;
-		}
-	
-		$cb_bg = SpacingCss::background_style_fragment( $attributes );
-		if ( '' !== $cb_bg ) {
-			$style_value .= ( '' !== $style_value ? ';' : '' ) . rtrim( $cb_bg, ';' );
+
+		$features = Features::declarations( 'rivoblocks/hero-slider', $attributes );
+		if ( '' !== $features ) {
+			$style_value .= ( '' !== $style_value ? ';' : '' ) . rtrim( $features, ';' );
 		}
 	
 		return $style_value;

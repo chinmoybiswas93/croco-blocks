@@ -25,12 +25,8 @@ import { InspectorTabs } from '../../components/inspector/InspectorTabs/Inspecto
 import { ResponsiveUnitControl } from '../../components/controls/ResponsiveUnitControl/ResponsiveUnitControl';
 import { ColorOpacityControl } from '../../components/controls/ColorOpacityControl/ColorOpacityControl';
 import { SliderUnitControl } from '../../components/controls/SliderUnitControl/SliderUnitControl';
-import {
-	getBorderCssVarsForEditor,
-	getSpacingCssVarsForEditor,
-} from '../../utils/spacingKeys';
+import { getFeatureStyle } from '../../features';
 import { getCoreStyleInlineFromAttributes } from '../../utils/blockStyleInline';
-import { getAdvancedBackgroundStyle } from '../../utils/advancedBackground';
 import { useRivoInstanceKey } from '../../hooks/useRivoInstanceKey';
 import { useRivoInstanceStylesheet } from '../../hooks/useRivoInstanceStylesheet';
 import { buildRivoInstanceCssText } from '../../utils/rivoInstanceCssText';
@@ -187,9 +183,7 @@ registerBlockType( metadata.name, {
 						...getCoreStyleInlineFromAttributes(
 							attributes.style
 						),
-						...getSpacingCssVarsForEditor( attributes ),
-						...getBorderCssVarsForEditor( attributes ),
-						...getAdvancedBackgroundStyle( attributes ),
+						...getFeatureStyle( metadata.name, attributes ),
 				  },
 		} );
 

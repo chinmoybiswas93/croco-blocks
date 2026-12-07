@@ -3,9 +3,6 @@
  * Scoped to block-editor context so these rules do not run on the frontend.
  */
 
-@use '../../scss/shared/responsive-spacing-frontend' as *;
-@use '../../scss/shared/responsive-border-frontend' as *;
-
 .block-editor-page .wp-block-rivoblocks-navigation-menu,
 .edit-site-block-editor .wp-block-rivoblocks-navigation-menu {
 	.components-placeholder {
@@ -95,70 +92,5 @@
 
 	.rb-navigation-inspector__section-heading {
 		margin-top: 1rem;
-	}
-}
-
-/*
- * Editor block root: Advanced tab vars → longhands on the same node as inline styles.
- * Do not gate on :has(nav); when SSR renders, gating left border-radius longhands off
- * while background-color still applied (corner bleed in the canvas).
- * Not shipped in style-index.css on the public frontend.
- */
-.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-	@include rivoblocks-spacing-longhands-mobile;
-	@include rivoblocks-alignfull-margins-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-		@include rivoblocks-spacing-longhands-tablet;
-		@include rivoblocks-alignfull-margins-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-		@include rivoblocks-spacing-longhands-desktop;
-		@include rivoblocks-alignfull-margins-desktop;
-	}
-}
-
-.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-	@include rivoblocks-border-widths-mobile;
-	@include rivoblocks-border-base-styles;
-	@include rivoblocks-border-radius-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-		@include rivoblocks-border-widths-tablet;
-		@include rivoblocks-border-radius-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root {
-		@include rivoblocks-border-widths-desktop;
-		@include rivoblocks-border-radius-desktop;
-	}
-}
-
-.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
-	@include rivoblocks-border-hover-widths-mobile;
-	@include rivoblocks-border-hover-base-styles;
-	@include rivoblocks-border-hover-radius-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
-		@include rivoblocks-border-hover-widths-tablet;
-		@include rivoblocks-border-hover-radius-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu.rivoblocks-ssr-editor-root:hover {
-		@include rivoblocks-border-hover-widths-desktop;
-		@include rivoblocks-border-hover-radius-desktop;
 	}
 }

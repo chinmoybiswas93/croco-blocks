@@ -5,12 +5,8 @@ import { __ } from '@wordpress/i18n';
 import { useMemo } from '@wordpress/element';
 import ServerSideRender from '@wordpress/server-side-render';
 import metadata from './block.json';
-import {
-	getBorderCssVarsForEditor,
-	getSpacingCssVarsForEditor,
-} from '../../utils/spacingKeys';
+import { getFeatureStyle } from '../../features';
 import { getCoreStyleInlineFromAttributes } from '../../utils/blockStyleInline';
-import { getAdvancedBackgroundStyle } from '../../utils/advancedBackground';
 import {
 	useBlockEditContext,
 	useBlockProps,
@@ -163,9 +159,7 @@ registerBlockType( metadata.name, {
 						...getCoreStyleInlineFromAttributes(
 							attributes.style
 						),
-						...getSpacingCssVarsForEditor( attributes ),
-						...getBorderCssVarsForEditor( attributes ),
-						...getAdvancedBackgroundStyle( attributes ),
+						...getFeatureStyle( metadata.name, attributes ),
 				  },
 		} );
 

@@ -1,6 +1,6 @@
 # Spec 00 — Block Feature Framework
 
-**Status:** Not started
+**Status:** Done (branch `feature/spec-00-feature-framework`)
 **Depends on:** none
 **Touches:** `config/features.json`, `src/BlockSupport/Features.php`, `src/BlockSupport/AdvancedSpacingAttributes.php`, `src/Controllers/BlockController.php`, `src/assets/features/`, `src/assets/components/inspector/InspectorTabs/InspectorTabs.js`, `src/assets/components/inspector/AdvancedControls/advancedAttributes.js`, `src/assets/scss/shared/`
 
@@ -148,10 +148,16 @@ rule, not a generated `:hover` selector.
 
 ## Done when
 
-- [ ] One schema file drives both PHP and JS attribute registration; the hand-synced pair is deleted
-- [ ] Expander reproduces every existing key name, type, and default
-- [ ] Rendered output byte-identical for pre-existing content
-- [ ] `InspectorTabs` renders a registry, not a hardcoded `AdvancedControls`
-- [ ] A new feature reaches every block without touching a block
-- [ ] Static hover/breakpoint rules live in one shared stylesheet
-- [ ] `context/architecture.md` + `context/issues.md` updated
+- [x] One schema file drives both PHP and JS attribute registration; the hand-synced pair is deleted
+- [x] Expander reproduces every existing key name, type, and default
+- [x] Rendered output byte-identical for pre-existing content
+- [x] `InspectorTabs` renders a registry, not a hardcoded `AdvancedControls`
+- [x] A new feature reaches every block without touching a block
+- [x] Static hover/breakpoint rules live in one shared stylesheet
+- [x] `context/architecture.md` + `context/issues.md` updated
+
+## Outcome notes
+
+- Attribute **order** changed (background now follows border, matching panel and declaration order); names, types and defaults are identical, and order has no runtime effect.
+- Byte-identical output was checked with a render fixture against a build of the previous commit, not only by eye. The old hero/nav builders could join fragments with `;;`; the rendered markup never contained it (it is cleaned up before output), and the new builder joins fragments without it, so the fixture is byte-identical either way.
+- Test 8 used `disableFeatures: [ "border" ]` on hero-slider (same path as `background`).

@@ -60,10 +60,11 @@ class SpacingCss {
 	/**
 	 * Build inline style fragment with --rb-padding-* and --rb-margin-* variables.
 	 *
-	 * @param array $attributes Block attributes.
+	 * @param array         $attributes Block attributes.
+	 * @param string[]|null $only       Limit to these modes ('padding', 'margin'); null = both.
 	 * @return string
 	 */
-	public static function spacing_vars_style( $attributes ) {
+	public static function spacing_vars_style( $attributes, $only = null ) {
 		$parts = array();
 
 		$modes = array(
@@ -95,6 +96,10 @@ class SpacingCss {
 				'key_suffix' => 'Mobile',
 			),
 		);
+
+		if ( is_array( $only ) ) {
+			$modes = array_intersect_key( $modes, array_flip( $only ) );
+		}
 
 		foreach ( $modes as $mode_key => $mode_cfg ) {
 			$css_name    = $mode_cfg['css'];

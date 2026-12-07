@@ -382,7 +382,7 @@ export function buildNavigationMenuStyleDeclarationsString( a ) {
 		style += `--rb-navigation-indicator-size:${ String( indicator_size_css ) };`;
 	}
 
-	const adv = buildAdvancedTabDeclarationsString( a );
+	const adv = buildAdvancedTabDeclarationsString( a, 'rivoblocks/navigation-menu' );
 	if ( adv ) {
 		style += ( style !== '' ? ';' : '' ) + adv;
 	}

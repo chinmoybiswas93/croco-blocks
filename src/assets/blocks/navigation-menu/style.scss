@@ -5,9 +5,6 @@
  * dropdowns on hover/focus of their parent menu item.
  */
 
-@use '../../scss/shared/responsive-spacing-frontend' as *;
-@use '../../scss/shared/responsive-border-frontend' as *;
-
 nav.wp-block-rivoblocks-navigation-menu {
 	display: block;
 }
@@ -736,107 +733,5 @@ nav.wp-block-rivoblocks-navigation-menu {
 				max-height: 500px;
 			}
 		}
-	}
-}
-
-// Use .wp-block-* only (not nav) so Advanced spacing applies on the real block
-// root. Exclude the editor-only wrapper around ServerSideRender to avoid doubling.
-.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-	@include rivoblocks-spacing-longhands-mobile;
-	@include rivoblocks-alignfull-margins-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-		@include rivoblocks-spacing-longhands-tablet;
-		@include rivoblocks-alignfull-margins-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-		@include rivoblocks-spacing-longhands-desktop;
-		@include rivoblocks-alignfull-margins-desktop;
-	}
-}
-
-.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-	@include rivoblocks-border-widths-mobile;
-	@include rivoblocks-border-base-styles;
-	@include rivoblocks-border-radius-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-		@include rivoblocks-border-widths-tablet;
-		@include rivoblocks-border-radius-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root) {
-		@include rivoblocks-border-widths-desktop;
-		@include rivoblocks-border-radius-desktop;
-	}
-}
-
-.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-	@include rivoblocks-border-hover-widths-mobile;
-	@include rivoblocks-border-hover-base-styles;
-	@include rivoblocks-border-hover-radius-mobile;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-		@include rivoblocks-border-hover-widths-tablet;
-		@include rivoblocks-border-hover-radius-tablet;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-		@include rivoblocks-border-hover-widths-desktop;
-		@include rivoblocks-border-hover-radius-desktop;
-	}
-}
-
-/*
- * Editor: outer .rivoblocks-ssr-editor-root owns Advanced tab layout; inner <nav> from
- * get_block_wrapper_attributes() also matches wp-block rules above — duplicate padding/border.
- */
-.rivoblocks-ssr-editor-root
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root),
-.rivoblocks-ssr-editor-root
-	.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-	margin: 0;
-	padding: 0;
-	border-style: none;
-	border-width: 0;
-	border-radius: 0;
-}
-
-@media (min-width: $rb-spacing-bp-tablet) {
-	.rivoblocks-ssr-editor-root
-		.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root),
-	.rivoblocks-ssr-editor-root
-		.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-		margin: 0;
-		padding: 0;
-		border-style: none;
-		border-width: 0;
-		border-radius: 0;
-	}
-}
-
-@media (min-width: $rb-spacing-bp-desktop) {
-	.rivoblocks-ssr-editor-root
-		.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root),
-	.rivoblocks-ssr-editor-root
-		.wp-block-rivoblocks-navigation-menu:not(.rivoblocks-ssr-editor-root):hover {
-		margin: 0;
-		padding: 0;
-		border-style: none;
-		border-width: 0;
-		border-radius: 0;
 	}
 }
