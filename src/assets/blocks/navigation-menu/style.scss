@@ -720,8 +720,11 @@ nav.wp-block-rivoblocks-navigation-menu {
 				opacity: 0.9;
 			}
 
+			/* The desktop dropdown's hover background (--rb-navigation-submenu-hover-bg) is
+			   for a light dropdown; on the off-canvas panel it would hide the text. */
 			.rb-navigation__list--offcanvas .sub-menu a:hover,
 			.rb-navigation__list--offcanvas .sub-menu a:focus {
+				background-color: var(--rb-navigation-mobile-submenu-hover-bg, transparent);
 				color: var(
 					--rb-navigation-mobile-submenu-text-hover-color,
 					var(--wp--preset--color--background, #ffffff)

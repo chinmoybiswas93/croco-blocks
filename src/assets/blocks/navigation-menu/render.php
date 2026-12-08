@@ -118,6 +118,18 @@ if ( function_exists( 'get_custom_logo' ) && has_custom_logo() ) {
 	);
 }
 
+/**
+ * Filters the off-canvas header logo markup.
+ *
+ * Default: the custom logo, or the site title when there is none. A theme whose logo is
+ * not a Media Library custom logo (an SVG in the theme, a variant for a dark panel) can
+ * return its own markup here.
+ *
+ * @param string $logo_markup Logo markup (HTML).
+ * @param array  $attributes  Block attributes.
+ */
+$logo_markup = (string) apply_filters( 'rivoblocks_navigation_offcanvas_logo', $logo_markup, $attributes );
+
 // Off-canvas id (used for aria-controls and search input id when toggle is enabled).
 $offcanvas_id = $enable_toggle ? 'rb-navigation-offcanvas-' . uniqid() : 'nav';
 
