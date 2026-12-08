@@ -22,7 +22,13 @@ const initHeroSlider = ( root ) => {
 	let currentIndex = 0;
 	let autoplayTimer = null;
 
-	const autoplay = root.getAttribute( 'data-autoplay' ) === 'true';
+	// No automatic slide changes for visitors who ask for reduced motion.
+	const autoplay =
+		root.getAttribute( 'data-autoplay' ) === 'true' &&
+		! (
+			window.matchMedia &&
+			window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches
+		);
 	const loop = root.getAttribute( 'data-loop' ) === 'true';
 	const pauseOnHover =
 		root.getAttribute( 'data-pause-on-hover' ) === 'true';

@@ -198,6 +198,16 @@ $data_attribute_string = implode( ' ', $data_attribute_string_parts );
 					'sizes'    => '100vw',
 					'decoding' => 'async',
 				);
+				// Below 768px the photo is cropped (cover) into a box mobileImageHeight tall, so a
+				// narrow phone still needs height × ratio pixels across, not 100vw.
+				$img_meta = $image_id ? wp_get_attachment_metadata( $image_id ) : array();
+				if ( ! empty( $img_meta['width'] ) && ! empty( $img_meta['height'] ) ) {
+					$mobile_h    = isset( $attributes['mobileImageHeight'] ) ? (float) $attributes['mobileImageHeight'] : 240;
+					$mobile_need = (int) ceil( $mobile_h * $img_meta['width'] / $img_meta['height'] );
+					if ( $mobile_need > 0 && $mobile_need < 768 ) {
+						$img_attrs['sizes'] = sprintf( '(max-width: %1$dpx) %1$dpx, 100vw', $mobile_need );
+					}
+				}
 				if ( 0 === $index ) {
 					$img_attrs['fetchpriority'] = 'high';
 					$img_attrs['loading']       = false;

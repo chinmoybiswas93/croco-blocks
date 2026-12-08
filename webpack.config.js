@@ -12,6 +12,14 @@ const blockSupportEntry = path.resolve(
 	__dirname,
 	`${ sourcePath }/block-support/index.js`
 );
+const animationViewEntry = path.resolve(
+	__dirname,
+	`${ sourcePath }/animation/view.js`
+);
+const animationEditorEntry = path.resolve(
+	__dirname,
+	`${ sourcePath }/animation/editor.js`
+);
 
 function addAdminEntry( config ) {
 	if ( Array.isArray( config ) ) {
@@ -30,6 +38,8 @@ function addAdminEntry( config ) {
 					'admin/index': adminEntry,
 					'editor-shared/index': editorSharedEntry,
 					'block-support/index': blockSupportEntry,
+					'animation/view': animationViewEntry,
+					'animation/editor': animationEditorEntry,
 				};
 			},
 		};
@@ -47,6 +57,8 @@ function addAdminEntry( config ) {
 				'admin/index': adminEntry,
 				'editor-shared/index': editorSharedEntry,
 				'block-support/index': blockSupportEntry,
+				'animation/view': animationViewEntry,
+				'animation/editor': animationEditorEntry,
 			},
 		};
 	}

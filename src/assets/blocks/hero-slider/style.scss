@@ -1217,3 +1217,12 @@ $rb-banner-mobile: 768px;
 		}
 	}
 }
+
+/* Reduced motion: slides switch without fading or moving. */
+@media (prefers-reduced-motion: reduce) {
+	.rb-hero-slider,
+	.rb-hero-slider * {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

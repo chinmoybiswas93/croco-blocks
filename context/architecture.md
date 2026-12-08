@@ -42,6 +42,12 @@ Each block folder: `block.json` (name `rivoblocks/<slug>`, category `rivoblocks`
   - **Adding a feature:** add it to `config/features.json`, create `src/assets/features/<name>/index.js` and import it in `features/index.js`, register its PHP declarations (in `Features::register_defaults()`, or from another plugin on `rivoblocks_register_feature_declarations`), and add any static rules to `block-support/*.scss`. No block file changes.
 - CSS custom properties emitted by PHP (`--rb-border-color` etc.) are consumed by the matching SCSS `var(--rb-*)` — keep both sides in sync if you touch either.
 
+## Entrance animation (spec 07) — the first shared front-end script
+
+- **Scope:** every block type, core blocks included, not only `rivoblocks/*`. `Animation::boot()` (called from `Plugin::run()`, before `init`) adds `rbAnimation`, `rbAnimationDuration`, `rbAnimationDelay`, `rbAnimationOnce`, `rbAnimationStagger` through `register_block_type_args`; `src/assets/animation/editor.js` declares the same attributes with `blocks.registerBlockType` and adds the Animation panel (`editor.BlockEdit`) and the Play preview (`editor.BlockListBlock`).
+- **Render:** `Animation::render()` (`render_block`) puts `rb-animate`, `data-rb-animation[-once|-stagger]` and `--rb-animation-*` on the block's root tag with `WP_HTML_Tag_Processor`, and enqueues `rivoblocks-animation` (script `build/animation/view.js`, deferred, footer; style `build/animation/style-view.css`) only then. Block themes render the template before `wp_head`, so the style still lands in the head.
+- **Runtime:** `view.js` adds the hidden state (`.rb-anim-pending`) itself and reveals with `IntersectionObserver` (`.rb-is-visible`). No JS, reduced motion, or already-visible elements: nothing is hidden. CSS animates `opacity`, `translate` and `scale` only.
+
 ## Admin settings screen (`src/Controllers/AdminController.php`, `src/Rest/SettingsController.php`)
 
 - Adds a top-level "Rivo Blocks" admin menu page (slug `rivoblocks`), React app mounted at `#rivoblocks-admin` (`src/assets/admin/`).
