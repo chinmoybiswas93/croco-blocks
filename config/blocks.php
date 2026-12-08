@@ -13,5 +13,6 @@ return array(
 		'category-tiles',
 		'filter-tabs',
 		'scale-diagram',
+		'description-list',
 	),
 );

@@ -93,4 +93,6 @@ Server-rendered WooCommerce blocks. `products-grid` queries with `wc_get_product
 
 ## Scale Diagram (spec 13)
 
+`rivoblocks/description-list` is the one static block: `save()` writes `<dl><div><dt>…</dt><dd>…</dd></div>…</dl>` and the `items` attribute is sourced back from that markup (`source: "query"`), so the content lives in the post and a theme styles it with plain `dl`/`dt`/`dd` CSS. It has no `render.php`, no front-end stylesheet and opts out of the shared features (`rivoblocks.disableFeatures`).
+
 `rivoblocks/scale-diagram` renders one inline SVG whose user units are the items' unit (mm, cm, m or in), so every box shares one scale by construction, and `width: 100%` keeps it at every breakpoint. All geometry is computed in `render.php` (nested groups or a row, ruler, labels, readout position), proportional to the largest width. `view.js` only switches the selected box and the readouts.

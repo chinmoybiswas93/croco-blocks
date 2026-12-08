@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rivoblocks/description-list",
+	"version": "1.0.0",
+	"title": "Description List",
+	"category": "rivoblocks",
+	"icon": "editor-table",
+	"description": "Term and description pairs, such as facts, specs or contact details, as a semantic description list (<dl>). Style it with your theme's CSS.",
+	"keywords": [ "description", "definition", "dl", "facts", "specs", "terms" ],
+	"textdomain": "rivoblocks",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"source": "query",
+			"selector": "div",
+			"query": {
+				"term": { "type": "string", "source": "html", "selector": "dt" },
+				"description": { "type": "string", "source": "html", "selector": "dd" },
+				"descriptionClass": { "type": "string", "source": "attribute", "selector": "dd", "attribute": "class" }
+			},
+			"default": [ { "term": "", "description": "", "descriptionClass": "" } ]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true,
+		"customClassName": true,
+		"spacing": { "margin": true }
+	},
+	"rivoblocks": { "disableFeatures": [ "padding", "margin", "border", "background" ] },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

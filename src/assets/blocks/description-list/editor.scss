@@ -1,0 +1,7 @@
+// Empty terms and descriptions stay clickable in the editor.
+.wp-block-rivoblocks-description-list {
+	dt:empty,
+	dd:empty {
+		min-height: 1em;
+	}
+}
