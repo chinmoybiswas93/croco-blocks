@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rivoblocks/map-embed",
+	"version": "1.0.0",
+	"title": "Map Embed",
+	"category": "rivoblocks",
+	"icon": "location-alt",
+	"description": "A Google Map of an address (no API key), with an optional directions link. The address can come from the theme or a plugin through the rivoblocks_map_embed_address filter.",
+	"keywords": [ "map", "google", "location", "address", "directions" ],
+	"textdomain": "rivoblocks",
+	"attributes": {
+		"address": { "type": "string", "default": "" },
+		"zoom": { "type": "number", "default": 16 },
+		"height": { "type": "number", "default": 400 },
+		"title": { "type": "string", "default": "" },
+		"showLink": { "type": "boolean", "default": true },
+		"linkText": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"className": true,
+		"customClassName": true,
+		"spacing": { "margin": true }
+	},
+	"rivoblocks": { "disableFeatures": [ "padding", "margin", "border", "background" ] },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

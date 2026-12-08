@@ -14,5 +14,6 @@ return array(
 		'filter-tabs',
 		'scale-diagram',
 		'description-list',
+		'map-embed',
 	),
 );
