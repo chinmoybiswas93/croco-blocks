@@ -38,6 +38,9 @@ Tracked list — check here before reporting something as newly discovered, and 
 
 - ~~**Opening an editor marked the post or template part as changed**~~ — `useRivoInstanceKey` assigned the missing `rbInstanceKey` as a normal edit, so a page opened in its template (navigation menu in the header part) showed unsaved changes, and saving would have stored the header part in the database. The automatic key is now a non-persistent change: it is saved with the next real edit.
 
+- **core/icon drops stroke icons** (gap, from SinajetBD). The WP 7.1 icons API (`WP_Icons_Registry::sanitize_icon_content`) keeps only filled `path`/`polygon`, so line icons drawn with `stroke` register blank. SinajetBD outlines its icons into filled paths offline (sinajetbd-core `bin/outline-icons.py`). A generic option: a RivoBlocks icon collection helper that accepts stroke SVGs and outlines them at build time.
+- **No whole-card link** (gap, from SinajetBD). Core can't wrap a group (image + text) in one `<a>`. SinajetBD makes the title link cover the card with an `::after` overlay (`.sjb-industry`, `.na-rel li` in its glue CSS). A generic "link the whole group" option (a block support with a stretched link and a focus ring on the card) would cover it.
+
 ## Notes on deliberate design choices
 
 - **Font-size presets apply to the active breakpoint only**; picking one for desktop doesn't touch tablet/mobile values. This matches how the control already treats breakpoints as independent, and avoids inventing a scaling formula for the tablet/mobile equivalents of a preset.
