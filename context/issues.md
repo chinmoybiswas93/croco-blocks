@@ -26,9 +26,20 @@ Tracked list — check here before reporting something as newly discovered, and 
 - **Hero banner: the tablet range has no per-breakpoint heading/text margin** (desktop and mobile only), the same as the attributes it reuses.
 - **Hero dots use `role="tab"`/`aria-selected` without tab panels** (all layouts). `aria-current` on plain buttons would be more accurate; change it in `view.js` and every layout together.
 
+- **Navigation Menu had `customClassName: false`** (fixed): no "Additional CSS class" field, and a `className` set in markup was dropped from the wrapper, so a theme couldn't hook its own nav styles. Now on, like every other block.
+
 - **Navigation Menu off-canvas always slides in from the right**, whatever side the toggle is on. An optional side attribute would fix it.
 - **Navigation Menu top-level styling is high-specificity** (`.rb-navigation.rb-navigation--show-indicators .rb-navigation__list:not(...) > .menu-item-has-children > a`), so a theme cannot restyle a top-level item, such as a pill-shaped "All categories" button, without matching that selector. Also, `--rb-navigation-gap` is written inline, so a theme can only override it with `!important`. Consider exposing per-item classes and a lower-specificity base.
 - **Navigation Menu `supports.customClassName` is `false`**, so patterns cannot attach a CSS class to the block itself; the Agrotexbd header wraps each instance in a classed group instead.
+- **No in-page nav with scroll-spy** (gap, from the SinajetBD machine page). A row of `#anchor` links whose current item gets `aria-current` as its section scrolls into view. SinajetBD renders the links statically (a core/list in a `nav` group), so no item is marked current. A small generic block (or a Navigation Menu "in-page" mode) would cover it.
+- **Scale Diagram stacks groups in order of first appearance.** A drawing that wants the long beds above the standard ones must list them first, which also reorders the legend. An optional group order (or "stack groups by width") would decouple the drawing from the legend. SinajetBD's machine page draws the standard beds first (the board has the long beds on top).
+- ~~**No description-list block.**~~ Resolved: `rivoblocks/description-list` (static `<dl><div><dt><dd>`, rich-text rows, an optional class per `<dd>`).
+- **Filter Tabs can't mix a manual tab with taxonomy tabs** (gap, from the SinajetBD home). A "Featured" tab before the category tabs, the categories in a custom order (term meta) and a short label for one long term name all force `source: "manual"`, so new terms don't appear on their own. SinajetBD keeps the list live by wrapping the block's render callback (sinajetbd-core `sjb_live_cat_tabs`, keyed on the `sjb-cat-tabs` class). Generic options would replace that: leading manual tabs, an order by term meta, per-term label overrides.
+
+- ~~**Opening an editor marked the post or template part as changed**~~ — `useRivoInstanceKey` assigned the missing `rbInstanceKey` as a normal edit, so a page opened in its template (navigation menu in the header part) showed unsaved changes, and saving would have stored the header part in the database. The automatic key is now a non-persistent change: it is saved with the next real edit.
+
+- **core/icon drops stroke icons** (gap, from SinajetBD). The WP 7.1 icons API (`WP_Icons_Registry::sanitize_icon_content`) keeps only filled `path`/`polygon`, so line icons drawn with `stroke` register blank. SinajetBD outlines its icons into filled paths offline (sinajetbd-core `bin/outline-icons.py`). A generic option: a RivoBlocks icon collection helper that accepts stroke SVGs and outlines them at build time.
+- **No whole-card link** (gap, from SinajetBD). Core can't wrap a group (image + text) in one `<a>`. SinajetBD makes the title link cover the card with an `::after` overlay (`.sjb-industry`, `.na-rel li` in its glue CSS). A generic "link the whole group" option (a block support with a stretched link and a focus ring on the card) would cover it.
 
 ## Notes on deliberate design choices
 

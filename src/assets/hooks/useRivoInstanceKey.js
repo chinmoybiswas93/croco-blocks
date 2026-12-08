@@ -1,5 +1,5 @@
 import { useEffect, useRef } from '@wordpress/element';
-import { useSelect } from '@wordpress/data';
+import { useSelect, useDispatch } from '@wordpress/data';
 import { store as blockEditorStore } from '@wordpress/block-editor';
 
 /**
@@ -54,6 +54,8 @@ export function useRivoInstanceKey(
 	blockName
 ) {
 	const ran = useRef( false );
+	const { __unstableMarkNextChangeAsNotPersistent: markNotPersistent } =
+		useDispatch( blockEditorStore );
 
 	const duplicateKeyPeers = useSelect(
 		( select ) => {
@@ -80,8 +82,14 @@ export function useRivoInstanceKey(
 			return;
 		}
 		ran.current = true;
+		// Not a user edit: without this, opening any editor that shows the block (a page in
+		// its template, with the block in the header part) marks the post or template part
+		// as changed. The key is still saved with the next real edit.
+		if ( typeof markNotPersistent === 'function' ) {
+			markNotPersistent();
+		}
 		setAttributes( { rbInstanceKey: generateCbInstanceKey() } );
-	}, [ attributes.rbInstanceKey, setAttributes ] );
+	}, [ attributes.rbInstanceKey, setAttributes, markNotPersistent ] );
 
 	useEffect( () => {
 		if ( ! clientId || ! blockName || ! attributes.rbInstanceKey ) {
