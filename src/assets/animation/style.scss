@@ -1,0 +1,134 @@
+/**
+ * Entrance animation (spec 07). Front end and editor canvas.
+ *
+ * Nothing here hides content on its own: `.rb-anim-pending` comes from the script only.
+ * A theme can set the defaults on :root: --rb-animation-duration, --rb-animation-distance,
+ * --rb-animation-easing, --rb-animation-stagger.
+ */
+
+.rb-anim-pending {
+	--rb-anim-x: 0px;
+	--rb-anim-y: 0px;
+	--rb-anim-scale: 1;
+
+	opacity: 0;
+	translate: var(--rb-anim-x) var(--rb-anim-y);
+	scale: var(--rb-anim-scale);
+	transition-property: opacity, translate, scale;
+	transition-duration: var(--rb-animation-duration, 500ms);
+	transition-timing-function: var(--rb-animation-easing, cubic-bezier(0.2, 0.7, 0.2, 1));
+	transition-delay: calc(
+		var(--rb-animation-delay, 0ms) +
+			var(--rb-animation-index, 0) * var(--rb-animation-stagger, 80ms)
+	);
+}
+
+.rb-anim-pending[data-rb-animation="slide-up"] {
+	--rb-anim-y: var(--rb-animation-distance, 24px);
+}
+
+.rb-anim-pending[data-rb-animation="slide-down"] {
+	--rb-anim-y: calc(var(--rb-animation-distance, 24px) * -1);
+}
+
+.rb-anim-pending[data-rb-animation="slide-left"] {
+	--rb-anim-x: var(--rb-animation-distance, 24px);
+}
+
+.rb-anim-pending[data-rb-animation="slide-right"] {
+	--rb-anim-x: calc(var(--rb-animation-distance, 24px) * -1);
+}
+
+.rb-anim-pending[data-rb-animation="zoom-in"] {
+	--rb-anim-scale: 0.96;
+}
+
+.rb-anim-pending[data-rb-animation="zoom-out"] {
+	--rb-anim-scale: 1.04;
+}
+
+.rb-anim-pending.rb-is-visible {
+	opacity: 1;
+	translate: 0 0;
+	scale: 1;
+}
+
+/* Editor "Play" preview: a keyframe run, restarted by flipping between two classes. */
+@keyframes rb-anim-preview {
+	from {
+		opacity: 0;
+		translate: var(--rb-anim-x, 0px) var(--rb-anim-y, 0px);
+		scale: var(--rb-anim-scale, 1);
+	}
+}
+
+.rb-anim-preview-a,
+.rb-anim-preview-b {
+	&[data-rb-animation="slide-up"] {
+		--rb-anim-y: var(--rb-animation-distance, 24px);
+	}
+
+	&[data-rb-animation="slide-down"] {
+		--rb-anim-y: calc(var(--rb-animation-distance, 24px) * -1);
+	}
+
+	&[data-rb-animation="slide-left"] {
+		--rb-anim-x: var(--rb-animation-distance, 24px);
+	}
+
+	&[data-rb-animation="slide-right"] {
+		--rb-anim-x: calc(var(--rb-animation-distance, 24px) * -1);
+	}
+
+	&[data-rb-animation="zoom-in"] {
+		--rb-anim-scale: 0.96;
+	}
+
+	&[data-rb-animation="zoom-out"] {
+		--rb-anim-scale: 1.04;
+	}
+}
+
+.rb-anim-preview-a {
+	animation: rb-anim-preview var(--rb-animation-duration, 500ms)
+		var(--rb-animation-easing, cubic-bezier(0.2, 0.7, 0.2, 1))
+		var(--rb-animation-delay, 0ms) both;
+}
+
+.rb-anim-preview-b {
+	animation: rb-anim-preview var(--rb-animation-duration, 500ms)
+		var(--rb-animation-easing, cubic-bezier(0.2, 0.7, 0.2, 1))
+		var(--rb-animation-delay, 0ms) both;
+	animation-name: rb-anim-preview-b;
+}
+
+@keyframes rb-anim-preview-b {
+	from {
+		opacity: 0;
+		translate: var(--rb-anim-x, 0px) var(--rb-anim-y, 0px);
+		scale: var(--rb-anim-scale, 1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rb-anim-pending {
+		opacity: 1;
+		translate: none;
+		scale: none;
+		transition: none;
+	}
+
+	.rb-anim-preview-a,
+	.rb-anim-preview-b {
+		animation: none;
+	}
+}
+
+// Printed pages show everything, whatever was scrolled to.
+@media print {
+	.rb-anim-pending {
+		opacity: 1 !important;
+		translate: none !important;
+		scale: none !important;
+	}
+}

@@ -8,6 +8,7 @@
 namespace RivoBlocks\Controllers;
 
 use RivoBlocks\Core\Plugin;
+use RivoBlocks\BlockSupport\Animation;
 use RivoBlocks\BlockSupport\Features;
 use RivoBlocks\BlockSupport\InstanceCss;
 
@@ -77,6 +78,7 @@ class BlockController {
 		InstanceCss::bootstrap();
 		Features::register_defaults();
 		self::register_feature_styles();
+		Animation::register();
 
 		add_filter( 'block_type_metadata', array( Features::class, 'capture_metadata' ) );
 		add_filter( 'register_block_type_args', array( __CLASS__, 'merge_feature_args' ), 10, 2 );

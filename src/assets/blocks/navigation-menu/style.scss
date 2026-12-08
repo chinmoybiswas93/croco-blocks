@@ -735,3 +735,19 @@ nav.wp-block-rivoblocks-navigation-menu {
 		}
 	}
 }
+
+/* The hover bridge belongs to desktop dropdowns. In the off-canvas list the submenu is
+   static, so its ::before would sit over the item above and swallow its clicks. */
+.rb-navigation__list--offcanvas .sub-menu::before {
+	content: none;
+}
+
+/* Reduced motion: the panel, backdrop and accordions open without sliding or fading. */
+@media (prefers-reduced-motion: reduce) {
+	.rb-navigation__offcanvas,
+	.rb-navigation__offcanvas-inner,
+	.rb-navigation .sub-menu,
+	.rb-navigation a::after {
+		transition: none !important;
+	}
+}

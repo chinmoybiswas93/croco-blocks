@@ -60,6 +60,9 @@ class Plugin {
 
 		$this->load_textdomain();
 
+		// Before `init`: core registers its blocks there and must see these attributes.
+		\RivoBlocks\BlockSupport\Animation::boot();
+
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_action( 'init', array( $this, 'register_menus' ) );
 		add_action( 'admin_menu', array( $this, 'register_admin_page' ) );
