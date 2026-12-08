@@ -1,0 +1,10 @@
+/* The preview iframe must not take clicks away from selecting the block. */
+.wp-block-rivoblocks-map-embed .rb-map-embed__frame {
+	pointer-events: none;
+}
+
+.rb-map-embed__placeholder {
+	padding: 24px;
+	border: 1px dashed currentColor;
+	text-align: center;
+}
