@@ -36,6 +36,8 @@ Tracked list — check here before reporting something as newly discovered, and 
 - ~~**No description-list block.**~~ Resolved: `rivoblocks/description-list` (static `<dl><div><dt><dd>`, rich-text rows, an optional class per `<dd>`).
 - **Filter Tabs can't mix a manual tab with taxonomy tabs** (gap, from the SinajetBD home). A "Featured" tab before the category tabs, the categories in a custom order (term meta) and a short label for one long term name all force `source: "manual"`, so new terms don't appear on their own. SinajetBD keeps the list live by wrapping the block's render callback (sinajetbd-core `sjb_live_cat_tabs`, keyed on the `sjb-cat-tabs` class). Generic options would replace that: leading manual tabs, an order by term meta, per-term label overrides.
 
+- ~~**Opening an editor marked the post or template part as changed**~~ — `useRivoInstanceKey` assigned the missing `rbInstanceKey` as a normal edit, so a page opened in its template (navigation menu in the header part) showed unsaved changes, and saving would have stored the header part in the database. The automatic key is now a non-persistent change: it is saved with the next real edit.
+
 ## Notes on deliberate design choices
 
 - **Font-size presets apply to the active breakpoint only**; picking one for desktop doesn't touch tablet/mobile values. This matches how the control already treats breakpoints as independent, and avoids inventing a scaling formula for the tablet/mobile equivalents of a preset.
